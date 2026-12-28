@@ -1,4 +1,4 @@
-"""Send bounded Xiaohongshu requests shared by the three task recipes."""
+"""Send bounded Xiaohongshu requests shared by the task recipes."""
 
 from __future__ import annotations
 
@@ -12,7 +12,29 @@ from typing import Any, Literal
 
 import httpx
 
-Operation = Literal["search", "detail", "comments"]
+Operation = Literal["search", "detail", "comments", "replies"]
+_CONTRACTS: dict[Operation, tuple[str, str, tuple[str, ...]]] = {
+    "search": (
+        "/v2/native/social/xhs/notes/search",
+        "social.xhs.note.search.v2",
+        ("query",),
+    ),
+    "detail": (
+        "/v2/native/social/xhs/notes/detail",
+        "social.xhs.note.detail.v2",
+        ("note_id",),
+    ),
+    "comments": (
+        "/v1/native/social/xhs/notes/comments",
+        "social.xhs.note.comments",
+        ("note_id",),
+    ),
+    "replies": (
+        "/v1/native/social/xhs/comments/replies",
+        "social.xhs.comment.replies",
+        ("note_id", "comment_id"),
+    ),
+}
 PRODUCTION_ORIGINS = {"https://api.asklear.cn", "https://api.kleardata.ai"}
 
 
@@ -24,8 +46,7 @@ async def _request_page(
     operation: Operation,
 ) -> int:
     """Send one bounded request and preserve the response on standard output."""
-    version = "v1" if operation == "comments" else "v2"
-    api_name = "social.xhs.note." + operation + (".v2" if version == "v2" else "")
+    path, api_name, _ = _CONTRACTS[operation]
     try:
         async with (
             asyncio.timeout(130),
@@ -35,7 +56,7 @@ async def _request_page(
             ) as client,
         ):
             response = await client.post(
-                base_url + f"/{version}/native/social/xhs/notes/" + operation,
+                base_url + path,
                 json=body,
                 headers={
                     "Authorization": "Bearer " + api_key,
@@ -130,15 +151,15 @@ def run(operation: Operation) -> int:
             raise ValueError(
                 "Request needs input and an explicit non-negative integer max_credits"
             )
-        field = "query" if operation == "search" else "note_id"
-        value = body["input"].get(field)
-        if (
-            not isinstance(value, str)
-            or not value.strip()
-            or value.strip().startswith("REPLACE_WITH_")
-        ):
-            raise ValueError("Replace the required example input")
-        if operation == "search" and len(value) > 200:
+        for field in _CONTRACTS[operation][2]:
+            value = body["input"].get(field)
+            if (
+                not isinstance(value, str)
+                or not value.strip()
+                or value.strip().startswith("REPLACE_WITH_")
+            ):
+                raise ValueError("Replace the required example input")
+        if operation == "search" and len(body["input"]["query"]) > 200:
             raise ValueError("Search query exceeds 200 characters")
     except (KeyError, OSError, ValueError) as error:
         print(
