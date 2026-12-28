@@ -17,9 +17,13 @@
 
 | 任务 | 语言 | 验证状态 |
 | --- | --- | --- |
+| [按关键词搜索笔记](examples/xiaohongshu/note_search/README.zh-CN.md) | Python、Node.js、cURL | 离线通过，真实调用待验收 |
+| [读取一篇笔记详情](examples/xiaohongshu/note_detail/README.zh-CN.md) | Python、Node.js、cURL | 离线通过，真实调用待验收 |
 | [获取小红书笔记评论](examples/xiaohongshu/note_comments/README.zh-CN.md) | Python、Node.js、cURL | Python / Node.js 离线测试通过，真实调用待验收 |
+| [已保存评论转 CSV](examples/xiaohongshu/comments_to_csv/README.zh-CN.md) | Python，无网络 | 离线通过 |
+| [关键词→一篇笔记→评论→CSV](examples/xiaohongshu/keyword_to_comments/README.zh-CN.md) | 串联以上配方 | 合成端到端通过，真实调用待验收 |
 
-首个配方使用合成响应；本仓库的真实成功调用、成功后的同键重放和保存结果读取仍待验收。
+API 配方使用合成响应；本仓库的真实成功调用、成功后的同键重放和保存结果读取仍待验收。
 
 ## 按工具找接入指南
 

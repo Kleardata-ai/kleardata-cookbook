@@ -11,3 +11,5 @@ examples/**/page[0-9]*.json
 examples/**/page[0-9]*.headers
 examples/**/saved-result.json
 examples/**/saved-result.headers
+examples/**/comments.csv
+examples/**/comments-*.csv

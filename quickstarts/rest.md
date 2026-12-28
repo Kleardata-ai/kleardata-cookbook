@@ -21,7 +21,7 @@ entrypoint status. Catalog visibility does not grant account access.
 ## Run one task
 
 Create your own API key in the [Dashboard](https://dashboard.kleardata.ai/).
-Follow the [Xiaohongshu comments recipe](../examples/xiaohongshu/note_comments/)
+Start with the [keyword-to-comments workflow](../examples/xiaohongshu/keyword_to_comments/)
 for Python, Node.js, or cURL. It supplies an explicit request budget and idempotency
 key, saves a full response, and explains pending jobs and result reads.
 
