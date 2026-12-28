@@ -58,3 +58,24 @@ live coverage passes.
 评论 v1 第二页与回复 v1 第一页均在受理后以 409 关闭，未取得数据，未新增扣费。
 本轮实际扣费 8 Credits、预留为 0；未继续回复第二页或生成评论第二页 CSV。
 仍需定位这两项生产请求的执行失败，不能把离线测试通过写成整体真实验收通过。
+
+## Explicit retry — 2026-12-29 (Asia/Shanghai)
+
+The maintainer explicitly requested another attempt. The prior tasks were confirmed
+terminal before creating two newly authorized requests with fresh idempotency keys.
+Source checked: `ee90f332d1beb73ed769a3fca126e7e32d0eed1a`; the HTTP implementation
+and API versions were unchanged. No search page was purchased again.
+
+Both comments v1 page 2 and replies v1 page 1 used the exact same request inputs as
+the prior attempts, preserving the note, parent and complete continuation context.
+Both were accepted as HTTP 202, then ended with HTTP 409 and stop/none/keep/0.
+Neither returned usable business data. No further paid retry was submitted.
+
+Key-scoped statistics confirmed **0 additional charged Credits** and **0 remaining
+reservation** for these two attempts. Previous charges remain unchanged. Reply
+continuation and second-page comments CSV validation therefore remain unverified;
+this draft is still not qualified for merge.
+
+维护者于 2026-12-29 明确要求重试后，使用新键各重试一次评论续页和回复，输入未改变。
+两项仍为 202 转 409，未取得数据；本次新增扣费 0、预留 0，未重复购买搜索。
+旧失败记录予以保留，生产失败的具体原因仍需服务端执行证据。
