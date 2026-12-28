@@ -1,4 +1,4 @@
-# 小红书笔记评论 API：Python 与 cURL 示例
+# 小红书笔记评论 API：Python、Node.js 与 cURL 示例
 
 [English](README.md) · [Cookbook](../../../README.zh-CN.md) · [正式接口文档](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments)
 
@@ -14,6 +14,7 @@
 | 能力标识 | `social.xhs.note.comments` |
 | 默认服务 | `https://api.kleardata.ai` |
 | Python | 3.12+，`httpx>=0.28,<1` |
+| Node.js | 22+，原生 `fetch`，无需 npm 依赖 |
 | 请求范围 | 一页；不自动重试或翻页 |
 
 ## 准备请求
@@ -42,7 +43,8 @@ cp request.example.json request.json
 `max_credits: 8` 是显式的**单次预算上限，不是固定单价承诺**。
 执行前确认当前价格与账户适用规则。成功的一页按服务契约计费，合法空页也收费。
 
-生成并保存本次逻辑请求的幂等键：
+新逻辑请求可用下方 Python 命令生成幂等键；仅使用 Node.js 时，使用 Node.js 小节中的原生命令。
+生成后保留原值：
 
 ```sh
 REQUEST_KEY="$(python3 -c 'import uuid; print(uuid.uuid4())')"
@@ -56,11 +58,11 @@ REQUEST_KEY="$(python3 -c 'import uuid; print(uuid.uuid4())')"
 安装 [uv](https://docs.astral.sh/uv/) 后，在本示例目录执行：
 
 ```sh
-uv run --no-project --with 'httpx>=0.28,<1' python xhs_note_comments.py \
+uv run --no-project --with 'httpx>=0.28,<1' python python/main.py \
   --input request.json --idempotency-key "$REQUEST_KEY" > page1.json
 ```
 
-已安装 httpx 时，可换为 `python3 xhs_note_comments.py` 并保留相同参数。
+已安装 httpx 时，可换为 `python3 python/main.py` 并保留相同参数。
 完整响应写入标准输出，状态提示写入标准错误。脚本只发送一次 POST，总等待最多 130 秒。
 
 | 退出码 | 含义 |
@@ -69,9 +71,22 @@ uv run --no-project --with 'httpx>=0.28,<1' python xhs_note_comments.py \
 | `1` | 本地配置无效或返回非 200/202 状态，先检查保存的响应 |
 | `2` | 任务待完成、网络结果未知或响应无法确认，保留原请求身份 |
 
+## Node.js
+
+需要 Node.js 22+，使用原生 `fetch`，无需安装 npm 依赖。在同一配方目录，
+新请求先生成幂等键再运行；恢复或重放时跳过生成步骤，沿用原值：
+
+```sh
+REQUEST_KEY="$(node --input-type=module -e 'import { randomUUID } from "node:crypto"; console.log(randomUUID())')"
+node nodejs/main.mjs --input request.json --idempotency-key "$REQUEST_KEY" > page1.json
+```
+
+同一逻辑请求选择一种客户端。Node.js 的退出码、预算、130 秒总等待上限和不自动重试、
+不跟随重定向行为与 Python 一致。两者共用 JSON 样例和 HTTP 状态测试场景，分别执行离线测试。
+
 ## cURL
 
-也可用 cURL 7.76+。两种客户端任选其一；重放同一逻辑请求时使用原键和原请求体。
+也可用 cURL 7.76+。三种客户端任选其一；重放同一逻辑请求时使用原键和原请求体。
 
 ```sh
 curl --silent --show-error --fail-with-body --max-time 130 \
@@ -113,9 +128,27 @@ HTTP 202 时保留 `job_id` 和 `status_url`，按返回指引读取原结果。
 
 把原业务请求标识填入命令；发送凭据时始终使用已配置的服务地址：
 
+先设置原标识，再选择一种运行时进行路径编码：
+
 ```sh
 RESULT_ID='<原业务请求标识>'
+```
+
+Python：
+
+```sh
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
+```
+
+Node.js（不依赖 Python）：
+
+```sh
+RESULT_PATH="$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$RESULT_ID")"
+```
+
+读取已保存结果：
+
+```sh
 curl --silent --show-error --fail-with-body --max-time 30 \
   "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \
   --header "Authorization: Bearer $KLEARDATA_API_KEY" \

@@ -2,46 +2,67 @@
 
 [简体中文](README.zh-CN.md) · [API documentation](https://docs.kleardata.ai/) · [Dashboard](https://dashboard.kleardata.ai/)
 
-Practical Python and cURL recipes for the KlearData API. Start with one bounded
-request, keep its complete JSON response, and fetch another page only when needed.
+Runnable recipes for getting and using data with KlearData. Choose a task, run a
+bounded example, and keep the complete result for the next step.
 
-## Recipes
+## Start here
 
-| Recipe | Operation | Verification |
+| I want to… | Start with |
+| --- | --- |
+| Call KlearData from a program | [REST quickstart](quickstarts/rest.md) |
+| Connect an AI assistant | [MCP quickstart](quickstarts/mcp.md) |
+| Use terminal commands | [CLI quickstart](quickstarts/cli.md) |
+
+## Find a task
+
+| Task | Languages | Verification |
 | --- | --- | --- |
-| [Xiaohongshu / RED note comments](examples/xiaohongshu/note_comments/) | `social.xhs.note.comments` | Offline tested; live acceptance pending |
+| [Get Xiaohongshu / RED note comments](examples/xiaohongshu/note_comments/) | Python, Node.js, cURL | Python and Node.js offline tested; live acceptance pending |
 
-The first recipe is a candidate. Its response fixture is synthetic; successful
-live execution, successful replay, and saved-result retrieval still need acceptance.
+The first recipe uses synthetic fixtures. Live success, successful same-key replay,
+and saved-result retrieval have not been accepted from this cookbook.
 
-## Get started
+## Connect your tools
 
-1. Open the recipe and check its verification status.
-2. Create an API key in the [KlearData Dashboard](https://dashboard.kleardata.ai/).
-3. Set your key locally, replace the example input, and confirm the request budget.
-4. Run either the Python or cURL example. Each page is a separate request.
+| Tool | Guide scope | Cookbook acceptance |
+| --- | --- | --- |
+| [Claude](integrations/claude/) | Claude Code; remote connectors for Claude apps | End-to-end pending |
+| [OpenAI](integrations/openai/) | Codex; ChatGPT and API entrypoints distinguished | End-to-end pending |
+| [WorkBuddy](integrations/workbuddy/) | Connectors → Custom Connector | End-to-end pending |
+| [TRAE](integrations/trae/) | Client-specific remote MCP requirements | Transport/authentication pending |
+| [千问办公 / Qwen Work](integrations/qwen_office/) | Extensions → Connectors | End-to-end pending |
+| [豆包工作 / Doubao Work](integrations/doubao_work/) | Local custom connector trial | Session/tool mounting pending |
 
-Examples do not automatically retry, paginate, or switch services. A timeout does
-not establish whether the original request completed. Keep its idempotency key
-and follow the returned recovery instructions before another paid execution.
+These are setup guides, not claims that every client/version has been tested.
+Each guide records its source and separates documented setup from observed results.
 
-Credentials and generated response files stay local. Committed response fixtures
-contain synthetic data only. See [authentication](https://docs.kleardata.ai/api/authentication),
-[calling and billing](https://docs.kleardata.ai/api/calling), and
-[error recovery](https://docs.kleardata.ai/api/errors) for the service contract.
+## How recipes work
 
-## Development
+Each recipe explains its goal, prerequisites, commands, expected output, budget,
+pagination/recovery rules, and verification status. Language implementations live
+under the same task and share request/response fixtures. Python is the primary
+language; Node.js covers common application integrations. Java is added when a
+specific use case needs it. cURL stays in the recipe guide.
 
-Python 3.12+ and [uv](https://docs.astral.sh/uv/) are required for the local checks:
+API parameters, prices, and authentication contracts remain in the official docs.
+Examples do not automatically retry, paginate, or switch services. Keep the original
+idempotency key when recovering an uncertain request. Credentials and generated
+responses stay local; committed fixtures contain synthetic data.
+
+## Development and contributions
+
+Python 3.12+ and [uv](https://docs.astral.sh/uv/) run the Python checks. Node.js 22+
+runs the JavaScript checks without installing npm dependencies.
 
 ```sh
 uv sync --frozen --group dev
 uv run --frozen python -m pytest -q
 uv run --frozen ruff check .
+npm test
 ```
 
-Tests use a mocked HTTP transport and make no API purchases. Public API contracts
-remain in the linked documentation; this repository contains clients and examples.
+Tests mock HTTP and do not make API purchases. See [CONTRIBUTING.md](CONTRIBUTING.md)
+for the architecture, recipe template, language policy, and next stages.
 
 ## License
 

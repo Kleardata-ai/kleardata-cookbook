@@ -2,45 +2,62 @@
 
 [English](README.md) · [接口文档](https://docs.kleardata.ai/) · [控制台](https://dashboard.kleardata.ai/)
 
-KlearData API 的 Python 与 cURL 调用示例。从一次有明确预算的请求开始，
-保存完整 JSON 响应，再按实际需要获取下一页。
+用 KlearData 完成具体数据任务的可运行配方。从一次有明确预算的调用开始，
+保存完整结果，再继续处理或分析。
 
-## 示例
+## 第一次使用
 
-| 示例 | 能力标识 | 验证状态 |
+| 我想做什么 | 从这里开始 |
+| --- | --- |
+| 在程序中调用 API | [REST 快速开始](quickstarts/rest.zh-CN.md) |
+| 连接 AI 助手 | [MCP 快速开始](quickstarts/mcp.zh-CN.md) |
+| 在终端运行命令 | [CLI 快速开始](quickstarts/cli.zh-CN.md) |
+
+## 按任务找示例
+
+| 任务 | 语言 | 验证状态 |
 | --- | --- | --- |
-| [小红书笔记评论](examples/xiaohongshu/note_comments/README.zh-CN.md) | `social.xhs.note.comments` | 离线测试通过，真实调用待验收 |
+| [获取小红书笔记评论](examples/xiaohongshu/note_comments/README.zh-CN.md) | Python、Node.js、cURL | Python / Node.js 离线测试通过，真实调用待验收 |
 
-首个示例目前为候选。响应文件使用合成数据；真实成功调用、成功后的同键重放和
-已保存结果读取仍待验收，不能把离线测试视为线上可用性证明。
+首个配方使用合成响应；本仓库的真实成功调用、成功后的同键重放和保存结果读取仍待验收。
 
-## 开始使用
+## 按工具找接入指南
 
-1. 打开示例，先看验证状态。
-2. 在 [KlearData 控制台](https://dashboard.kleardata.ai/)创建自己的 API Key。
-3. 在本地配置凭据、替换示例输入，并确认本次预算。
-4. 选择 Python 或 cURL 执行。每一页都是独立请求。
+| 工具 | 指南范围 | 本仓库验收状态 |
+| --- | --- | --- |
+| [Claude](integrations/claude/README.zh-CN.md) | Claude Code；Claude 应用远程连接器 | 端到端待实测 |
+| [OpenAI](integrations/openai/README.zh-CN.md) | 区分 Codex、ChatGPT 和 API 接入 | 端到端待实测 |
+| [WorkBuddy](integrations/workbuddy/README.zh-CN.md) | 连接器 → 自定义连接器 | 端到端待实测 |
+| [TRAE](integrations/trae/README.zh-CN.md) | 当前客户端的远程 MCP 要求 | 传输与鉴权待实测 |
+| [千问办公](integrations/qwen_office/README.zh-CN.md) | 扩展 → 连接器 | 端到端待实测 |
+| [豆包工作](integrations/doubao_work/README.zh-CN.md) | 本机自定义连接器试用路径 | 会话工具挂载待实测 |
 
-示例不会自动重试、翻页或切换服务。超时不等于原请求没有执行；保留原幂等键，
-按返回的恢复指引处理，确认原任务后再决定是否发起新的付费执行。
+这些页面提供接入步骤，不代表每个客户端、版本都已验证。每篇标明文档依据，
+区分已核对步骤和实际连接结果。
 
-凭据和实际返回文件只保存在本地，入库响应只含合成数据。正式规则见
-[鉴权](https://docs.kleardata.ai/api/authentication)、
-[调用与费用](https://docs.kleardata.ai/api/calling)和
-[错误恢复](https://docs.kleardata.ai/api/errors)。
+## 配方如何组织
 
-## 本地开发
+一篇配方完成一个任务，写清目标、前置条件、命令、预期结果、预算、分页恢复和验证状态。
+同一任务的不同语言版本放在一起，共用请求与响应样例。Python 为主；高频基础调用补充
+Node.js；Java 按明确需求增加。cURL 保留在配方说明中。
 
-需要 Python 3.12+ 和 [uv](https://docs.astral.sh/uv/)：
+参数、价格与鉴权契约继续由正式文档维护。示例不自动重试、翻页或切换服务；
+结果未知时保留原幂等键。凭据和实际响应只保存在本地，入库样例只含合成数据。
+
+## 开发与贡献
+
+Python 检查需要 Python 3.12+ 和 [uv](https://docs.astral.sh/uv/)。
+JavaScript 检查需要 Node.js 22+，无需安装 npm 依赖。
 
 ```sh
 uv sync --frozen --group dev
 uv run --frozen python -m pytest -q
 uv run --frozen ruff check .
+npm test
 ```
 
-测试使用模拟 HTTP 传输，不执行付费 API 调用。接口契约由正式文档维护，
-本仓库提供客户端示例。
+测试模拟 HTTP，不执行 API 采购。架构、配方模板、语言策略和后续阶段见
+[贡献指南](CONTRIBUTING.md)。
 
 ## 许可证
 

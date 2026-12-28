@@ -109,11 +109,8 @@ def main() -> int:
         api_key = os.environ["KLEARDATA_API_KEY"].strip()
         if base_url not in PRODUCTION_ORIGINS:
             raise ValueError("Use a documented production API origin")
-        if (
-            not api_key
-            or not api_key.isascii()
-            or not args.idempotency_key.isascii()
-            or any(char in api_key + args.idempotency_key for char in "\r\n")
+        if not api_key or any(
+            not 32 <= ord(char) <= 126 for char in api_key + args.idempotency_key
         ):
             raise ValueError("Set valid credentials and an idempotency key")
         if (

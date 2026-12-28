@@ -10,9 +10,12 @@ from pathlib import Path
 import httpx
 import pytest
 
-from examples.xiaohongshu.note_comments import xhs_note_comments as example
+from examples.xiaohongshu.note_comments.python import main as example
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/xiaohongshu/note_comments"
+HTTP_CASES = json.loads(
+    (Path(__file__).parent / "fixtures/note_comments_http_cases.json").read_text()
+)
 
 
 @pytest.fixture
@@ -78,7 +81,7 @@ def test_one_page_preserves_response_and_explicit_request(
 
 
 @pytest.mark.parametrize(
-    "status,expected", [(202, 2), (307, 1), (401, 1), (402, 1), (429, 1), (503, 1)]
+    "status,expected", [(case["status"], case["exit_code"]) for case in HTTP_CASES]
 )
 def test_pending_rejection_and_redirect_are_not_success_or_retried(
     invocation, transport, capsys, status, expected
@@ -153,8 +156,14 @@ def test_business_data_is_preserved_without_an_extra_projection(
 
 @pytest.mark.parametrize(
     "broken",
-    ["json", "identity", "budget"],
-    ids=["invalid-json", "wrong-operation", "over-budget"],
+    ["json", "identity", "budget", "boolean-charge", "missing-id"],
+    ids=[
+        "invalid-json",
+        "wrong-operation",
+        "over-budget",
+        "boolean-charge",
+        "missing-id",
+    ],
 )
 def test_invalid_success_response_is_observable(invocation, transport, capsys, broken):
     replies, requests = transport
@@ -164,8 +173,12 @@ def test_invalid_success_response_is_observable(invocation, transport, capsys, b
     else:
         if broken == "identity":
             payload["meta"]["api_name"] = "another.operation"
-        else:
+        elif broken == "budget":
             payload["meta"]["credits_charged"] = 9
+        elif broken == "boolean-charge":
+            payload["meta"]["credits_charged"] = True
+        else:
+            del payload["meta"]["request_id"]
         response = httpx.Response(200, json=payload)
     replies.append(response)
 
@@ -202,7 +215,17 @@ def test_local_rejection_sends_no_request(
 
 @pytest.mark.parametrize(
     "invalid",
-    ["placeholder", "missing-note", "empty-note", "unicode-key", "unicode-idempotency"],
+    [
+        "placeholder",
+        "missing-note",
+        "empty-note",
+        "unicode-key",
+        "unicode-idempotency",
+        "control-key",
+        "control-idempotency",
+        "missing-file",
+        "json",
+    ],
 )
 def test_invalid_input_is_rejected_before_spending(
     invocation, transport, monkeypatch, capsys, invalid
@@ -216,13 +239,20 @@ def test_invalid_input_is_rejected_before_spending(
         body["input"]["note_id"] = "  "
     elif invalid == "unicode-key":
         monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-凭据")
-    else:
+    elif invalid == "control-key":
+        monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-\x01-key")
+    elif invalid in {"unicode-idempotency", "control-idempotency"}:
+        key = (
+            "synthetic-键" if invalid == "unicode-idempotency" else "synthetic-\x00-key"
+        )
         monkeypatch.setattr(
             sys,
             "argv",
-            ["example", "--input", str(path), "--idempotency-key", "synthetic-键"],
+            ["example", "--input", str(path), "--idempotency-key", key],
         )
-    path.write_text(json.dumps(body))
+    path.write_text("not-json" if invalid == "json" else json.dumps(body))
+    if invalid == "missing-file":
+        path.unlink()
 
     assert example.main() == 1
 
