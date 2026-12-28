@@ -1,0 +1,42 @@
+[
+  {
+    "status": 202,
+    "exit_code": 2
+  },
+  {
+    "status": 307,
+    "exit_code": 1
+  },
+  {
+    "status": 401,
+    "exit_code": 1
+  },
+  {
+    "status": 402,
+    "exit_code": 1
+  },
+  {
+    "status": 403,
+    "exit_code": 1
+  },
+  {
+    "status": 409,
+    "exit_code": 1
+  },
+  {
+    "status": 429,
+    "exit_code": 1
+  },
+  {
+    "status": 502,
+    "exit_code": 1
+  },
+  {
+    "status": 503,
+    "exit_code": 1
+  },
+  {
+    "status": 504,
+    "exit_code": 1
+  }
+]
