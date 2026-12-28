@@ -5,8 +5,9 @@
 找到笔记、读取上下文，再把一页评论导出为 CSV。此流程串联三个可运行 API 配方与一次本地转换，
 由用户分步确认，范围与预算明确。
 
-**验证状态：** 三个实际入口的合成 HTTP 串联测试与本地 CSV 测试通过。
-真实 API 成功、同键重放和结果恢复仍待验收，样例不含真实笔记、作者或评论。
+**验证状态：2026-12-28 KlearData 生产真实验收通过。** 三个指定版本的接口、跨语言同键重放、
+保存结果读取以及真实 15 行 CSV 均已验证，详见[回执](../../../docs/acceptance/xiaohongshu-2026-12-28.md)。
+入库样例不含真实笔记、作者或评论。
 
 ## 版本
 
@@ -37,7 +38,7 @@ v1 的失败不能证明 v2 不可用。
 结果保存为 `examples/xiaohongshu/note_search/page1.json`。
 v2 搜索样例不传可选筛选，取值以 v2 正式契约为准。
 
-只有 HTTP 200 且响应确认后，查看 `data.items[]`，选择一项 `model_type=note`、
+只有 HTTP 200 且响应确认后，查看 `data.data.items[]`，选择一项 `model_type=note`、
 `note.id` 非空的笔记。合法空结果时结束流程，不把广告、非笔记项或缺失标识当作有效笔记。
 
 ## 2. 读取所选笔记详情
@@ -45,7 +46,7 @@ v2 搜索样例不传可选筛选，取值以 v2 正式契约为准。
 打开[笔记详情](../note_detail/README.zh-CN.md)，将选中 ID 填入 `input.note_id`，
 确认该请求预算、生成独立新键并选择一种客户端运行。
 保存到 `examples/xiaohongshu/note_detail/page1.json`，核对返回 ID。
-已核对样例使用 `data[].note_list[]`，保留完整正文与字段。
+已核对样例使用 `data.data[].note_list[]`，保留完整正文与字段。
 
 ## 3. 读取一页评论
 

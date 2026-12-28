@@ -20,7 +20,8 @@ redirect is followed. Never commit your key or generated results.
 
 This workflow uses **search v2, detail v2, comments v1**. The shared clients enforce
 the matching HTTP version and exact `meta.api_name`; they do not switch versions.
-Saved results for all three use the common `/v1/native/results/{query_id}` endpoint.
+`data_projection_version=business-data-v1` describes the business envelope, not
+the HTTP operation version. Saved results for all three use the common `/v1/native/results/{query_id}` endpoint.
 
 ## One logical request, one saved key
 
@@ -62,15 +63,19 @@ The scripts check transport metadata, not the completeness of all business data.
 For HTTP 202, keep the original `job_id` and `status_url`. Follow the returned waiting
 instructions; do not submit the next workflow step while the result is unresolved.
 Saved reads use `GET /v1/native/results/{query_id}`. Use the original `job_id` or
-successful `meta.request_id`, encoding it with one runtime:
+successful `meta.request_id`. Success IDs currently use `kleardata-<query_id>`;
+remove exactly that display prefix before building the result URL. Pending `job_id`
+values are already raw IDs. Encode the resulting ID with one runtime:
 
 ```sh
 RESULT_ID='<original business request ID>'
+RESULT_ID="${RESULT_ID#kleardata-}"
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 ```
 
 ```sh
 RESULT_ID='<original business request ID>'
+RESULT_ID="${RESULT_ID#kleardata-}"
 RESULT_PATH="$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$RESULT_ID")"
 ```
 
@@ -97,7 +102,8 @@ means that no validated next page was provided. Do not construct cursors from ra
 business tokens. A page does not claim complete platform coverage.
 
 Public KlearData production documentation was checked on 2026-12-28. Fixtures are
-synthetic; offline tests are not live acceptance. Official contracts:
+synthetic. The [dated live receipt](../../docs/acceptance/xiaohongshu-2026-12-28.md)
+records the one-page workflow separately from offline tests. Official contracts:
 [authentication](https://docs.kleardata.ai/api/authentication),
 [calling and billing](https://docs.kleardata.ai/api/calling),
 [recovery](https://docs.kleardata.ai/api/errors).

@@ -18,7 +18,8 @@ export KLEARDATA_API_KEY='<你的 KlearData API Key>'
 ## 固定版本
 
 本流程固定使用**搜索 v2、详情 v2、评论 v1**。共享客户端检查对应 HTTP 版本和精确
-`meta.api_name`，不自动切换版本。三者的保存结果统一通过 `/v1/native/results/{query_id}` 读取。
+`meta.api_name`，不自动切换版本。`data_projection_version=business-data-v1` 描述业务封装，
+不等于 HTTP 接口版本。三者的保存结果统一通过 `/v1/native/results/{query_id}` 读取。
 
 ## 一次逻辑请求，保留一个键
 
@@ -55,15 +56,18 @@ REQUEST_KEY="$(node --input-type=module -e 'import { randomUUID } from "node:cry
 
 HTTP 202 时保留原 `job_id`、`status_url` 并遵守等待指引；结果未确认时停止流程，不进入下一步。
 保存结果通过 `GET /v1/native/results/{query_id}` 读取，使用原 `job_id` 或成功响应的
-`meta.request_id`。用一种运行时对其编码：
+`meta.request_id`。成功 ID 当前格式为 `kleardata-<query_id>`，构造读取 URL 前只移除这一层展示前缀；
+等待响应的 `job_id` 已是原始 ID。然后用一种运行时对其编码：
 
 ```sh
 RESULT_ID='<原业务请求标识>'
+RESULT_ID="${RESULT_ID#kleardata-}"
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 ```
 
 ```sh
 RESULT_ID='<原业务请求标识>'
+RESULT_ID="${RESULT_ID#kleardata-}"
 RESULT_PATH="$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$RESULT_ID")"
 ```
 
@@ -87,6 +91,7 @@ curl --silent --show-error --fail-with-body --max-time 30 \
 null 表示未提供经校验的下一页，不能从业务数据的原始 token 拼造 cursor。
 单页不代表平台完整覆盖。
 
-2026-12-28 已核对 KlearData 生产公开文档。入库样例为合成数据，离线通过不等于线上验收。
+2026-12-28 已核对 KlearData 生产公开文档。入库样例为合成数据，[真实验收回执](../../docs/acceptance/xiaohongshu-2026-12-28.md)单独记录了一页流程，
+不把离线测试当作线上验收。
 正式规则见[鉴权](https://docs.kleardata.ai/api/authentication)、
 [调用与费用](https://docs.kleardata.ai/api/calling)和[错误恢复](https://docs.kleardata.ai/api/errors)。

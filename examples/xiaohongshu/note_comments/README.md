@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Run and recover](../README.md) · [Complete workflow](../keyword_to_comments/)
 
-**Offline tested; live acceptance pending.** Public KlearData production contract checked on 2026-12-28. The JSON fixtures are synthetic.
+**Python/Node.js live verified in KlearData production on 2026-12-28.**
+See the [acceptance receipt](../../../docs/acceptance/xiaohongshu-2026-12-28.md).
+The JSON fixtures remain synthetic; they are not a complete business field list.
 
 `POST /v1/native/social/xhs/notes/comments` · `social.xhs.note.comments` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments)
 

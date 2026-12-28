@@ -170,9 +170,9 @@ def test_keyword_to_one_note_and_csv_uses_three_distinct_bounded_requests(
         saved.write_text(capsys.readouterr().out)
         payload = json.loads(saved.read_text())
         if operation == "search":
-            selected = payload["data"]["items"][0]["note"]["id"]
+            selected = payload["data"]["data"]["items"][0]["note"]["id"]
         elif operation == "detail":
-            assert payload["data"][0]["note_list"][0]["id"] == selected
+            assert payload["data"]["data"][0]["note_list"][0]["id"] == selected
         else:
             assert payload["data"]["data"]["comments"][0]["note_id"] == selected
             assert export_comments(saved, tmp_path / "comments.csv") == 1

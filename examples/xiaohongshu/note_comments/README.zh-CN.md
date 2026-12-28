@@ -2,7 +2,9 @@
 
 [English](README.md) · [运行与恢复](../README.zh-CN.md) · [完整流程](../keyword_to_comments/README.zh-CN.md)
 
-**离线测试通过，真实调用待验收。** 2026-12-28 已核对 KlearData 生产公开契约，JSON 样例为合成数据。
+**2026-12-28 已通过 KlearData 生产 Python / Node.js 真实验收。**
+详见[验收回执](../../../docs/acceptance/xiaohongshu-2026-12-28.md)。
+JSON 样例仍为合成数据，不代表完整业务字段清单。
 
 `POST /v1/native/social/xhs/notes/comments` · `social.xhs.note.comments` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments)
 

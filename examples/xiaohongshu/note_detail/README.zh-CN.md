@@ -2,7 +2,9 @@
 
 [English](README.md) · [运行与恢复](../README.zh-CN.md) · [完整流程](../keyword_to_comments/README.zh-CN.md)
 
-**离线测试通过，真实调用待验收。** 2026-12-28 已核对 KlearData 生产公开契约，JSON 样例为合成数据。
+**2026-12-28 已通过 KlearData 生产 Python / Node.js 真实验收。**
+详见[验收回执](../../../docs/acceptance/xiaohongshu-2026-12-28.md)。
+JSON 样例仍为合成数据，不代表完整业务字段清单。
 
 `POST /v2/native/social/xhs/notes/detail` · `social.xhs.note.detail.v2` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2)
 
@@ -11,7 +13,7 @@
 将 `input.note_id` 替换为搜索结果或完整笔记链接中的确切 ID，与后续评论请求使用相同值。
 短链接不能直接当作 note_id。
 
-合成传输样例使用 `data[]`，每个元素可包含 `note_list[]`，其中有
+合成传输样例使用 `data.data[]`，每个元素可包含 `note_list[]`，其中有
 `id`、`title`、`desc`、作者及其他可选字段。客户端保留数组原形，不擅自展平成单个对象。
 核对返回笔记 ID 是否与选中值一致。本次详情请求不自动获取评论或回复。
 

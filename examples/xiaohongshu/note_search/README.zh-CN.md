@@ -2,7 +2,9 @@
 
 [English](README.md) · [运行与恢复](../README.zh-CN.md) · [完整流程](../keyword_to_comments/README.zh-CN.md)
 
-**离线测试通过，真实调用待验收。** 2026-12-28 已核对 KlearData 生产公开契约，JSON 样例为合成数据。
+**2026-12-28 已通过 KlearData 生产 Python / Node.js 真实验收。**
+详见[验收回执](../../../docs/acceptance/xiaohongshu-2026-12-28.md)。
+JSON 样例仍为合成数据，不代表完整业务字段清单。
 
 `POST /v2/native/social/xhs/notes/search` · `social.xhs.note.search.v2` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2)
 
@@ -11,7 +13,7 @@
 替换请求文件的 `input.query`。样例只设置第 1 页，不传可选筛选。
 v2 是独立契约，使用该版本的正式筛选取值和完整 `meta.next_input`，不复用 v1 游标，也不假定 v1 默认筛选仍适用。
 
-合成传输样例使用 `data.items[]`，笔记标识为 `item.note.id`。条目可能不是笔记或存在缺失字段，
+合成传输样例使用 `data.data.items[]`，笔记标识为 `item.note.id`。条目可能不是笔记或存在缺失字段，
 只选择确有非空 ID 的笔记；合法空搜索时结束流程。v2 公开契约当前未提供已验证的响应样例，
 此合成结构不代表完整业务 schema 或线上可用性。
 

@@ -25,7 +25,7 @@ Start with the [keyword-to-comments workflow](../examples/xiaohongshu/keyword_to
 for Python, Node.js, or cURL. It supplies an explicit request budget and idempotency
 key, saves a full response, and explains pending jobs and result reads.
 
-The recipe is offline tested; live acceptance remains pending. A successful empty
+The version-correct workflow has a [dated live acceptance receipt](../docs/acceptance/xiaohongshu-2026-12-28.md). A successful empty
 page may still be charged. Keep the same input and key for the same logical request;
 a new page needs a new key and its own budget.
 
