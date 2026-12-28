@@ -1,23 +1,26 @@
 {
   "data": {
-    "items": [
-      {
-        "model_type": "note",
-        "note": {
-          "id": "synthetic-note-1",
-          "title": "合成笔记标题",
-          "desc": "合成笔记摘要",
-          "user": {
-            "nickname": "合成作者",
-            "userid": "synthetic-author-1"
+    "data": {
+      "items": [
+        {
+          "model_type": "note",
+          "note": {
+            "id": "synthetic-note-1",
+            "title": "合成笔记标题",
+            "desc": "合成笔记摘要",
+            "user": {
+              "nickname": "合成作者",
+              "userid": "synthetic-author-1"
+            }
           }
         }
-      }
-    ]
+      ]
+    },
+    "meta": {}
   },
   "meta": {
     "api_name": "social.xhs.note.search.v2",
-    "request_id": "kleardata-synthetic-search",
+    "request_id": "asklear-nsearch_synthetic_search",
     "credits_charged": 8,
     "latency_ms": 12,
     "next_input": null,

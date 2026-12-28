@@ -23,7 +23,7 @@ curl --silent --show-error --fail-with-body --max-time 30 \
 [关键词到评论流程](../examples/xiaohongshu/keyword_to_comments/README.zh-CN.md)，
 选择 Python、Node.js 或 cURL。配方提供显式预算、幂等键、完整响应保存和异步结果读取说明。
 
-该配方已通过离线测试，真实调用仍待验收。成功的空页也可能收费；
+该流程已完成指定版本的[真实验收](../docs/acceptance/xiaohongshu-2026-12-28.md)。成功的空页也可能收费；
 同一逻辑请求使用原输入和原键，新页面使用新键并单独确认预算。
 
 Asklear 用户显式选择自己的服务地址与匹配凭据；示例不会自动切换地址。

@@ -5,9 +5,10 @@
 Find a note, read its context, and export one page of comments. This is a bounded,
 manual workflow built from three runnable API recipes and one local transformation.
 
-**Verification:** the three-entrypoint workflow passes against synthetic HTTP replies,
-and CSV export is tested locally. Real API success, replay, and result recovery are
-still pending. The fixtures contain no real notes, authors or comments.
+**Live verified in KlearData production on 2026-12-28:** all three operations,
+cross-language same-key replay, saved-result reads, and a 15-row real CSV export.
+See the [acceptance receipt](../../../docs/acceptance/xiaohongshu-2026-12-28.md).
+Committed fixtures contain no real notes, authors or comments.
 
 ## Versions
 
@@ -42,7 +43,7 @@ from the repository root using Python, Node.js, or cURL. Edit its query and reta
 the request file, key, and full result as `examples/xiaohongshu/note_search/page1.json`.
 The v2 search example omits optional filters; use only the values published for v2.
 
-Only after a confirmed HTTP 200, inspect `data.items[]`. Select one item with
+Only after a confirmed HTTP 200, inspect `data.data.items[]`. Select one item with
 `model_type=note` and a nonempty `note.id`. A valid empty result ends this workflow.
 Do not mistake an ad/non-note item or a missing identifier for a usable note.
 
@@ -51,7 +52,7 @@ Do not mistake an ad/non-note item or a missing identifier for a usable note.
 Open [note detail](../note_detail/). Put the selected ID into its `input.note_id`,
 confirm that request's budget, generate a distinct key, and run one client.
 Save the result as `examples/xiaohongshu/note_detail/page1.json` and verify the ID.
-The checked example uses `data[].note_list[]`; preserve its full text and fields.
+The checked example uses `data.data[].note_list[]`; preserve its full text and fields.
 
 ## 3. Read one comments page
 

@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Run and recover](../README.md) · [Complete workflow](../keyword_to_comments/)
 
-**Offline tested; live acceptance pending.** Public KlearData production contract checked on 2026-12-28. The JSON fixtures are synthetic.
+**Python/Node.js live verified in KlearData production on 2026-12-28.**
+See the [acceptance receipt](../../../docs/acceptance/xiaohongshu-2026-12-28.md).
+The JSON fixtures remain synthetic; they are not a complete business field list.
 
 `POST /v2/native/social/xhs/notes/detail` · `social.xhs.note.detail.v2` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2)
 
@@ -11,7 +13,7 @@
 Replace `input.note_id` with an exact ID selected from search or a full note URL.
 The same ID will be used by the comments recipe. Short links are not note IDs.
 
-The synthetic transport fixture uses `data[]`, where each entry may
+The synthetic transport fixture uses `data.data[]`, where each entry may
 contain `note_list[]` with `id`, `title`, `desc`, author and additional optional fields.
 The client retains this list structure unchanged; it does not flatten or invent a
 single note object. Check the returned note ID against your selection.

@@ -17,14 +17,15 @@ bounded example, and keep the complete result for the next step.
 
 | Task | Languages | Verification |
 | --- | --- | --- |
-| [Search notes by keyword (v2)](examples/xiaohongshu/note_search/) | Python, Node.js, cURL | Offline tested; live pending |
-| [Read one note (v2)](examples/xiaohongshu/note_detail/) | Python, Node.js, cURL | Offline tested; live pending |
-| [Get Xiaohongshu / RED note comments (v1)](examples/xiaohongshu/note_comments/) | Python, Node.js, cURL | Python and Node.js offline tested; live acceptance pending |
+| [Search notes by keyword (v2)](examples/xiaohongshu/note_search/) | Python, Node.js, cURL | [Live verified 2026-12-28](docs/acceptance/xiaohongshu-2026-12-28.md) |
+| [Read one note (v2)](examples/xiaohongshu/note_detail/) | Python, Node.js, cURL | [Live verified 2026-12-28](docs/acceptance/xiaohongshu-2026-12-28.md) |
+| [Get Xiaohongshu / RED note comments (v1)](examples/xiaohongshu/note_comments/) | Python, Node.js, cURL | [Python/Node.js live verified](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [Export saved comments to CSV](examples/xiaohongshu/comments_to_csv/) | Python, no network | Offline tested |
-| [Keyword → one note → comments → CSV](examples/xiaohongshu/keyword_to_comments/) | Composes the recipes above | Synthetic end-to-end tested; live pending |
+| [Keyword → one note → comments → CSV](examples/xiaohongshu/keyword_to_comments/) | Composes the recipes above | [Live verified: 15 CSV rows](docs/acceptance/xiaohongshu-2026-12-28.md) |
 
-The API recipes use synthetic fixtures. Live success, successful same-key replay,
-and saved-result retrieval have not been accepted from this cookbook.
+The API recipes use synthetic fixtures. The [live acceptance receipt](docs/acceptance/xiaohongshu-2026-12-28.md)
+records the version-correct three-step run, same-key replay, saved-result reads,
+and real local CSV export. Verification is a dated, single-page observation.
 
 ## Connect your tools
 
