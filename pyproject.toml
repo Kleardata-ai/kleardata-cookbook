@@ -1,0 +1,15 @@
+[project]
+name = "kleardata-cookbook"
+version = "0.0.0"
+description = "Runnable examples for the KlearData API"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28,<1"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

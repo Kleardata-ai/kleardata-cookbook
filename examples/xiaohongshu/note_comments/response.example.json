@@ -1,0 +1,30 @@
+{
+  "data": {
+    "data": {
+      "comments": [
+        {
+          "id": "synthetic-comment-1",
+          "note_id": "synthetic-note-1",
+          "content": "这是一条合成评论，用于说明返回结构。",
+          "like_count": 2,
+          "sub_comment_count": 1,
+          "time": 1700000001,
+          "user": {
+            "nickname": "合成作者",
+            "userid": "synthetic-author-1"
+          }
+        }
+      ],
+      "has_more": false
+    }
+  },
+  "meta": {
+    "api_name": "social.xhs.note.comments",
+    "request_id": "kleardata-synthetic-example",
+    "credits_charged": 8,
+    "latency_ms": 12,
+    "next_input": null,
+    "data_projection_version": "business-data-v1",
+    "data_recovery_status": "retained_receipt"
+  }
+}
