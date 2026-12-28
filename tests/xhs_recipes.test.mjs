@@ -8,7 +8,7 @@ for (const operation of ['search', 'detail', 'comments']) {
   const recipe = 'note_' + operation;
   const root = new URL('../examples/xiaohongshu/' + recipe + '/', import.meta.url);
   const { main } = await import(new URL('nodejs/main.mjs', root));
-  for (const kind of ['success', 'wrong-operation', 'missing-input', 'placeholder', 'over-budget', 'budget-limit', 'unicode-query-limit']) {
+  for (const kind of ['success', 'wrong-operation', 'missing-input', 'placeholder', 'over-budget', 'budget-limit', 'stale-version', 'unicode-query-limit']) {
     if (kind === 'unicode-query-limit' && operation !== 'search') continue;
     test(operation + ' entrypoint: ' + kind, async t => {
       const directory = await mkdtemp(join(tmpdir(), 'kleardata-recipe-'));
@@ -29,6 +29,7 @@ for (const operation of ['search', 'detail', 'comments']) {
       if (kind === 'unicode-query-limit') body.input.query = '📝'.repeat(201);
       if (kind === 'budget-limit') body.max_credits = 1_000_000_001;
       const payload = JSON.parse(await readFile(new URL('response.example.json', root)));
+      if (kind === 'stale-version') payload.meta.api_name = 'social.xhs.note.' + operation + (operation === 'comments' ? '.v2' : '');
       if (kind === 'wrong-operation') payload.meta.api_name = 'another.operation';
       if (kind === 'over-budget') payload.meta.credits_charged = body.max_credits + 1;
       const path = join(directory, 'request.json');
@@ -48,7 +49,7 @@ for (const operation of ['search', 'detail', 'comments']) {
       assert.equal(result, localRejection ? 1 : kind === 'success' ? 0 : 2);
       assert.equal(calls.length, localRejection ? 0 : 1);
       if (calls.length) {
-        assert.equal(calls[0][0], 'https://api.kleardata.ai/v1/native/social/xhs/notes/' + operation);
+        assert.equal(calls[0][0], 'https://api.kleardata.ai' + (operation === 'comments' ? '/v1/native/social/xhs/notes/comments' : '/v2/native/social/xhs/notes/' + operation));
         assert.equal(calls[0][1].headers['Idempotency-Key'], 'original-' + operation);
         assert.deepEqual(JSON.parse(calls[0][1].body), body);
         assert.deepEqual(JSON.parse(output), payload);

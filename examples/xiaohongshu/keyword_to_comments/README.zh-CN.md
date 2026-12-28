@@ -8,6 +8,17 @@
 **验证状态：** 三个实际入口的合成 HTTP 串联测试与本地 CSV 测试通过。
 真实 API 成功、同键重放和结果恢复仍待验收，样例不含真实笔记、作者或评论。
 
+## 版本
+
+| 步骤 | HTTP 路径 | 预期 meta.api_name |
+| --- | --- | --- |
+| 搜索 v2 | `/v2/native/social/xhs/notes/search` | `social.xhs.note.search.v2` |
+| 详情 v2 | `/v2/native/social/xhs/notes/detail` | `social.xhs.note.detail.v2` |
+| 评论 v1 | `/v1/native/social/xhs/notes/comments` | `social.xhs.note.comments` |
+
+v1 与 v2 是独立契约，跨步骤传递选中的笔记 ID，不混用游标或幂等键。
+v1 的失败不能证明 v2 不可用。
+
 ## 范围与预算
 
 - 一个关键词、一页搜索。
@@ -24,9 +35,9 @@
 先完成[共用设置](../README.zh-CN.md)，再从仓库根目录按[笔记搜索](../note_search/README.zh-CN.md)
 选择 Python、Node.js 或 cURL。修改关键词，保留请求文件、原键与完整结果，
 结果保存为 `examples/xiaohongshu/note_search/page1.json`。
-搜索样例显式使用不限类型与时间的筛选，请按正式取值确认实际范围。
+v2 搜索样例不传可选筛选，取值以 v2 正式契约为准。
 
-只有 HTTP 200 且响应确认后，查看 `data.data.items[]`，选择一项 `model_type=note`、
+只有 HTTP 200 且响应确认后，查看 `data.items[]`，选择一项 `model_type=note`、
 `note.id` 非空的笔记。合法空结果时结束流程，不把广告、非笔记项或缺失标识当作有效笔记。
 
 ## 2. 读取所选笔记详情
@@ -34,7 +45,7 @@
 打开[笔记详情](../note_detail/README.zh-CN.md)，将选中 ID 填入 `input.note_id`，
 确认该请求预算、生成独立新键并选择一种客户端运行。
 保存到 `examples/xiaohongshu/note_detail/page1.json`，核对返回 ID。
-已核对样例使用 `data.data[].note_list[]`，保留完整正文与字段。
+已核对样例使用 `data[].note_list[]`，保留完整正文与字段。
 
 ## 3. 读取一页评论
 

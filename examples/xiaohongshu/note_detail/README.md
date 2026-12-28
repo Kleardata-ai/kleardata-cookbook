@@ -4,18 +4,20 @@
 
 **Offline tested; live acceptance pending.** Public KlearData production contract checked on 2026-12-28. The JSON fixtures are synthetic.
 
-`POST /v1/native/social/xhs/notes/detail` · `social.xhs.note.detail` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail)
+`POST /v2/native/social/xhs/notes/detail` · `social.xhs.note.detail.v2` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2)
 
 ## Input and expected result
 
 Replace `input.note_id` with an exact ID selected from search or a full note URL.
 The same ID will be used by the comments recipe. Short links are not note IDs.
 
-The checked public response example uses `data.data[]`, where each entry may
+The synthetic transport fixture uses `data[]`, where each entry may
 contain `note_list[]` with `id`, `title`, `desc`, author and additional optional fields.
 The client retains this list structure unchanged; it does not flatten or invent a
 single note object. Check the returned note ID against your selection.
 This detail request fetches no comments or replies automatically.
+
+The v2 public contract has no verified response sample yet; the fixture is illustrative and not a complete schema.
 
 ## Run one request
 
@@ -48,7 +50,7 @@ cURL 7.76+ alternative:
 
 ```sh
 curl --silent --show-error --fail-with-body --max-time 130 \
-  --request POST "$ASKLEAR_BASE_URL/v1/native/social/xhs/notes/detail" \
+  --request POST "$ASKLEAR_BASE_URL/v2/native/social/xhs/notes/detail" \
   --header "Authorization: Bearer $ASKLEAR_API_KEY" \
   --header "Idempotency-Key: $REQUEST_KEY" \
   --header 'Content-Type: application/json' --data-binary @"$RECIPE/request.json" \

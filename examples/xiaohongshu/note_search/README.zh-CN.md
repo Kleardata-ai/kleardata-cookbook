@@ -4,18 +4,16 @@
 
 **离线测试通过，真实调用待验收。** 2026-12-28 已核对 KlearData 生产公开契约，JSON 样例为合成数据。
 
-`POST /v1/native/social/xhs/notes/search` · `social.xhs.note.search` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search)
+`POST /v2/native/social/xhs/notes/search` · `social.xhs.note.search.v2` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2)
 
 ## 输入与预期结果
 
-替换请求文件的 `input.query`。样例显式使用第 1 页、`sort_type=general`，
-`note_type` 与 `note_time` 均为空字符串，表示不限类型与时间。
-省略后两者时，正式文档保留普通笔记、过去一周的默认范围。
-使用正式发布的取值；schema 接受不证明搜索召回或排序质量。
+替换请求文件的 `input.query`。样例只设置第 1 页，不传可选筛选。
+v2 是独立契约，使用该版本的正式筛选取值和完整 `meta.next_input`，不复用 v1 游标，也不假定 v1 默认筛选仍适用。
 
-合成响应的笔记位于 `data.data.items[]`，标识为 `item.note.id`。
-不同条目的类型可能不同，也可能缺失 note 或字段为 null。
-只选择实际笔记记录的非空 ID 继续详情或评论；合法空搜索结果时停止，不猜测后续输入。
+合成传输样例使用 `data.items[]`，笔记标识为 `item.note.id`。条目可能不是笔记或存在缺失字段，
+只选择确有非空 ID 的笔记；合法空搜索时结束流程。v2 公开契约当前未提供已验证的响应样例，
+此合成结构不代表完整业务 schema 或线上可用性。
 
 ## 执行一次请求
 
@@ -48,7 +46,7 @@ node "$RECIPE/nodejs/main.mjs" \
 
 ```sh
 curl --silent --show-error --fail-with-body --max-time 130 \
-  --request POST "$ASKLEAR_BASE_URL/v1/native/social/xhs/notes/search" \
+  --request POST "$ASKLEAR_BASE_URL/v2/native/social/xhs/notes/search" \
   --header "Authorization: Bearer $ASKLEAR_API_KEY" \
   --header "Idempotency-Key: $REQUEST_KEY" \
   --header 'Content-Type: application/json' --data-binary @"$RECIPE/request.json" \
