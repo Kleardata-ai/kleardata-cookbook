@@ -4,16 +4,18 @@
 
 **离线测试通过，真实调用待验收。** 2026-12-28 已核对 KlearData 生产公开契约，JSON 样例为合成数据。
 
-`POST /v1/native/social/xhs/notes/detail` · `social.xhs.note.detail` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail)
+`POST /v2/native/social/xhs/notes/detail` · `social.xhs.note.detail.v2` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2)
 
 ## 输入与预期结果
 
 将 `input.note_id` 替换为搜索结果或完整笔记链接中的确切 ID，与后续评论请求使用相同值。
 短链接不能直接当作 note_id。
 
-已核对的公开响应样例使用 `data.data[]`，每个元素可包含 `note_list[]`，其中有
+合成传输样例使用 `data[]`，每个元素可包含 `note_list[]`，其中有
 `id`、`title`、`desc`、作者及其他可选字段。客户端保留数组原形，不擅自展平成单个对象。
 核对返回笔记 ID 是否与选中值一致。本次详情请求不自动获取评论或回复。
+
+v2 公开契约尚无已验证的响应样例，合成结构只用于说明，不是完整 schema。
 
 ## 执行一次请求
 
@@ -46,7 +48,7 @@ node "$RECIPE/nodejs/main.mjs" \
 
 ```sh
 curl --silent --show-error --fail-with-body --max-time 130 \
-  --request POST "$KLEARDATA_BASE_URL/v1/native/social/xhs/notes/detail" \
+  --request POST "$KLEARDATA_BASE_URL/v2/native/social/xhs/notes/detail" \
   --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --header "Idempotency-Key: $REQUEST_KEY" \
   --header 'Content-Type: application/json' --data-binary @"$RECIPE/request.json" \

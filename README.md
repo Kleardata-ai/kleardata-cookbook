@@ -17,9 +17,9 @@ bounded example, and keep the complete result for the next step.
 
 | Task | Languages | Verification |
 | --- | --- | --- |
-| [Search notes by keyword](examples/xiaohongshu/note_search/) | Python, Node.js, cURL | Offline tested; live pending |
-| [Read one note](examples/xiaohongshu/note_detail/) | Python, Node.js, cURL | Offline tested; live pending |
-| [Get Xiaohongshu / RED note comments](examples/xiaohongshu/note_comments/) | Python, Node.js, cURL | Python and Node.js offline tested; live acceptance pending |
+| [Search notes by keyword (v2)](examples/xiaohongshu/note_search/) | Python, Node.js, cURL | Offline tested; live pending |
+| [Read one note (v2)](examples/xiaohongshu/note_detail/) | Python, Node.js, cURL | Offline tested; live pending |
+| [Get Xiaohongshu / RED note comments (v1)](examples/xiaohongshu/note_comments/) | Python, Node.js, cURL | Python and Node.js offline tested; live acceptance pending |
 | [Export saved comments to CSV](examples/xiaohongshu/comments_to_csv/) | Python, no network | Offline tested |
 | [Keyword → one note → comments → CSV](examples/xiaohongshu/keyword_to_comments/) | Composes the recipes above | Synthetic end-to-end tested; live pending |
 

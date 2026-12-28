@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1] / "examples/xiaohongshu"
         "placeholder",
         "over-budget",
         "budget-limit",
+        "stale-version",
     ],
 )
 def test_task_entrypoints_keep_their_own_route_input_and_response_identity(
@@ -52,6 +53,10 @@ def test_task_entrypoints_keep_their_own_route_input_and_response_identity(
     if case == "budget-limit":
         body["max_credits"] = 1_000_000_001
     payload = json.loads((ROOT / recipe / "response.example.json").read_text())
+    if case == "stale-version":
+        payload["meta"]["api_name"] = (
+            "social.xhs.note." + operation + (".v2" if operation == "comments" else "")
+        )
     if case == "wrong-operation":
         payload["meta"]["api_name"] = "another.operation"
     if case == "over-budget":
@@ -83,7 +88,11 @@ def test_task_entrypoints_keep_their_own_route_input_and_response_identity(
     assert result == (1 if local_rejection else 0 if case == "success" else 2)
     assert len(calls) == (0 if local_rejection else 1)
     if calls:
-        assert calls[0].url.path == "/v1/native/social/xhs/notes/" + operation
+        assert calls[0].url.path == (
+            "/v1/native/social/xhs/notes/comments"
+            if operation == "comments"
+            else "/v2/native/social/xhs/notes/" + operation
+        )
         assert calls[0].headers["Idempotency-Key"] == "original-" + operation
         assert json.loads(calls[0].content) == body
         assert json.loads(capsys.readouterr().out) == payload
@@ -161,9 +170,9 @@ def test_keyword_to_one_note_and_csv_uses_three_distinct_bounded_requests(
         saved.write_text(capsys.readouterr().out)
         payload = json.loads(saved.read_text())
         if operation == "search":
-            selected = payload["data"]["data"]["items"][0]["note"]["id"]
+            selected = payload["data"]["items"][0]["note"]["id"]
         elif operation == "detail":
-            assert payload["data"]["data"][0]["note_list"][0]["id"] == selected
+            assert payload["data"][0]["note_list"][0]["id"] == selected
         else:
             assert payload["data"]["data"]["comments"][0]["note_id"] == selected
             assert export_comments(saved, tmp_path / "comments.csv") == 1

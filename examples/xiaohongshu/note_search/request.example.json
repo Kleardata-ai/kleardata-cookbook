@@ -1,10 +1,7 @@
 {
   "input": {
     "query": "REPLACE_WITH_YOUR_QUERY",
-    "page": 1,
-    "note_time": "",
-    "note_type": "",
-    "sort_type": "general"
+    "page": 1
   },
   "max_credits": 8
 }

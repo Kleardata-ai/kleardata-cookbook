@@ -1,23 +1,21 @@
 {
-  "data": {
-    "data": [
-      {
-        "note_list": [
-          {
-            "id": "synthetic-note-1",
-            "title": "合成笔记标题",
-            "desc": "合成笔记正文",
-            "user": {
-              "nickname": "合成作者",
-              "userid": "synthetic-author-1"
-            }
+  "data": [
+    {
+      "note_list": [
+        {
+          "id": "synthetic-note-1",
+          "title": "合成笔记标题",
+          "desc": "合成笔记正文",
+          "user": {
+            "nickname": "合成作者",
+            "userid": "synthetic-author-1"
           }
-        ]
-      }
-    ]
-  },
+        }
+      ]
+    }
+  ],
   "meta": {
-    "api_name": "social.xhs.note.detail",
+    "api_name": "social.xhs.note.detail.v2",
     "request_id": "kleardata-synthetic-detail",
     "credits_charged": 8,
     "latency_ms": 12,

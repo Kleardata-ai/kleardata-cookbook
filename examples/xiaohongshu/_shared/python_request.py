@@ -24,6 +24,8 @@ async def _request_page(
     operation: Operation,
 ) -> int:
     """Send one bounded request and preserve the response on standard output."""
+    version = "v1" if operation == "comments" else "v2"
+    api_name = "social.xhs.note." + operation + (".v2" if version == "v2" else "")
     try:
         async with (
             asyncio.timeout(130),
@@ -33,7 +35,7 @@ async def _request_page(
             ) as client,
         ):
             response = await client.post(
-                base_url + "/v1/native/social/xhs/notes/" + operation,
+                base_url + f"/{version}/native/social/xhs/notes/" + operation,
                 json=body,
                 headers={
                     "Authorization": "Bearer " + api_key,
@@ -72,7 +74,7 @@ async def _request_page(
     meta = payload.get("meta") if isinstance(payload, dict) else None
     if (
         not isinstance(meta, dict)
-        or meta.get("api_name") != "social.xhs.note." + operation
+        or meta.get("api_name") != api_name
         or "data" not in payload
         or not isinstance(meta.get("request_id"), str)
         or not meta["request_id"]

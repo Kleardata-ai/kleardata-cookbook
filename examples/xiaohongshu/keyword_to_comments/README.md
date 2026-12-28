@@ -9,6 +9,17 @@ manual workflow built from three runnable API recipes and one local transformati
 and CSV export is tested locally. Real API success, replay, and result recovery are
 still pending. The fixtures contain no real notes, authors or comments.
 
+## Versions
+
+| Step | HTTP path | Expected meta.api_name |
+| --- | --- | --- |
+| Search v2 | `/v2/native/social/xhs/notes/search` | `social.xhs.note.search.v2` |
+| Detail v2 | `/v2/native/social/xhs/notes/detail` | `social.xhs.note.detail.v2` |
+| Comments v1 | `/v1/native/social/xhs/notes/comments` | `social.xhs.note.comments` |
+
+v1 and v2 are independent contracts. Share the selected note ID, not cursors or
+idempotency keys, between operations. A failed v1 attempt does not establish v2 availability.
+
 ## Scope and budget
 
 - One keyword and one search page.
@@ -29,10 +40,9 @@ get around the scope or budget.
 Complete [shared setup](../README.md), then run [note search](../note_search/)
 from the repository root using Python, Node.js, or cURL. Edit its query and retain
 the request file, key, and full result as `examples/xiaohongshu/note_search/page1.json`.
-The search example explicitly requests unrestricted note type and publication time;
-choose the documented filters deliberately.
+The v2 search example omits optional filters; use only the values published for v2.
 
-Only after a confirmed HTTP 200, inspect `data.data.items[]`. Select one item with
+Only after a confirmed HTTP 200, inspect `data.items[]`. Select one item with
 `model_type=note` and a nonempty `note.id`. A valid empty result ends this workflow.
 Do not mistake an ad/non-note item or a missing identifier for a usable note.
 
@@ -41,7 +51,7 @@ Do not mistake an ad/non-note item or a missing identifier for a usable note.
 Open [note detail](../note_detail/). Put the selected ID into its `input.note_id`,
 confirm that request's budget, generate a distinct key, and run one client.
 Save the result as `examples/xiaohongshu/note_detail/page1.json` and verify the ID.
-The checked example uses `data.data[].note_list[]`; preserve its full text and fields.
+The checked example uses `data[].note_list[]`; preserve its full text and fields.
 
 ## 3. Read one comments page
 

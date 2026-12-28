@@ -16,6 +16,12 @@ These examples explicitly select **KlearData production**. KlearData users may s
 `https://api.kleardata.ai` with credentials for that service. No automatic switch or
 redirect is followed. Never commit your key or generated results.
 
+## Fixed versions
+
+This workflow uses **search v2, detail v2, comments v1**. The shared clients enforce
+the matching HTTP version and exact `meta.api_name`; they do not switch versions.
+Saved results for all three use the common `/v1/native/results/{query_id}` endpoint.
+
 ## One logical request, one saved key
 
 Each recipe has a synthetic request file. Copy it to `request.json` once, replace

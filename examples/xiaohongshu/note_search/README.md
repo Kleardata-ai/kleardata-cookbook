@@ -4,19 +4,19 @@
 
 **Offline tested; live acceptance pending.** Public KlearData production contract checked on 2026-12-28. The JSON fixtures are synthetic.
 
-`POST /v1/native/social/xhs/notes/search` · `social.xhs.note.search` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search)
+`POST /v2/native/social/xhs/notes/search` · `social.xhs.note.search.v2` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2)
 
 ## Input and expected result
 
-Replace `input.query` in the request file. The example explicitly sets page 1,
-`sort_type=general`, and empty `note_type` / `note_time` for unrestricted filters.
-Omitting the last two fields retains the documented regular-note / past-week defaults.
-Use the exact published values; schema acceptance does not prove search recall or ranking quality.
+Replace `input.query` in the request file. The example sets page 1 and omits
+optional filters. v2 is an independent contract: use its documented filter values
+and complete `meta.next_input`; do not reuse v1 cursors or assume v1 filter defaults.
 
-The synthetic response has notes at `data.data.items[]`, with the identifier in
-`item.note.id`. Items can have different model types, absent notes or null fields.
-Choose one actual note record and its nonempty ID before requesting detail or comments.
-A valid empty result ends this task without speculative follow-up calls.
+The synthetic transport fixture has notes at `data.items[]`, with the identifier
+in `item.note.id`. Items may be non-note records or have missing fields. Select
+one actual note with a nonempty ID. A valid empty search ends this workflow.
+The public v2 contract currently has no verified response sample; this illustrative
+fixture is not a complete business schema or proof of live availability.
 
 ## Run one request
 
@@ -49,7 +49,7 @@ cURL 7.76+ alternative:
 
 ```sh
 curl --silent --show-error --fail-with-body --max-time 130 \
-  --request POST "$KLEARDATA_BASE_URL/v1/native/social/xhs/notes/search" \
+  --request POST "$KLEARDATA_BASE_URL/v2/native/social/xhs/notes/search" \
   --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --header "Idempotency-Key: $REQUEST_KEY" \
   --header 'Content-Type: application/json' --data-binary @"$RECIPE/request.json" \

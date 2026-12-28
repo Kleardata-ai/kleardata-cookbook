@@ -5,6 +5,8 @@ import { parseArgs } from 'node:util';
 const ORIGINS = new Set(['https://api.kleardata.ai', 'https://api.kleardata.ai']);
 
 export async function run(operation, args = process.argv.slice(2)) {
+  const version = operation === 'comments' ? 'v1' : 'v2';
+  const apiName = 'social.xhs.note.' + operation + (version === 'v2' ? '.v2' : '');
   let baseUrl, apiKey, key, body;
   try {
     const { values } = parseArgs({
@@ -44,7 +46,7 @@ export async function run(operation, args = process.argv.slice(2)) {
 
   let response, text;
   try {
-    response = await fetch(baseUrl + '/v1/native/social/xhs/notes/' + operation, {
+    response = await fetch(baseUrl + '/' + version + '/native/social/xhs/notes/' + operation, {
       method: 'POST',
       redirect: 'manual',
       signal: AbortSignal.timeout(130_000),
@@ -80,7 +82,7 @@ export async function run(operation, args = process.argv.slice(2)) {
   }
   const meta = payload?.meta;
   if (!meta || typeof meta !== 'object' || Array.isArray(meta)
-      || meta.api_name !== 'social.xhs.note.' + operation || !Object.hasOwn(payload, 'data')
+      || meta.api_name !== apiName || !Object.hasOwn(payload, 'data')
       || typeof meta.request_id !== 'string' || !meta.request_id
       || !Number.isSafeInteger(meta.credits_charged)
       || meta.credits_charged < 0 || meta.credits_charged > body.max_credits) {
