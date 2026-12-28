@@ -23,6 +23,10 @@ the matching HTTP version and exact `meta.api_name`; they do not switch versions
 `data_projection_version=business-data-v1` describes the business envelope, not
 the HTTP operation version. Saved results for all three use the common `/v1/native/results/{query_id}` endpoint.
 
+The additional [reply recipe](comment_replies/) uses v1 and requires both a note
+and parent comment ID. See [pagination and replies](pagination_and_replies/) for
+explicit continuation steps.
+
 ## One logical request, one saved key
 
 Each recipe has a synthetic request file. Copy it to `request.json` once, replace

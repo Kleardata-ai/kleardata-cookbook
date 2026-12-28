@@ -20,6 +20,8 @@
 | [按关键词搜索笔记（v2）](examples/xiaohongshu/note_search/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-28 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [读取一篇笔记详情（v2）](examples/xiaohongshu/note_detail/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-28 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [获取小红书笔记评论（v1）](examples/xiaohongshu/note_comments/README.zh-CN.md) | Python、Node.js、cURL | [Python / Node.js 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
+| [读取评论回复（v1）](examples/xiaohongshu/comment_replies/README.zh-CN.md) | Python、Node.js、cURL | [离线通过，真实验收阻塞](docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md) |
+| [分页与回复](examples/xiaohongshu/pagination_and_replies/README.zh-CN.md) | 显式分页步骤 | [搜索续页通过，评论/回复阻塞](docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md) |
 | [已保存评论转 CSV](examples/xiaohongshu/comments_to_csv/README.zh-CN.md) | Python，无网络 | 离线通过 |
 | [关键词→一篇笔记→评论→CSV](examples/xiaohongshu/keyword_to_comments/README.zh-CN.md) | 串联以上配方 | [真实流程通过，CSV 15 行](docs/acceptance/xiaohongshu-2026-12-28.md) |
 

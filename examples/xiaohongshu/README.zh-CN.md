@@ -21,6 +21,9 @@ export ASKLEAR_API_KEY='<你的 KlearData API Key>'
 `meta.api_name`，不自动切换版本。`data_projection_version=business-data-v1` 描述业务封装，
 不等于 HTTP 接口版本。三者的保存结果统一通过 `/v1/native/results/{query_id}` 读取。
 
+新增[回复配方](comment_replies/README.zh-CN.md)使用 v1，同时需要笔记和父评论 ID。
+显式续页方法见[分页与回复](pagination_and_replies/README.zh-CN.md)。
+
 ## 一次逻辑请求，保留一个键
 
 每篇配方都有合成请求文件，首次复制为 `request.json`，替换必填占位符并确认 `max_credits`。
