@@ -1,0 +1,81 @@
+# Contributing
+
+[Cookbook](README.md) · [中文入口](README.zh-CN.md)
+
+## Architecture
+
+- `quickstarts/`: choose REST, MCP, or CLI and complete the first connection.
+- `examples/<domain>/<task>/`: one concrete task and its expected output. Language
+  implementations live in `python/` and, where justified, `nodejs/` or `java/`.
+- `integrations/<client>/`: native client setup and observed compatibility.
+- `tests/`: behavior tests; shared HTTP cases and request/response fixtures are
+  reused across languages.
+- `templates/`: authoring templates, not recipes listed as ready to run.
+
+Create a directory when its first useful content exists. Keep task paths stable;
+do not organize the repository into parallel Python/JavaScript/Java copies.
+Full API contracts, price tables, SDK implementations, and production operations
+belong to their existing owners rather than this repository.
+
+## Add a recipe
+
+Copy [the English template](templates/recipe.md) and
+[the Chinese template](templates/recipe.zh-CN.md) into a task directory. Explain
+one user goal, its inputs, and a checkable output. Prefer a README and a runnable
+script; use a notebook when intermediate analysis or charts improve the explanation.
+Keep language-neutral request and response fixtures in the task directory and
+mark synthetic data explicitly. Translate prose while sharing executable code.
+
+Python is the primary implementation. Add Node.js for a common application use
+case, cURL for basic calls, and Java for a concrete user need. Languages may share
+test cases but must pass their own runtime checks. A language being listed does
+not establish its live acceptance.
+
+For integrations, state the exact product (for example Claude Code versus Claude
+web, or Codex versus the OpenAI API), source URL, date checked, and client version
+when actually tested. Link common MCP setup instead of copying its full contract.
+Do not invent menu items, headers, authentication modes, or compatibility claims.
+
+## Verification
+
+New request logic needs observable tests for success, valid empty data, rejection,
+unknown outcomes, and preservation of the original request identity. Check budgets,
+redirect handling, credentials, and whether another HTTP call was made. Default
+tests are offline; a pull request must not spend user Credits.
+
+```sh
+uv sync --frozen --group dev
+uv run --frozen python -m pytest -q
+uv run --frozen ruff check .
+uv run --frozen ruff format --check examples tests
+npm test
+git diff --check
+```
+
+Check local Markdown links and shell syntax when changing guides. Record actual
+commands, results, runtime versions, and skipped checks in the pull request.
+Live acceptance additionally records the selected service/environment, date,
+operation, caller version, and safe outcome. Never commit API keys, OAuth tokens,
+cookies, real comments, or private connection details. Synthetic fixture files
+remain tracked; generated local requests and responses stay ignored.
+
+## Verification labels
+
+- **Offline tested**: the listed language's behavior tests passed against mocks.
+- **Setup documented**: instructions have a linked source; no client success is implied.
+- **Trial / pending**: the transport, authorization, or tool mount still needs acceptance.
+- **Live verified**: provide the date, client/runtime version, service, and observed
+  result; distinguish connection checks from successful paid data retrieval.
+
+## Staged rollout / 逐步展开
+
+1. **Current stage / 当前阶段**: three navigation layers; Python and Node.js comments
+   recipe; REST/MCP/CLI starts; six client guides with explicit verification states.
+2. **Next / 下一阶段**: accept the first live recipe within a separately approved budget,
+   then add a local comments-JSON-to-CSV task reusing a saved result. Test clients
+   individually and record versions before marking their connections verified.
+3. **As demand grows / 按需求扩展**: add task-driven commerce recipes, Java, and an
+   automatically generated index when manual navigation becomes costly.
+
+The current stage does not create empty future domains, a full SDK, a separate
+website, or an automated index. Their maintenance cost needs actual content demand.

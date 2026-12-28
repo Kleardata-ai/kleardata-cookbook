@@ -3,7 +3,7 @@
 [简体中文](README.zh-CN.md) · [Cookbook](../../../README.md) · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments)
 
 Fetch one page of top-level comments from a Xiaohongshu (RED / 小红书) note with
-Python or cURL. Replies to individual comments are a separate operation.
+Python, Node.js, or cURL. Replies to individual comments are a separate operation.
 
 **Verification: offline tested; live acceptance pending.** The committed response
 is synthetic. This candidate does not establish current API availability or
@@ -15,6 +15,7 @@ successful live replay and result retrieval.
 | Operation | `social.xhs.note.comments` |
 | Default service | `https://api.kleardata.ai` |
 | Python | 3.12+, with `httpx>=0.28,<1` |
+| Node.js | 22+, native `fetch`, no npm dependencies |
 | Request scope | One page; no automatic retry or pagination |
 
 ## Prepare your request
@@ -46,7 +47,8 @@ authorized to access. In a full note URL, it is usually the segment after
 the current price and your account's terms before executing. Successful pages,
 including valid empty pages, are charged under the service contract.
 
-Generate and retain a key for this logical request:
+For a new logical request, Python/cURL users can generate a key below; Node.js
+users can use the native command in the Node.js section. Retain this key:
 
 ```sh
 REQUEST_KEY="$(python3 -c 'import uuid; print(uuid.uuid4())')"
@@ -60,19 +62,34 @@ page or changed input is a new request with a new key and its own budget.
 With [uv](https://docs.astral.sh/uv/), run from this recipe's directory:
 
 ```sh
-uv run --no-project --with 'httpx>=0.28,<1' python xhs_note_comments.py \
+uv run --no-project --with 'httpx>=0.28,<1' python python/main.py \
   --input request.json --idempotency-key "$REQUEST_KEY" > page1.json
 ```
 
-If `httpx` is already installed, use `python3 xhs_note_comments.py` with the same
+If `httpx` is already installed, use `python3 python/main.py` with the same
 arguments. The complete response goes to standard output; diagnostics go to
-standard error. The script sends one POST and waits at most 130 seconds.
+standard error. Each script sends one POST and waits at most 130 seconds.
 
 | Exit | Meaning |
 | --- | --- |
 | `0` | HTTP 200 with matching operation, request identity, and a charge within the supplied budget |
 | `1` | Invalid local input/configuration or a non-200/202 HTTP response; inspect the saved response |
 | `2` | Pending job, unknown network outcome, or an unverifiable response; retain the original identity |
+
+## Node.js
+
+Node.js 22+ uses native `fetch` and needs no npm installation. From the same recipe
+directory, generate a key only for a **new** request, then run the client.
+For recovery or replay, skip key generation and reuse the original value.
+
+```sh
+REQUEST_KEY="$(node --input-type=module -e 'import { randomUUID } from "node:crypto"; console.log(randomUUID())')"
+node nodejs/main.mjs --input request.json --idempotency-key "$REQUEST_KEY" > page1.json
+```
+
+Choose one client for a logical request. Node.js uses the same exit codes, budget,
+130-second total deadline, and no-retry/no-redirect behavior as Python. Both versions
+share the JSON fixtures and HTTP status cases; each has its own offline tests.
 
 ## cURL
 
@@ -122,9 +139,27 @@ response's `meta.request_id`. Reading a saved result does not request another pa
 
 Use the original ID below. Keep the configured service origin when sending credentials:
 
+Set the original ID, then encode it with either runtime:
+
 ```sh
 RESULT_ID='<original business request ID>'
+```
+
+Python:
+
+```sh
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
+```
+
+Node.js (no Python dependency):
+
+```sh
+RESULT_PATH="$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$RESULT_ID")"
+```
+
+Read the saved result:
+
+```sh
 curl --silent --show-error --fail-with-body --max-time 30 \
   "$ASKLEAR_BASE_URL/v1/native/results/$RESULT_PATH" \
   --header "Authorization: Bearer $ASKLEAR_API_KEY" \
