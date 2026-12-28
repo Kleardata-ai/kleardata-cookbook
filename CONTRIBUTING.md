@@ -7,6 +7,8 @@
 - `quickstarts/`: choose REST, MCP, or CLI and complete the first connection.
 - `examples/<domain>/<task>/`: one concrete task and its expected output. Language
   implementations live in `python/` and, where justified, `nodejs/` or `java/`.
+  Xiaohongshu API recipes reuse `_shared/` request boundaries per language; run
+  Python entrypoints with `python -m` from the repository root.
 - `integrations/<client>/`: native client setup and observed compatibility.
 - `tests/`: behavior tests; shared HTTP cases and request/response fixtures are
   reused across languages.
@@ -69,11 +71,12 @@ remain tracked; generated local requests and responses stay ignored.
 
 ## Staged rollout / 逐步展开
 
-1. **Current stage / 当前阶段**: three navigation layers; Python and Node.js comments
-   recipe; REST/MCP/CLI starts; six client guides with explicit verification states.
-2. **Next / 下一阶段**: accept the first live recipe within a separately approved budget,
-   then add a local comments-JSON-to-CSV task reusing a saved result. Test clients
-   individually and record versions before marking their connections verified.
+1. **Current stage / 当前阶段**: three navigation layers; Python and Node.js search,
+   detail and comments recipes; a local CSV exporter and bounded keyword-to-CSV
+   workflow; REST/MCP/CLI starts; six client guides with explicit verification states.
+2. **Next / 下一阶段**: accept the three-request live workflow within a separately
+   approved budget. Test clients individually and record versions before marking
+   their connections verified.
 3. **As demand grows / 按需求扩展**: add task-driven commerce recipes, Java, and an
    automatically generated index when manual navigation becomes costly.
 

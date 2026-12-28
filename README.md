@@ -17,9 +17,13 @@ bounded example, and keep the complete result for the next step.
 
 | Task | Languages | Verification |
 | --- | --- | --- |
+| [Search notes by keyword](examples/xiaohongshu/note_search/) | Python, Node.js, cURL | Offline tested; live pending |
+| [Read one note](examples/xiaohongshu/note_detail/) | Python, Node.js, cURL | Offline tested; live pending |
 | [Get Xiaohongshu / RED note comments](examples/xiaohongshu/note_comments/) | Python, Node.js, cURL | Python and Node.js offline tested; live acceptance pending |
+| [Export saved comments to CSV](examples/xiaohongshu/comments_to_csv/) | Python, no network | Offline tested |
+| [Keyword → one note → comments → CSV](examples/xiaohongshu/keyword_to_comments/) | Composes the recipes above | Synthetic end-to-end tested; live pending |
 
-The first recipe uses synthetic fixtures. Live success, successful same-key replay,
+The API recipes use synthetic fixtures. Live success, successful same-key replay,
 and saved-result retrieval have not been accepted from this cookbook.
 
 ## Connect your tools

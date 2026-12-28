@@ -20,7 +20,7 @@ curl --silent --show-error --fail-with-body --max-time 30 \
 ## 完成一次任务
 
 在[控制台](https://dashboard.kleardata.ai/)创建自己的 API Key，再打开
-[小红书评论配方](../examples/xiaohongshu/note_comments/README.zh-CN.md)，
+[关键词到评论流程](../examples/xiaohongshu/keyword_to_comments/README.zh-CN.md)，
 选择 Python、Node.js 或 cURL。配方提供显式预算、幂等键、完整响应保存和异步结果读取说明。
 
 该配方已通过离线测试，真实调用仍待验收。成功的空页也可能收费；

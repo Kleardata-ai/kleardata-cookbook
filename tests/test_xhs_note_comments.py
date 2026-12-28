@@ -10,6 +10,7 @@ from pathlib import Path
 import httpx
 import pytest
 
+from examples.xiaohongshu._shared import python_request
 from examples.xiaohongshu.note_comments.python import main as example
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/xiaohongshu/note_comments"
@@ -46,7 +47,7 @@ def transport(monkeypatch):
         return reply
 
     monkeypatch.setattr(
-        example.httpx,
+        python_request.httpx,
         "AsyncClient",
         partial(httpx.AsyncClient, transport=httpx.MockTransport(handler)),
     )
