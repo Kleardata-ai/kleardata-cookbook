@@ -33,8 +33,8 @@ records continuation verification. These are dated, bounded observations.
 
 | Tool | Guide scope | Cookbook acceptance |
 | --- | --- | --- |
-| [Claude](integrations/claude/) | Claude Code; remote connectors for Claude apps | End-to-end pending |
-| [OpenAI](integrations/openai/) | Codex; ChatGPT and API entrypoints distinguished | End-to-end pending |
+| [Claude](integrations/claude/) | Claude Code; remote connectors for Claude apps | Web analysis and MCP deferred |
+| [OpenAI](integrations/openai/) | Codex; ChatGPT and API entrypoints distinguished | Guest text tested; manual report review required |
 | [WorkBuddy](integrations/workbuddy/) | Connectors → Custom Connector | End-to-end pending |
 | [TRAE](integrations/trae/) | Client-specific remote MCP requirements | Transport/authentication pending |
 | [千问办公 / Qwen Work](integrations/qwen_office/) | Extensions → Connectors | End-to-end pending |
