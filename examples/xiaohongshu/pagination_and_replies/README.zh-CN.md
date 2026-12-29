@@ -1,32 +1,31 @@
-# 有界分页与评论回复
+# 有界分页
 
 [English](README.md) · [Cookbook](../../../README.zh-CN.md) · [共用设置](../README.zh-CN.md)
 
-**部分真实验收：搜索第二页通过，评论续页与回复仍阻塞。**
-详见[回执](../../../docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md)。 本指南扩展已验收的单页流程：搜索 v2、评论 v1、回复 v1，详情 v2 无需分页。
-每个脚本只请求一页，以下每一步都由用户显式执行。
+**2026-12-29 评论 v1 已实际验收到第三页。** 详见
+[第三页回执](../../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md)。
+搜索 v2 第二页的结果见[历史回执](../../../docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md)。
+搜索用 v2、评论用 v1，详情 v2 不分页。客户端每次只发一次有界 POST，以下步骤均需显式执行。
 
 ## 选择下一页
 
-| 操作 | 客户端目录 | 需保留的上下文 |
+| 操作 | 客户端目录 | 必须保留的上下文 |
 | --- | --- | --- |
-| 搜索 v2 | `note_search/` | 原关键词及完整页码/筛选字段 |
-| 评论 v1 | `note_comments/` | 相同笔记 ID 与完整 cursor 输入 |
-| 回复 v1 | `comment_replies/` | 相同笔记 ID、父评论 ID 与完整 start 输入 |
+| 搜索 v2 | `note_search/` | 原查询及返回的完整页码、筛选输入 |
+| 评论 v1 | `note_comments/` | 同一笔记 ID 及返回的完整 cursor、筛选输入 |
 
-只读取已确认的成功响应。`meta.next_input` 为 null 时停止；为对象时复制**全部字段**。
-原始 `has_more` 或业务 token 本身不代表存在获准的下一页，不跨版本或父评论混用游标。
-重复相同的下一页输入不能证明进度，应停止而不是循环请求。
+只使用已确认成功的响应。`meta.next_input` 为 null 时停止；否则复制**全部字段**，
+保持类型和值不变。原始 has_more 或业务 cursor 本身不构成经校验的续页输入。
+不跨版本或笔记混用输入；重复的输入也不能证明翻页成功，应停止而非循环。
 
-从仓库根目录选择上一页及新的请求文件名：
+以下默认将保存的评论第二页继续为第三页。其他操作请选择对应的保存页和新请求文件名：
 
 ```sh
-PREVIOUS_PAGE=examples/xiaohongshu/note_search/page1.json
-NEXT_REQUEST=examples/xiaohongshu/note_search/next-request.json
+PREVIOUS_PAGE=examples/xiaohongshu/note_comments/page2.json
+NEXT_REQUEST=examples/xiaohongshu/note_comments/page3-request.json
 ```
 
-按运行时选择一种复制方式；两者都会拒绝 null/无效续页输入与已存在的输出文件。
-只创建请求文件，不调用 API。
+按运行时选择一种复制命令，不发 HTTP；无效/null 输入或输出已存在时拒绝写入，完整保留返回对象。
 
 Python：
 
@@ -44,7 +43,7 @@ with Path(sys.argv[2]).open("x", encoding="utf-8") as output:
 PY
 ```
 
-Node.js:
+Node.js：
 
 ```sh
 node --input-type=module - "$PREVIOUS_PAGE" "$NEXT_REQUEST" <<'JS'
@@ -59,22 +58,44 @@ await writeFile(process.argv[3], JSON.stringify({ input: following, max_credits:
 JS
 ```
 
-## 显式提交一个新页面
+## 执行一次新页面请求
 
-检查复制后的上下文和预算上限，生成**新键**，使用匹配的配方及 `--input "$NEXT_REQUEST"` 请求，
-将结果另存为 `page2.json` 等新文件。不要把两种语言客户端当作两次新请求都运行；
-恢复或重放该页时保留该页原键。
+核对完整上下文和显式预算，按[共用设置](../README.zh-CN.md)生成新的 NEXT_REQUEST_KEY，
+然后选择一种匹配的客户端。恢复该页时保留原键和请求体；page3.json 已存在时选择新输出文件名。
 
-开始前确定有限页数和总预算。本次验收扩展范围是搜索第 2 页、评论第 2 页、一个回复串，
-服务提供续页时再读第 2 页回复：最多 4 个新请求，每次上限 8 Credits，总上限 32 Credits。
-这是验收预算上限，不承诺单价。合法空页也可能收费；等待、失败或结果未知时停止，
-按[原结果恢复说明](../README.zh-CN.md)处理。
+```sh
+uv run --frozen python -m examples.xiaohongshu.note_comments.python.main \
+  --input "$NEXT_REQUEST" --idempotency-key "$NEXT_REQUEST_KEY" \
+  > examples/xiaohongshu/note_comments/page3.json
+```
 
-## 独立读取回复
+```sh
+node examples/xiaohongshu/note_comments/nodejs/main.mjs \
+  --input "$NEXT_REQUEST" --idempotency-key "$NEXT_REQUEST_KEY" \
+  > examples/xiaohongshu/note_comments/page3.json
+```
 
-评论页确认后，选择一条有回复的父评论，按 [v1 回复配方](../comment_replies/README.zh-CN.md)操作。
-每页保留笔记和父评论两个 ID。没有下一页输入时停止，不拼造 start 强行翻页。
+从头验收三页评论时，最多三个逻辑请求，每次上限 8 Credits，合计示例上限 **24 Credits**；
+这不是单价或采购授权。已有保存页时，只购买本次要求的续页，读取结果不重新抓取前面的页面。
+不要为两种语言重复购买同一页；合法空页也可能收费。
 
-每页评论分别保存，[CSV 导出器](../comments_to_csv/README.zh-CN.md)可为各页一级评论单独导出文件，
-会拒绝回复响应。保留原 JSON，检查重叠时比较 ID，不静默删记录。
-实时排序和评论变化可能影响页边界，有限页样本不代表平台完整、不可变快照。
+待完成、失败或结果未知时停止，按[原任务恢复](../README.zh-CN.md)处理，不用新键绕过失败。
+旧 cursor 被 422 拒绝时，正式接口说明提供了重读保存结果以刷新受支持续页输入的方法，
+无需再次采购原页面。
+
+## 保存并核对结果
+
+确认页面能力与原始身份，比较评论 ID 的新增和重叠并保留完整 JSON。
+确认成功后，可在本地导出该页一级评论：
+
+```sh
+python3 -m examples.xiaohongshu.comments_to_csv.python.main \
+  --input examples/xiaohongshu/note_comments/page3.json \
+  --output examples/xiaohongshu/comments_to_csv/comments-page3.csv
+```
+
+本次第三页返回 15 个新 ID，与前两页保留的 30 个 ID 无重叠，CSV 为 15 行；
+保存结果与跨语言同键重放一致。未继续第四页。不同执行之间的页大小和排序可能变化，
+本次不代表完整采集。
+
+回复属于独立能力，不在本指南已验证的评论/搜索流程内；这里不宣称回复取数或回复续页成功。

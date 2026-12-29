@@ -72,10 +72,9 @@ remain tracked; generated local requests and responses stay ignored.
 ## Staged rollout / 逐步展开
 
 1. **Current stage / 当前阶段**: three navigation layers; Python and Node.js search,
-   detail and comments recipes; v1 reply clients and an explicit
-   [pagination guide](examples/xiaohongshu/pagination_and_replies/); a local CSV
-   exporter and bounded keyword-to-CSV
-   workflow; [live-verified comments continuation](docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md);
+   detail and comments recipes; a local CSV exporter and bounded keyword-to-CSV
+   workflow; [comments verified through page 3](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md)
+   and an explicit [pagination guide](examples/xiaohongshu/pagination_and_replies/);
    [single-page comments-to-insights](examples/xiaohongshu/comments_to_insights/)
    with local coverage preparation and cited synthetic reports; REST/MCP/CLI starts;
    six client guides with explicit verification states.
