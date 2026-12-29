@@ -22,6 +22,9 @@
 | [获取小红书笔记评论（v1）](examples/xiaohongshu/note_comments/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-29 已真实验收到第三页](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md) |
 | [有界分页](examples/xiaohongshu/pagination_and_replies/README.zh-CN.md) | Python / Node.js 显式分页步骤 | [评论第三页通过](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md) |
 | [已保存评论转 CSV](examples/xiaohongshu/comments_to_csv/README.zh-CN.md) | Python，无网络 | 离线通过 |
+| [搜索抖音视频（v1）](examples/douyin/video_search/README.zh-CN.md) | Python、Node.js、cURL | [离线测试通过](docs/acceptance/douyin-offline-2026-12-29.md) |
+| [读取抖音视频详情（v1）](examples/douyin/video_detail/README.zh-CN.md) | Python、Node.js、cURL | [离线测试通过](docs/acceptance/douyin-offline-2026-12-29.md) |
+| [关键词→一条抖音视频详情](examples/douyin/keyword_to_video/README.zh-CN.md) | 串联搜索与详情 | [合成流程通过](docs/acceptance/douyin-offline-2026-12-29.md) |
 | [关键词→一篇笔记→评论→CSV](examples/xiaohongshu/keyword_to_comments/README.zh-CN.md) | 串联以上配方 | [真实流程通过，CSV 15 行](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [已保存评论→用户需求与内容选题](examples/xiaohongshu/comments_to_insights/README.zh-CN.md) | Python 准备；中英文 AI 提示词 | [本地验收通过，合成参考报告](docs/acceptance/xiaohongshu-insights-2026-12-29.md) |
 

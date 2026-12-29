@@ -1,6 +1,6 @@
 """Run the Xiaohongshu note comments recipe from the repository root."""
 
-from examples.xiaohongshu._shared.python_request import run
+from examples._shared.python_request import run
 
 
 def main() -> int:

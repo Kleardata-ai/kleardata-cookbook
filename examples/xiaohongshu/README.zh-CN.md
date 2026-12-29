@@ -4,7 +4,7 @@
 
 所有示例从**仓库根目录**运行，Python 才能导入共享调用代码。
 Python 3.12+ 使用 httpx；Node.js 22+ 使用原生 fetch。
-请克隆或下载整个仓库，单个入口脚本依赖 `_shared/`。
+请克隆或下载整个仓库，单个入口脚本依赖 `examples/_shared/`。
 
 ```sh
 uv sync --frozen
