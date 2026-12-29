@@ -1,4 +1,4 @@
-"""Send bounded Xiaohongshu requests shared by the three task recipes."""
+"""Send one bounded public API request for a cookbook recipe."""
 
 from __future__ import annotations
 
@@ -6,13 +6,41 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any, Literal
 
 import httpx
 
-Operation = Literal["search", "detail", "comments"]
+Operation = Literal["search", "detail", "comments", "douyin_search", "douyin_detail"]
+_CONTRACTS: dict[Operation, tuple[str, str, str]] = {
+    "search": (
+        "/v2/native/social/xhs/notes/search",
+        "social.xhs.note.search.v2",
+        "query",
+    ),
+    "detail": (
+        "/v2/native/social/xhs/notes/detail",
+        "social.xhs.note.detail.v2",
+        "note_id",
+    ),
+    "comments": (
+        "/v1/native/social/xhs/notes/comments",
+        "social.xhs.note.comments",
+        "note_id",
+    ),
+    "douyin_search": (
+        "/v1/native/social/douyin/videos/search",
+        "social.douyin.video.search",
+        "keyword",
+    ),
+    "douyin_detail": (
+        "/v1/native/social/douyin/videos/detail",
+        "social.douyin.video.detail",
+        "video_id",
+    ),
+}
 PRODUCTION_ORIGINS = {"https://api.asklear.cn", "https://api.kleardata.ai"}
 
 
@@ -24,8 +52,7 @@ async def _request_page(
     operation: Operation,
 ) -> int:
     """Send one bounded request and preserve the response on standard output."""
-    version = "v1" if operation == "comments" else "v2"
-    api_name = "social.xhs.note." + operation + (".v2" if version == "v2" else "")
+    path, api_name, _ = _CONTRACTS[operation]
     try:
         async with (
             asyncio.timeout(130),
@@ -35,7 +62,7 @@ async def _request_page(
             ) as client,
         ):
             response = await client.post(
-                base_url + f"/{version}/native/social/xhs/notes/" + operation,
+                base_url + path,
                 json=body,
                 headers={
                     "Authorization": "Bearer " + api_key,
@@ -130,7 +157,7 @@ def run(operation: Operation) -> int:
             raise ValueError(
                 "Request needs input and an explicit non-negative integer max_credits"
             )
-        field = "query" if operation == "search" else "note_id"
+        field = _CONTRACTS[operation][2]
         value = body["input"].get(field)
         if (
             not isinstance(value, str)
@@ -140,6 +167,10 @@ def run(operation: Operation) -> int:
             raise ValueError("Replace the required example input")
         if operation == "search" and len(value) > 200:
             raise ValueError("Search query exceeds 200 characters")
+        if operation == "douyin_search" and len(value) > 100:
+            raise ValueError("Douyin keyword exceeds 100 characters")
+        if field == "video_id" and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", value):
+            raise ValueError("Use an exact video ID, not a full or short URL")
     except (KeyError, OSError, ValueError) as error:
         print(
             f"Invalid request or configuration ({type(error).__name__}); check input, budget, origin and credentials.",

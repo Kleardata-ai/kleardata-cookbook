@@ -11,7 +11,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from examples.xiaohongshu._shared import python_request
+from examples._shared import python_request
 from examples.xiaohongshu.comments_to_csv.python.main import export_comments
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/xiaohongshu"

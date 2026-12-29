@@ -24,6 +24,9 @@ bounded example, and keep the complete result for the next step.
 | [Export saved comments to CSV](examples/xiaohongshu/comments_to_csv/) | Python, no network | Offline tested |
 | [Keyword → one note → comments → CSV](examples/xiaohongshu/keyword_to_comments/) | Composes the recipes above | [Live verified: 15 CSV rows](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [Saved comments → user needs and content ideas](examples/xiaohongshu/comments_to_insights/) | Python preparation; English/Chinese AI prompts | [Locally verified; synthetic report](docs/acceptance/xiaohongshu-insights-2026-12-29.md) |
+| [Search Douyin videos (v1)](examples/douyin/video_search/) | Python, Node.js, cURL | [Offline tested](docs/acceptance/douyin-offline-2026-12-29.md) |
+| [Read a Douyin video (v1)](examples/douyin/video_detail/) | Python, Node.js, cURL | [Offline tested](docs/acceptance/douyin-offline-2026-12-29.md) |
+| [Keyword → one Douyin video detail](examples/douyin/keyword_to_video/) | Composes search and detail | [Synthetic workflow verified](docs/acceptance/douyin-offline-2026-12-29.md) |
 
 The API recipes use synthetic fixtures. The [live acceptance receipt](docs/acceptance/xiaohongshu-2026-12-28.md)
 records the version-correct three-step run, same-key replay, saved-result reads,
