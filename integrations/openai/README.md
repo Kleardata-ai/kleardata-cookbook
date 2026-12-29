@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../README.md)
 
-**Status: ChatGPT web exercised; report-quality checks failed; MCP end-to-end pending.**
+**Status: guest text exercised; manual report review required; sign-in/upload/MCP deferred.**
 Sources checked
 on 2026-12-28: [KlearData service setup](https://dashboard.kleardata.ai/agent-setup?format=markdown) · [OpenAI MCP documentation](https://developers.openai.com/codex/mcp). Source verification flags are not a live receipt from this
 repository. No native client version was tested here. The dated web receipt below records this run separately.
@@ -74,9 +74,14 @@ If needed, request a correction and inspect the entire new answer again:
 > empty bodies. Correct the introduction, tables and conclusion consistently.
 > List theme ID sets/counts without proportions. Do not fetch additional data.
 
-This run pasted text into the signed-out ChatGPT website; no exact model/build
-was displayed. The first answer omitted c05 from its ledger, reported 8 substantive
-comments, and invented quote text for two empty bodies. A follow-up repaired the
-9+1+2=12 ledger and produced 10 matching nonempty quotes, but its introduction
-still said 9 nonempty/8 substantive comments. Report quality therefore remains
-failed. File upload, signed-in access and MCP connection are unverified.
+Only the signed-out text entrypoint was used; no exact model/build was displayed.
+The two original failures remain in the receipt. The final revised Chinese prompt
+was then exercised on normal, empty and instruction-only inputs in three new chats.
+The normal ledger reconciled 12 IDs (9 adopted/3 excluded), all 10 quotes matched,
+and the controls produced no unsupported product topics. Human review is still
+required: the normal prose omitted in-text footnote references and inferred travel
+use for c09 without source support. These checks do not accept the complete prose
+for automatic delivery. Sign-in, upload, Claude and MCP are deferred for this scope.
+
+For a guest text run, paste the prompt plus JSON; reusable controls are described
+in [guest acceptance](../../examples/xiaohongshu/comments_to_insights/#check-a-text-only-ai-client-without-signing-in).

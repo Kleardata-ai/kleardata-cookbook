@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../README.md)
 
-**Status: web acceptance blocked on sign-in; MCP end-to-end pending.**
+**Status: web analysis untested; sign-in and MCP acceptance deferred for this scope.**
 Sources checked
 on 2026-12-28: [KlearData service setup](https://dashboard.kleardata.ai/agent-setup?format=markdown) · [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp). Source verification flags are not a live receipt from this
 repository. No native client version was tested here. The dated web receipt below records this run separately.
@@ -66,6 +66,6 @@ If needed, request a correction and inspect the entire new answer again:
 > List theme ID sets/counts without proportions. Do not fetch additional data.
 
 The web page initially showed security verification and then reached sign-in. No
-analysis task or file was submitted. Sign in within that browser session before
-continuing; this observation says nothing about Claude report quality. Claude
+analysis task or file was submitted. The maintainer deferred sign-in, so this path
+was paused; this observation says nothing about Claude report quality. Claude
 Code, desktop and MCP tool mounting were not exercised in this run.

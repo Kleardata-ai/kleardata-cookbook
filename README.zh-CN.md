@@ -31,8 +31,8 @@ API 配方仍使用合成响应；[真实验收回执](docs/acceptance/xiaohongs
 
 | 工具 | 指南范围 | 本仓库验收状态 |
 | --- | --- | --- |
-| [Claude](integrations/claude/README.zh-CN.md) | Claude Code；Claude 应用远程连接器 | 网页待登录；MCP 待验收 |
-| [OpenAI](integrations/openai/README.zh-CN.md) | 区分 Codex、ChatGPT 和 API 接入 | ChatGPT 网页报告检查未通过；MCP 待验收 |
+| [Claude](integrations/claude/README.zh-CN.md) | Claude Code；Claude 应用远程连接器 | 网页分析与 MCP 暂缓 |
+| [OpenAI](integrations/openai/README.zh-CN.md) | 区分 Codex、ChatGPT 和 API 接入 | 游客文本已实测；报告须审校 |
 | [WorkBuddy](integrations/workbuddy/README.zh-CN.md) | 连接器 → 自定义连接器 | 端到端待实测 |
 | [TRAE](integrations/trae/README.zh-CN.md) | 当前客户端的远程 MCP 要求 | 传输与鉴权待实测 |
 | [千问办公](integrations/qwen_office/README.zh-CN.md) | 扩展 → 连接器 | 端到端待实测 |

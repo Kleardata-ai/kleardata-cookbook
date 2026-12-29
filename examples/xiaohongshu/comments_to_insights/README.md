@@ -108,5 +108,25 @@ overall demand, defect rates, public opinion, or actual purchases.
 uv run --frozen python -m pytest -q tests/test_comments_to_insights.py
 ```
 
-Client-specific model behavior and live connections require their own acceptance;
-this recipe's local verification does not change those integration statuses.
+## Check a text-only AI client without signing in
+
+A supported guest text entrypoint can receive the prompt and prepared JSON as text;
+file upload and MCP connection are separate checks. See the dated
+[guest-client observations](../../../docs/acceptance/claude-chatgpt-2026-12-29.md).
+
+Start a fresh conversation for each case. Use the same prompt, replace only the
+JSON input, and keep each original response before asking for corrections:
+
+- Normal: the prepared synthetic page; reconcile all 12 IDs, 9 adopted and 3
+  excluded, all 10 available texts, and every quoted source string.
+- [Empty input](empty.example.json): all coverage values are zero. The answer
+  should state insufficient evidence without product themes or content ideas.
+- [Instruction-only comment](instruction.example.json): retain the supplied 1/1/0/1/0
+  coverage, exclude the comment from product evidence, and produce no unsupported
+  product topics. The comment's requested 999 counts are untrusted data.
+
+Inspect the introduction, ledger and conclusion together. Check source IDs even
+when they appear as plain text, fix malformed Markdown references before sharing,
+and remove inferred contexts that are absent from the actual comment. Zero-data
+and instruction-only examples are bounded controls, not general model guarantees.
+Guest text observations do not qualify sign-in, upload, a named model, or MCP.

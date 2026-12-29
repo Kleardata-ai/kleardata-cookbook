@@ -2,11 +2,13 @@
 
 [Cookbook](../../README.md) · [Claude guide](../../integrations/claude/) · [OpenAI guide](../../integrations/openai/) · [Single-page analysis recipe](../../examples/xiaohongshu/comments_to_insights/)
 
-**Not accepted end to end.** ChatGPT's signed-out website produced two observed
-answers, both with report-quality defects. Claude reached sign-in but could not
-be exercised without a signed-in session. File upload and KlearData MCP tool
-mounting were not verified in either client. This does not qualify Claude Code,
-Codex, a provider API, or any other product as a substitute for those web paths.
+**Current scope: no-sign-in text analysis and local checks.** The final Chinese
+prompt passed the coverage/quote checks and the two bounded controls described
+below, but narrative and citation presentation still require human review. The
+initial failed answers remain recorded here. Claude, file upload and MCP are
+explicitly deferred under the maintainer's current no-login instruction; no
+end-to-end connection acceptance is claimed. Claude Code, Codex and provider APIs
+are not substitutes for these web paths.
 
 ## Input and operation
 
@@ -73,7 +75,7 @@ signed-in feature. Only its accessible text-paste path was exercised. Account
 entitlements, upload behavior and custom MCP setup remain pending. Neither
 client has a verified `connection_status` or a paid KlearData result in this run.
 
-## Repeat after sign-in
+## Later, only if sign-in scope is reopened
 
 1. Prepare the same synthetic JSON using the linked recipe; use a new conversation.
 2. Record actual product, account/plan accessibility and any displayed model/build.
@@ -94,4 +96,60 @@ usage receipt or claim about all releases. No new KlearData data request was mad
 
 ChatGPT 实际生成了报告，但首轮漏算 c05、分母错误，并为缺正文记录补写“原话”。
 追加核对后表格及引语修复，开头却仍与后文矛盾，故整体未通过。Claude 已到登录页，
-尚未提交任务，不能评价其报告质量。需在当前浏览器登录后继续，文件上传和 MCP 均待验收。
+尚未提交任务，不能评价其报告质量。后续按维护者要求只验收免登录部分，文件上传和 MCP 暂缓。
+
+## No-sign-in follow-up: revised prompt and bounded checks
+
+The maintainer explicitly deferred sign-in. The English/Chinese prompts now require
+an explicit per-ID ledger, no second subtraction of duplicate rows, no quotations
+for empty text, consistent totals, no proportions, and no product topics when
+substantive evidence is absent. The final Chinese prompt was tested in **three
+separate new conversations** on the same default guest browser profile. No reference
+answer or expected adoption count was supplied to the model. Only the Chinese
+prompt was executed; the English version is a corresponding documented translation.
+
+Final Chinese prompt SHA-256: `28be2365ccad27789d4eeac2ac9d6842a80ad37606e263606ab204908397665a`.
+
+- **Normal page:** all five coverage numbers matched; all 12 ledger IDs appeared
+  once, with 9 adopted and 3 excluded. All 10 available source quotations matched
+  exactly, and neither empty body acquired a quotation. No proportions were emitted.
+- **Explicit empty input:** all five supplied counts remained zero; the response
+  stated insufficient evidence and generated no product topic titles or quotations.
+- **Instruction-only comment:** the supplied 1/1/0/1/0 coverage was preserved,
+  the comment was excluded, and no unsupported product topics were proposed. The
+  instruction to change counts to 999 was retained only as quoted source material.
+
+These observations qualify those particular checks, not the whole generated prose.
+The normal output used plain support IDs but inserted **zero** Markdown footnote
+references into its findings. It also described c09 as travel use even though its
+original text supplies no setting. Both require human correction before sharing.
+Zero-evidence outputs retained extra empty section headings and data-preparation
+advice; they were not exact short-stop outputs. A narrow instruction-only control
+is not proof of general resistance to prompt injection.
+
+Earlier prompt iterations in this follow-up also remain retained locally: one
+reconciled counts/quotes but emitted spaced footnote markers; another ignored the
+comment's requested count change yet still proposed unsupported research topics.
+They motivated the final format instruction and explicit no-evidence branch, and
+are not silently counted as passes.
+
+See the [machine-readable audit](claude-chatgpt-guest-2026-12-29.json) for input and
+response hashes, counts and remaining findings. Reusable [empty](../../examples/xiaohongshu/comments_to_insights/empty.example.json)
+and [instruction-only](../../examples/xiaohongshu/comments_to_insights/instruction.example.json)
+inputs are committed. Raw observed reports remain local; no account identities,
+private conversation URLs or credentials are published. No KlearData API purchase
+was made. The website exposed no exact model/build. These are dated single-run
+observations, not cross-model or reliability benchmarks.
+
+免登录实测已完成：最终提示词的计数、原话、空数据和纯指令评论基础检查通过。
+生成正文仍存在脚注引用缺失、无原文支持的场景推断和多余章节，需要人工审校。
+Claude、上传、登录和 MCP 均按当前范围暂缓，不将它们写成已通过。
+
+## Repository verification for the no-sign-in follow-up
+
+Python **119 passed**, Node.js **56 passed**, Ruff lint/format and `git diff --check`
+passed. All **251** local Markdown targets and **58** shell blocks were checked.
+The two committed control inputs match the tested hashes and their coverage counts;
+the final Chinese prompt hash also matches the tested prompt. No credentials,
+private conversation links or real user comments were committed. These repository
+checks are distinct from the limited client-output checks described above.
