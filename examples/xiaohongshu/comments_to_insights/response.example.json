@@ -1,0 +1,106 @@
+{
+  "data": {
+    "data": {
+      "comments": [
+        {
+          "id": "synthetic-c01",
+          "note_id": "synthetic-note-pillow",
+          "content": "坐高铁两小时，戴了十分钟就卡脖子，后来把扣子松了一格。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c02",
+          "note_id": "synthetic-note-pillow",
+          "content": "我上次坐飞机靠着窗睡，枕头后面太厚，把头往前顶。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c03",
+          "note_id": "synthetic-note-pillow",
+          "content": "我坐地铁通勤，枕头塞进包里太占地方，希望能压缩收纳。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c04",
+          "note_id": "synthetic-note-pillow",
+          "content": "我坐高铁时下巴能托住，但戴久了有点闷，开空调也热。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c05",
+          "note_id": "synthetic-note-pillow",
+          "content": "夏天会不会闷？还没买，想先问问能不能拆洗。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c06",
+          "note_id": "synthetic-note-pillow",
+          "content": "我坐长途大巴会出汗，枕套拆下来洗过两次没变形。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c07",
+          "note_id": "synthetic-note-pillow",
+          "content": "我脖围小，最紧一档还是松，车一转弯就滑到一边。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c08",
+          "note_id": "synthetic-note-pillow",
+          "content": "有没有小脖围也能调紧的版本？准备下单但怕不合适。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c09",
+          "note_id": "synthetic-note-pillow",
+          "content": "我现在用折叠外套垫脖子，收纳方便，但支撑不太够。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c10",
+          "note_id": "synthetic-note-pillow",
+          "content": "求链接。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c11",
+          "note_id": "synthetic-note-pillow",
+          "content": "",
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c12",
+          "note_id": "synthetic-note-pillow",
+          "content": null,
+          "like_count": 0,
+          "sub_comment_count": 0
+        },
+        {
+          "id": "synthetic-c03",
+          "note_id": "synthetic-note-pillow",
+          "content": "我坐地铁通勤，枕头塞进包里太占地方，希望能压缩收纳。",
+          "like_count": 0,
+          "sub_comment_count": 0
+        }
+      ],
+      "has_more": false
+    }
+  },
+  "meta": {
+    "api_name": "social.xhs.note.comments",
+    "request_id": "synthetic-insights-page-1",
+    "credits_charged": 0,
+    "next_input": null
+  }
+}
