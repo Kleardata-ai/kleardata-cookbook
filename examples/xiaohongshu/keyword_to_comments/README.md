@@ -93,3 +93,9 @@ python3 -m examples.xiaohongshu.comments_to_csv.python.main \
 It exports one synthetic row. The exporter refuses an existing output filename.
 For real acceptance, record service/environment, date, caller version, safe request
 IDs, and observed outcomes. Keep real payloads and credentials out of the repository.
+
+## Analyze the saved page
+
+Continue with [comments to insights](../comments_to_insights/) to prepare a local
+analysis input and write an evidence-linked user-needs/content report. It reuses
+your saved data and states its single-page coverage.

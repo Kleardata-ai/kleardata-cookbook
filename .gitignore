@@ -13,3 +13,6 @@ examples/**/saved-result.json
 examples/**/saved-result.headers
 examples/**/comments.csv
 examples/**/comments-*.csv
+examples/xiaohongshu/comments_to_insights/analysis-input*.json
+examples/xiaohongshu/comments_to_insights/report.md
+examples/xiaohongshu/comments_to_insights/report.zh-CN.md

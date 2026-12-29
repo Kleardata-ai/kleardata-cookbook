@@ -72,9 +72,13 @@ remain tracked; generated local requests and responses stay ignored.
 ## Staged rollout / 逐步展开
 
 1. **Current stage / 当前阶段**: three navigation layers; Python and Node.js search,
-   detail and comments recipes; a draft v1 reply client and explicit pagination
-   guide with [partial live coverage](docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md); a local CSV exporter and bounded keyword-to-CSV
-   workflow; REST/MCP/CLI starts; six client guides with explicit verification states.
+   detail and comments recipes; v1 reply clients and an explicit
+   [pagination guide](examples/xiaohongshu/pagination_and_replies/); a local CSV
+   exporter and bounded keyword-to-CSV
+   workflow; [live-verified comments continuation](docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md);
+   [single-page comments-to-insights](examples/xiaohongshu/comments_to_insights/)
+   with local coverage preparation and cited synthetic reports; REST/MCP/CLI starts;
+   six client guides with explicit verification states.
 2. **Next / 下一阶段**: extend beyond the [accepted single-page workflow](docs/acceptance/xiaohongshu-2026-12-28.md)
    only for a concrete task and approved budget. Test AI clients individually and
    record versions before marking their connections verified.

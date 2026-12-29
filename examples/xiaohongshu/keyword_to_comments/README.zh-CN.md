@@ -71,6 +71,9 @@ uv run --frozen python -m examples.xiaohongshu.comments_to_csv.python.main \
 字段映射与电子表格处理见[评论转 CSV](../comments_to_csv/README.zh-CN.md)。
 原 JSON 不变，CSV 只含选定字段，不代表完整业务原文归档或整篇笔记的全部评论。
 
+接着可用[评论洞察配方](../comments_to_insights/README.zh-CN.md)，复用已保存文件，
+准备分析输入并生成带证据引用、注明单页覆盖的用户需求与内容选题报告。
+
 ## 无需 Key 试跑最后一步
 
 以下命令只读取仓库中的合成评论文件，不发 HTTP：
