@@ -4,7 +4,7 @@
 
 Run all examples from the **repository root** so Python can import the shared
 request boundary. Python 3.12+ uses httpx; Node.js 22+ uses native fetch. Clone or
-download the whole repository; an individual entrypoint depends on `_shared/`.
+download the whole repository; an individual entrypoint depends on `examples/_shared/`.
 
 ```sh
 uv sync --frozen

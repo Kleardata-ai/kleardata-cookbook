@@ -1,0 +1,28 @@
+{
+  "data": {
+    "code": 200,
+    "data": {
+      "aweme_detail": {
+        "aweme_id": "synthetic-video-1",
+        "desc": "合成视频完整说明。",
+        "create_time": 1700000000,
+        "share_url": "https://example.invalid/video/synthetic-video-1?from=search&signature=synthetic%2Bvalue",
+        "statistics": {
+          "comment_count": 2,
+          "digg_count": 3,
+          "play_count": 7,
+          "share_count": 1
+        }
+      }
+    }
+  },
+  "meta": {
+    "api_name": "social.douyin.video.detail",
+    "request_id": "synthetic-douyin-detail-request",
+    "credits_charged": 3,
+    "latency_ms": 12,
+    "next_input": null,
+    "data_projection_version": "business-data-v1",
+    "data_recovery_status": "retained_receipt"
+  }
+}

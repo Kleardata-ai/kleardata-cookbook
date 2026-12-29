@@ -7,7 +7,7 @@
 - `quickstarts/`: choose REST, MCP, or CLI and complete the first connection.
 - `examples/<domain>/<task>/`: one concrete task and its expected output. Language
   implementations live in `python/` and, where justified, `nodejs/` or `java/`.
-  Xiaohongshu API recipes reuse `_shared/` request boundaries per language; run
+  API recipes reuse `examples/_shared/` request boundaries per language; run
   Python entrypoints with `python -m` from the repository root.
 - `integrations/<client>/`: native client setup and observed compatibility.
 - `tests/`: behavior tests; shared HTTP cases and request/response fixtures are
@@ -98,7 +98,8 @@ cannot remain pending merely because only documentation changed.
    and an explicit [pagination guide](examples/xiaohongshu/pagination_and_replies/);
    [single-page comments-to-insights](examples/xiaohongshu/comments_to_insights/)
    with local coverage preparation and cited synthetic reports; REST/MCP/CLI starts;
-   six client guides with explicit verification states.
+   six client guides with explicit verification states; [Douyin video search/detail](examples/douyin/)
+   with Python/Node.js/cURL and a bounded keyword-to-video workflow.
 2. **Next / 下一阶段**: extend beyond the [accepted single-page workflow](docs/acceptance/xiaohongshu-2026-12-28.md)
    only for a concrete task and approved budget. Test AI clients individually and
    record versions before marking their connections verified.
