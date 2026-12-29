@@ -49,8 +49,9 @@ tests are offline; a pull request must not spend user Credits.
 uv sync --frozen --group dev
 uv run --frozen python -m pytest -q
 uv run --frozen ruff check .
-uv run --frozen ruff format --check examples tests
+uv run --frozen ruff format --check examples tests scripts
 npm test
+uv run --frozen python scripts/check_docs.py
 git diff --check
 ```
 
@@ -64,6 +65,22 @@ remain tracked; generated local requests and responses stay ignored.
 Acceptance receipts and pull request descriptions cover documented API behavior
 and observable results. Keep internal routing, operational diagnostics and private
 service arrangements outside this public repository.
+
+## Continuous integration
+
+[GitHub Actions](.github/workflows/ci.yml) runs on every pull request, including
+documentation-only changes, and on pushes to main. Its stable check name is
+`Cookbook CI`. It uses Python 3.12, Node.js 22 and the locked Python dependencies.
+The job runs Python/Node.js tests, Ruff lint/format, tracked JSON parsing, local
+Markdown link checks and `bash -n` for shell examples. It also rejects unexpected
+changes to tracked files. Test and document checks need no API keys or live data
+requests; dependency installation still downloads public packages.
+
+The document checker parses examples without executing them. It checks inline
+local link targets; remote URLs, heading fragments and reference-style links are
+outside this check. Run actual API/client acceptance separately with an explicit
+scope and budget. Keep `Cookbook CI` running for all PRs so a required merge check
+cannot remain pending merely because only documentation changed.
 
 ## Verification labels
 
