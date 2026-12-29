@@ -1,12 +1,18 @@
-/** Send bounded Xiaohongshu requests shared by the three task recipes. */
+/** Send one bounded public API request for a cookbook recipe. */
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 
+const CONTRACTS = {
+  search: ['/v2/native/social/xhs/notes/search', 'social.xhs.note.search.v2', 'query'],
+  detail: ['/v2/native/social/xhs/notes/detail', 'social.xhs.note.detail.v2', 'note_id'],
+  comments: ['/v1/native/social/xhs/notes/comments', 'social.xhs.note.comments', 'note_id'],
+  douyin_search: ['/v1/native/social/douyin/videos/search', 'social.douyin.video.search', 'keyword'],
+  douyin_detail: ['/v1/native/social/douyin/videos/detail', 'social.douyin.video.detail', 'video_id'],
+};
 const ORIGINS = new Set(['https://api.kleardata.ai', 'https://api.kleardata.ai']);
 
 export async function run(operation, args = process.argv.slice(2)) {
-  const version = operation === 'comments' ? 'v1' : 'v2';
-  const apiName = 'social.xhs.note.' + operation + (version === 'v2' ? '.v2' : '');
+  const [path, apiName, field] = CONTRACTS[operation];
   let baseUrl, apiKey, key, body;
   try {
     const { values } = parseArgs({
@@ -34,10 +40,14 @@ export async function run(operation, args = process.argv.slice(2)) {
         || !Number.isSafeInteger(body.max_credits) || body.max_credits < 0 || body.max_credits > 1_000_000_000) {
       throw new Error('Invalid request');
     }
-    const value = body.input[operation === 'search' ? 'query' : 'note_id'];
+    const value = body.input[field];
     if (typeof value !== 'string' || !value.trim() || value.trim().startsWith('REPLACE_WITH_')
         || (operation === 'search' && [...value].length > 200)) {
       throw new Error('Invalid required input');
+    }
+    if ((operation === 'douyin_search' && [...value].length > 100)
+        || (field === 'video_id' && !/^[A-Za-z0-9_-]{1,64}$/.test(value))) {
+      throw new Error('Use a valid keyword or exact video ID');
     }
   } catch {
     console.error('Invalid request or configuration; check input, budget, origin and credentials.');
@@ -46,7 +56,7 @@ export async function run(operation, args = process.argv.slice(2)) {
 
   let response, text;
   try {
-    response = await fetch(baseUrl + '/' + version + '/native/social/xhs/notes/' + operation, {
+    response = await fetch(baseUrl + path, {
       method: 'POST',
       redirect: 'manual',
       signal: AbortSignal.timeout(130_000),

@@ -1,0 +1,91 @@
+# Read one Douyin video detail
+
+[简体中文](README.zh-CN.md) · [Setup and recovery](../README.md) · [Keyword workflow](../keyword_to_video/)
+
+**Offline tested; live retrieval pending.** No API purchase was made for this
+addition. All committed IDs, text, statistics and URLs are synthetic.
+[Verification scope](../../../docs/acceptance/douyin-offline-2026-12-29.md).
+
+`POST /v1/native/social/douyin/videos/detail` · `social.douyin.video.detail` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.douyin.video.detail)
+Contract checked on 2026-12-29.
+
+## Input and expected result
+
+Replace `input.video_id` with the exact video ID from a confirmed search result
+or a full video URL. The ID is a 1–64-character string containing letters, digits,
+underscores or hyphens. Pass the ID itself, not a full or short URL. The client
+rejects URLs and invalid IDs before sending.
+
+The synthetic fixture illustrates `data.data.aweme_detail`, including `aweme_id`,
+`desc`, timestamp, statistics and a share URL. These are illustrative optional
+business fields, not a complete schema. Check the returned `aweme_id` against
+your selection; if missing/different, stop before drawing conclusions.
+
+Keep full JSON and extra fields. Counts do not establish sales, purchase intent
+or verified usage. A detail record is not the video's transcript or comments;
+this recipe retrieves metadata only and does not download media, transcribe
+speech, request comments or infer missing content.
+
+## Run one request
+
+Use Python 3.12+ or Node.js 22+, an API Key with access to this operation, and
+[shared setup](../README.md). Run from the repository root. Copy the request once,
+replace its required placeholder and confirm the explicit cap:
+
+```sh
+RECIPE=examples/douyin/video_detail
+cp -n "$RECIPE/request.example.json" "$RECIPE/request.json"
+```
+
+Generate `REQUEST_KEY` for a new logical request as the setup guide describes.
+Choose **one** language client or cURL; do not purchase the same result per client.
+If `page1.json` exists, choose another output name first because `>` overwrites it.
+
+Python:
+
+```sh
+uv run --frozen python -m examples.douyin.video_detail.python.main \
+  --input "$RECIPE/request.json" --idempotency-key "$REQUEST_KEY" > "$RECIPE/page1.json"
+```
+
+Node.js:
+
+```sh
+node "$RECIPE/nodejs/main.mjs" \
+  --input "$RECIPE/request.json" --idempotency-key "$REQUEST_KEY" > "$RECIPE/page1.json"
+```
+
+cURL 7.76+ alternative:
+
+```sh
+curl --silent --show-error --fail-with-body --max-time 130 \
+  --request POST "$KLEARDATA_BASE_URL/v1/native/social/douyin/videos/detail" \
+  --header "Authorization: Bearer $KLEARDATA_API_KEY" \
+  --header "Idempotency-Key: $REQUEST_KEY" \
+  --header 'Content-Type: application/json' --data-binary @"$RECIPE/request.json" \
+  --dump-header "$RECIPE/page1-curl.headers" --output "$RECIPE/page1-curl.json" \
+  --write-out '%{stderr}HTTP %{http_code}\n'
+```
+
+## Budget and recovery
+
+`max_credits: 8` is this request's cap, not a price promise or permission to spend.
+Check current prices and access. Each successful request/page, including legitimate
+empty pages, can be charged. The code sends one POST and retains the full response;
+there is no automatic retry, polling, pagination, redirect or version switch.
+
+Exit 0 verifies the expected HTTP-200 operation, request identity and charge within
+budget, not all business fields. Exit 1 reports invalid configuration or rejection;
+exit 2 is pending, unknown or unverifiable. For HTTP 202 or uncertainty, stop and
+follow [original-result recovery](../README.md#pending-and-saved-results). Keep the
+original input/key; missing fields do not justify buying the same result again.
+
+## Local checks
+
+```sh
+uv run --frozen python -m pytest -q tests/test_douyin_recipes.py
+node --test tests/douyin_recipes.test.mjs
+```
+
+Tests invoke the real recipe entrypoints using mocked HTTP. They do not verify
+live retrieval, future availability, all pages or a specific AI client.
