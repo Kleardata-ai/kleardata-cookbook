@@ -3,16 +3,41 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 
 const CONTRACTS = {
-  search: ['/v2/native/social/xhs/notes/search', 'social.xhs.note.search.v2', 'query'],
-  detail: ['/v2/native/social/xhs/notes/detail', 'social.xhs.note.detail.v2', 'note_id'],
-  comments: ['/v1/native/social/xhs/notes/comments', 'social.xhs.note.comments', 'note_id'],
-  douyin_search: ['/v1/native/social/douyin/videos/search', 'social.douyin.video.search', 'keyword'],
-  douyin_detail: ['/v1/native/social/douyin/videos/detail', 'social.douyin.video.detail', 'video_id'],
+  search: ['/v2/native/social/xhs/notes/search', 'social.xhs.note.search.v2', ['query']],
+  detail: ['/v2/native/social/xhs/notes/detail', 'social.xhs.note.detail.v2', ['note_id']],
+  comments: ['/v1/native/social/xhs/notes/comments', 'social.xhs.note.comments', ['note_id']],
+  douyin_search: ['/v1/native/social/douyin/videos/search', 'social.douyin.video.search', ['keyword']],
+  douyin_detail: ['/v1/native/social/douyin/videos/detail', 'social.douyin.video.detail', ['video_id']],
+  kuaishou_search: ['/v1/native/social/kuaishou/videos/search', 'social.kuaishou.video.search', ['keyword']],
+  kuaishou_detail: ['/v2/native/social/kuaishou/videos/detail', 'social.kuaishou.video.detail.v2', ['photo_id']],
+  channels_search: ['/v1/native/social/wechat-channels/videos/search', 'social.wechat_channels.video.search', ['username', 'keyword']],
+  channels_detail: ['/v1/native/social/wechat-channels/videos/detail', 'social.wechat_channels.video.detail', []],
 };
 const ORIGINS = new Set(['https://api.kleardata.ai', 'https://api.kleardata.ai']);
 
+function validateChannelsInput(operation, input) {
+  if (Object.hasOwn(input, 'raw') && typeof input.raw !== 'boolean') throw new Error('raw must be a JSON boolean');
+  if (operation === 'channels_search') {
+    if (input.username.length > 256 || !/^v2_[0-9a-fA-F]+@finder$/.test(input.username) || /[\r\n]/.test(input.username)) throw new Error('Use the exact finder username');
+    if (input.cursor != null && (typeof input.cursor !== 'string' || input.cursor.length > 4096)) throw new Error('Use the returned opaque cursor');
+    return;
+  }
+  const patterns = {
+    object_id: [/^[0-9]*$/, 32],
+    object_nonce_id: [/^[0-9]*$/, 32],
+    export_id: [/^(?:export\/.+)?$/, 2048],
+    share_url: [/^(?:https?:\/\/weixin\.qq\.com\/sph\/[A-Za-z0-9]+\/?(?:\?[^\s#]*)?(?:#[^\s]*)?)?$/, 256],
+  };
+  for (const [field, [pattern, limit]] of Object.entries(patterns)) {
+    const value = Object.hasOwn(input, field) ? input[field] : '';
+    if (typeof value !== 'string' || value.length > limit || !pattern.test(value)
+        || /[\r\n]/.test(value)) throw new Error('Invalid Channels detail reference');
+  }
+  if (!['object_id', 'export_id', 'share_url'].some(field => input[field])) throw new Error('Supply a detail reference');
+}
+
 export async function run(operation, args = process.argv.slice(2)) {
-  const [path, apiName, field] = CONTRACTS[operation];
+  const [path, apiName, fields] = CONTRACTS[operation];
   let baseUrl, apiKey, key, body;
   try {
     const { values } = parseArgs({
@@ -40,15 +65,18 @@ export async function run(operation, args = process.argv.slice(2)) {
         || !Number.isSafeInteger(body.max_credits) || body.max_credits < 0 || body.max_credits > 1_000_000_000) {
       throw new Error('Invalid request');
     }
-    const value = body.input[field];
-    if (typeof value !== 'string' || !value.trim() || value.trim().startsWith('REPLACE_WITH_')
-        || (operation === 'search' && [...value].length > 200)) {
-      throw new Error('Invalid required input');
+    for (const field of fields) {
+      const value = body.input[field];
+      if (typeof value !== 'string' || !value.trim() || value.trim().startsWith('REPLACE_WITH_')) {
+        throw new Error('Invalid required input');
+      }
     }
-    if ((operation === 'douyin_search' && [...value].length > 100)
-        || (field === 'video_id' && !/^[A-Za-z0-9_-]{1,64}$/.test(value))) {
+    if ((operation === 'search' && [...body.input.query].length > 200)
+        || (fields.includes('keyword') && [...body.input.keyword].length > 100)
+        || (fields.includes('video_id') && !/^[A-Za-z0-9_-]{1,64}$/.test(body.input.video_id))) {
       throw new Error('Use a valid keyword or exact video ID');
     }
+    if (['channels_search', 'channels_detail'].includes(operation)) validateChannelsInput(operation, body.input);
   } catch {
     console.error('Invalid request or configuration; check input, budget, origin and credentials.');
     return 1;

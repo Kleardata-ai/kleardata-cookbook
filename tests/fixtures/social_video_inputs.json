@@ -1,0 +1,369 @@
+[
+  {
+    "operation": "kuaishou_search",
+    "name": "keyword-limit",
+    "input": {
+      "keyword": "📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝"
+    },
+    "valid": true
+  },
+  {
+    "operation": "kuaishou_search",
+    "name": "keyword-too-long",
+    "input": {
+      "keyword": "📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝"
+    },
+    "valid": false
+  },
+  {
+    "operation": "kuaishou_search",
+    "name": "blank-keyword",
+    "input": {
+      "keyword": " "
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "keyword-limit",
+    "input": {
+      "keyword": "📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝",
+      "username": "v2_0123456789abcdef@finder"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_search",
+    "name": "keyword-too-long",
+    "input": {
+      "keyword": "📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝📝",
+      "username": "v2_0123456789abcdef@finder"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "blank-keyword",
+    "input": {
+      "keyword": " ",
+      "username": "v2_0123456789abcdef@finder"
+    },
+    "valid": false
+  },
+  {
+    "operation": "kuaishou_detail",
+    "name": "exact-eid",
+    "input": {
+      "photo_id": "3xsynthetic"
+    },
+    "valid": true
+  },
+  {
+    "operation": "kuaishou_detail",
+    "name": "numeric-id-as-string",
+    "input": {
+      "photo_id": "9007199254740993123"
+    },
+    "valid": true
+  },
+  {
+    "operation": "kuaishou_detail",
+    "name": "numeric-id-not-string",
+    "input": {
+      "photo_id": 9000001
+    },
+    "valid": false
+  },
+  {
+    "operation": "kuaishou_detail",
+    "name": "blank-photo-id",
+    "input": {
+      "photo_id": " "
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "missing-finder",
+    "input": {
+      "username": null,
+      "keyword": "合成"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "nickname-is-not-finder",
+    "input": {
+      "username": "合成昵称",
+      "keyword": "合成"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "finder-case",
+    "input": {
+      "username": "v2_ABCDEF@finder",
+      "keyword": "合成"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_search",
+    "name": "finder-newline",
+    "input": {
+      "username": "v2_0123456789abcdef@finder\n",
+      "keyword": "合成"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "finder-too-long",
+    "input": {
+      "username": "v2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@finder",
+      "keyword": "合成"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "raw-boolean",
+    "input": {
+      "username": "v2_0123456789abcdef@finder",
+      "keyword": "合成",
+      "raw": true
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_search",
+    "name": "raw-string",
+    "input": {
+      "username": "v2_0123456789abcdef@finder",
+      "keyword": "合成",
+      "raw": "false"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "null-cursor",
+    "input": {
+      "username": "v2_0123456789abcdef@finder",
+      "keyword": "合成",
+      "cursor": null
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_search",
+    "name": "opaque-cursor",
+    "input": {
+      "username": "v2_0123456789abcdef@finder",
+      "keyword": "合成",
+      "cursor": "opaque+=/_:value"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_search",
+    "name": "numeric-cursor",
+    "input": {
+      "username": "v2_0123456789abcdef@finder",
+      "keyword": "合成",
+      "cursor": 1
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_search",
+    "name": "long-cursor",
+    "input": {
+      "username": "v2_0123456789abcdef@finder",
+      "keyword": "合成",
+      "cursor": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "object-id",
+    "input": {
+      "object_id": "9000000000000000001"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_detail",
+    "name": "object-id-limit",
+    "input": {
+      "object_id": "11111111111111111111111111111111"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_detail",
+    "name": "object-id-too-long",
+    "input": {
+      "object_id": "111111111111111111111111111111111"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "object-id-number",
+    "input": {
+      "object_id": 9000001
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "object-id-letters",
+    "input": {
+      "object_id": "doc-1"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "object-id-newline",
+    "input": {
+      "object_id": "123\n"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "no-reference",
+    "input": {},
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "nonce-only",
+    "input": {
+      "object_nonce_id": "123"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "object-with-nonce",
+    "input": {
+      "object_id": "123",
+      "object_nonce_id": "456"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_detail",
+    "name": "nonce-type",
+    "input": {
+      "object_id": "123",
+      "object_nonce_id": 456
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "export-reference",
+    "input": {
+      "export_id": "export/synthetic"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_detail",
+    "name": "export-too-long",
+    "input": {
+      "export_id": "export/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "export-prefix",
+    "input": {
+      "export_id": "synthetic"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "export-newline",
+    "input": {
+      "export_id": "export/synthetic\n"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "share-link",
+    "input": {
+      "share_url": "https://weixin.qq.com/sph/Synthetic123?key=example%2Bvalue#section"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_detail",
+    "name": "share-http-allowed-by-contract",
+    "input": {
+      "share_url": "http://weixin.qq.com/sph/Synthetic123"
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_detail",
+    "name": "share-wrong-host",
+    "input": {
+      "share_url": "https://weixin.qq.com.example.invalid/sph/Synthetic123"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "share-wrong-path",
+    "input": {
+      "share_url": "https://weixin.qq.com/video/Synthetic123"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "share-missing-value",
+    "input": {
+      "share_url": "https://weixin.qq.com/sph/"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "raw-type",
+    "input": {
+      "object_id": "123",
+      "raw": "false"
+    },
+    "valid": false
+  },
+  {
+    "operation": "channels_detail",
+    "name": "raw-mode",
+    "input": {
+      "object_id": "123",
+      "raw": true
+    },
+    "valid": true
+  },
+  {
+    "operation": "channels_detail",
+    "name": "replace-placeholder-when-switching-mode",
+    "input": {
+      "object_id": "REPLACE_WITH_YOUR_OBJECT_ID",
+      "share_url": "https://weixin.qq.com/sph/Synthetic123"
+    },
+    "valid": false
+  }
+]

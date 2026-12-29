@@ -1,0 +1,8 @@
+{
+  "input": {
+    "username": "REPLACE_WITH_YOUR_FINDER_USERNAME",
+    "keyword": "REPLACE_WITH_YOUR_KEYWORD",
+    "raw": false
+  },
+  "max_credits": 8
+}
