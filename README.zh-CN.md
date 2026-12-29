@@ -61,8 +61,14 @@ JavaScript 检查需要 Node.js 22+，无需安装 npm 依赖。
 uv sync --frozen --group dev
 uv run --frozen python -m pytest -q
 uv run --frozen ruff check .
+uv run --frozen ruff format --check examples tests scripts
 npm test
+uv run --frozen python scripts/check_docs.py
 ```
+
+[Cookbook CI 工作流](.github/workflows/ci.yml)会在每个 PR 和 main 上使用 Python 3.12、
+Node.js 22 运行上述检查，不需要 API Key，也不执行付费取数。
+文档检查覆盖 JSON、行内本地链接目标与 shell 语法，不访问外链或执行示例中的命令。
 
 测试模拟 HTTP，不执行 API 采购。架构、配方模板、语言策略和后续阶段见
 [贡献指南](CONTRIBUTING.md)。
