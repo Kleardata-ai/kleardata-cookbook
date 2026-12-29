@@ -34,10 +34,9 @@ No replacement keys were used to repurchase either failed request. Failure is no
 an empty comments/replies result. Second-page comments CSV export and reply
 continuation could not be tested without successful business responses.
 
-The specific backend cause is not established by this customer-facing terminal
-status. Production execution receipts are required to diagnose it. Original request
-identities and responses are retained privately outside this repository; no API
-keys, real comment bodies, or internal diagnostic codes are published here.
+These attempts did not return usable API results. Original request identities and
+responses remain private. This receipt records the observed API statuses, recovery
+actions and billing outcomes; it does not establish successful reply retrieval.
 
 ## Budget and validation
 
@@ -57,7 +56,7 @@ the required live coverage could pass.
 搜索 v2 第二页通过，新增 20 篇，与首屏无重复，同键重放及保存结果一致。
 评论 v1 第二页与回复 v1 第一页均在受理后以 409 关闭，未取得数据，未新增扣费。
 本轮实际扣费 8 Credits、预留为 0；未继续回复第二页或生成评论第二页 CSV。
-仍需定位这两项生产请求的执行失败，不能把离线测试通过写成整体真实验收通过。
+这两项当时未取得数据，不能把离线测试通过写成整体真实验收通过。
 
 ## Explicit retry — 2026-12-29 (Asia/Shanghai)
 
@@ -78,4 +77,4 @@ the combined draft was not qualified for merge at that point.
 
 维护者于 2026-12-29 明确要求重试后，使用新键各重试一次评论续页和回复，输入未改变。
 两项仍为 202 转 409，未取得数据；本次新增扣费 0、预留 0，未重复购买搜索。
-旧失败记录予以保留，生产失败的具体原因仍需服务端执行证据。
+旧失败记录予以保留；这轮重试不构成成功取数验收。
