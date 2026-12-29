@@ -82,6 +82,7 @@ def test_untrusted_csv_cells_cannot_start_a_spreadsheet_formula(tmp_path, field,
     [
         "error",
         "operation",
+        "reply-operation",
         "identity",
         "settlement",
         "missing-data",
@@ -99,6 +100,8 @@ def test_invalid_result_is_rejected_without_creating_an_empty_export(tmp_path, c
         payload["error"] = {"code": "service_unavailable"}
     elif corrupt == "operation":
         payload["meta"]["api_name"] = "social.xhs.note.search"
+    elif corrupt == "reply-operation":
+        payload["meta"]["api_name"] = "social.xhs.comment.replies"
     elif corrupt == "identity":
         del payload["meta"]["request_id"]
     elif corrupt == "settlement":
