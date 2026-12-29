@@ -13,35 +13,98 @@ from typing import Any, Literal
 
 import httpx
 
-Operation = Literal["search", "detail", "comments", "douyin_search", "douyin_detail"]
-_CONTRACTS: dict[Operation, tuple[str, str, str]] = {
+Operation = Literal[
+    "search",
+    "detail",
+    "comments",
+    "douyin_search",
+    "douyin_detail",
+    "kuaishou_search",
+    "kuaishou_detail",
+    "channels_search",
+    "channels_detail",
+]
+_CONTRACTS: dict[Operation, tuple[str, str, tuple[str, ...]]] = {
     "search": (
         "/v2/native/social/xhs/notes/search",
         "social.xhs.note.search.v2",
-        "query",
+        ("query",),
     ),
     "detail": (
         "/v2/native/social/xhs/notes/detail",
         "social.xhs.note.detail.v2",
-        "note_id",
+        ("note_id",),
     ),
     "comments": (
         "/v1/native/social/xhs/notes/comments",
         "social.xhs.note.comments",
-        "note_id",
+        ("note_id",),
     ),
     "douyin_search": (
         "/v1/native/social/douyin/videos/search",
         "social.douyin.video.search",
-        "keyword",
+        ("keyword",),
     ),
     "douyin_detail": (
         "/v1/native/social/douyin/videos/detail",
         "social.douyin.video.detail",
-        "video_id",
+        ("video_id",),
+    ),
+    "kuaishou_search": (
+        "/v1/native/social/kuaishou/videos/search",
+        "social.kuaishou.video.search",
+        ("keyword",),
+    ),
+    "kuaishou_detail": (
+        "/v2/native/social/kuaishou/videos/detail",
+        "social.kuaishou.video.detail.v2",
+        ("photo_id",),
+    ),
+    "channels_search": (
+        "/v1/native/social/wechat-channels/videos/search",
+        "social.wechat_channels.video.search",
+        ("username", "keyword"),
+    ),
+    "channels_detail": (
+        "/v1/native/social/wechat-channels/videos/detail",
+        "social.wechat_channels.video.detail",
+        (),
     ),
 }
 PRODUCTION_ORIGINS = {"https://api.asklear.cn", "https://api.kleardata.ai"}
+
+
+def _validate_channels_input(operation: Operation, inputs: dict[str, Any]) -> None:
+    """Validate finder search context or at least one published detail reference."""
+    if "raw" in inputs and type(inputs["raw"]) is not bool:
+        raise ValueError("raw must be a JSON boolean")
+    if operation == "channels_search":
+        username = inputs["username"]
+        if len(username) > 256 or not re.fullmatch(r"v2_[0-9a-fA-F]+@finder", username):
+            raise ValueError("Use the exact finder username")
+        cursor = inputs.get("cursor")
+        if cursor is not None and (not isinstance(cursor, str) or len(cursor) > 4096):
+            raise ValueError("Use the returned opaque cursor")
+        return
+    patterns = {
+        "object_id": (r"[0-9]*", 32),
+        "object_nonce_id": (r"[0-9]*", 32),
+        "export_id": (r"(?:export/.+)?", 2048),
+        "share_url": (
+            r"(?:https?://weixin\.qq\.com/sph/[A-Za-z0-9]+/?(?:\?[^\s#]*)?(?:#[^\s]*)?)?",
+            256,
+        ),
+    }
+    for field, (pattern, limit) in patterns.items():
+        value = inputs.get(field, "")
+        if (
+            not isinstance(value, str)
+            or len(value) > limit
+            or not re.fullmatch(pattern, value)
+        ):
+            raise ValueError("Invalid Channels detail reference")
+    if not any(inputs.get(field) for field in ("object_id", "export_id", "share_url")):
+        raise ValueError("Supply an object ID, export reference or share URL")
 
 
 async def _request_page(
@@ -157,20 +220,26 @@ def run(operation: Operation) -> int:
             raise ValueError(
                 "Request needs input and an explicit non-negative integer max_credits"
             )
-        field = _CONTRACTS[operation][2]
-        value = body["input"].get(field)
-        if (
-            not isinstance(value, str)
-            or not value.strip()
-            or value.strip().startswith("REPLACE_WITH_")
-        ):
-            raise ValueError("Replace the required example input")
-        if operation == "search" and len(value) > 200:
+        fields = _CONTRACTS[operation][2]
+        inputs = body["input"]
+        for field in fields:
+            value = inputs.get(field)
+            if (
+                not isinstance(value, str)
+                or not value.strip()
+                or value.strip().startswith("REPLACE_WITH_")
+            ):
+                raise ValueError("Replace the required example input")
+        if operation == "search" and len(inputs["query"]) > 200:
             raise ValueError("Search query exceeds 200 characters")
-        if operation == "douyin_search" and len(value) > 100:
-            raise ValueError("Douyin keyword exceeds 100 characters")
-        if field == "video_id" and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", value):
+        if "keyword" in fields and len(inputs["keyword"]) > 100:
+            raise ValueError("Keyword exceeds 100 characters")
+        if "video_id" in fields and not re.fullmatch(
+            r"[A-Za-z0-9_-]{1,64}", inputs["video_id"]
+        ):
             raise ValueError("Use an exact video ID, not a full or short URL")
+        if operation in {"channels_search", "channels_detail"}:
+            _validate_channels_input(operation, inputs)
     except (KeyError, OSError, ValueError) as error:
         print(
             f"Invalid request or configuration ({type(error).__name__}); check input, budget, origin and credentials.",

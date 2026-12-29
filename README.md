@@ -27,6 +27,10 @@ bounded example, and keep the complete result for the next step.
 | [Search Douyin videos (v1)](examples/douyin/video_search/) | Python, Node.js, cURL | [Offline tested](docs/acceptance/douyin-offline-2026-12-29.md) |
 | [Read a Douyin video (v1)](examples/douyin/video_detail/) | Python, Node.js, cURL | [Offline tested](docs/acceptance/douyin-offline-2026-12-29.md) |
 | [Keyword → one Douyin video detail](examples/douyin/keyword_to_video/) | Composes search and detail | [Synthetic workflow verified](docs/acceptance/douyin-offline-2026-12-29.md) |
+| [Search Kuaishou videos (v1)](examples/kuaishou/video_search/) | Python, Node.js, cURL | [Offline tested](docs/acceptance/kuaishou-channels-offline-2026-12-29.md) |
+| [Read a Kuaishou video (v2)](examples/kuaishou/video_detail/) | Python, Node.js, cURL | [Offline tested](docs/acceptance/kuaishou-channels-offline-2026-12-29.md) |
+| [Search within a WeChat Channel (v1)](examples/wechat_channels/video_search/) | Python, Node.js, cURL | [Offline tested](docs/acceptance/kuaishou-channels-offline-2026-12-29.md) |
+| [Read a WeChat Channels video (v1)](examples/wechat_channels/video_detail/) | Python, Node.js, cURL | [Offline tested](docs/acceptance/kuaishou-channels-offline-2026-12-29.md) |
 
 The API recipes use synthetic fixtures. The [live acceptance receipt](docs/acceptance/xiaohongshu-2026-12-28.md)
 records the version-correct three-step run, same-key replay, saved-result reads,
