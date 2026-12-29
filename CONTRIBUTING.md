@@ -73,7 +73,9 @@ remain tracked; generated local requests and responses stay ignored.
 
 1. **Current stage / 当前阶段**: three navigation layers; Python and Node.js search,
    detail and comments recipes; a local CSV exporter and bounded keyword-to-CSV
-   workflow; REST/MCP/CLI starts; six client guides with explicit verification states.
+   workflow; [single-page comments-to-insights](examples/xiaohongshu/comments_to_insights/)
+   with local coverage preparation and cited synthetic reports; REST/MCP/CLI starts;
+   six client guides with explicit verification states.
 2. **Next / 下一阶段**: extend beyond the [accepted single-page workflow](docs/acceptance/xiaohongshu-2026-12-28.md)
    only for a concrete task and approved budget. Test AI clients individually and
    record versions before marking their connections verified.
