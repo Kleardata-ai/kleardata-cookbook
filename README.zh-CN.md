@@ -22,6 +22,7 @@
 | [获取小红书笔记评论（v1）](examples/xiaohongshu/note_comments/README.zh-CN.md) | Python、Node.js、cURL | [Python / Node.js 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [已保存评论转 CSV](examples/xiaohongshu/comments_to_csv/README.zh-CN.md) | Python，无网络 | 离线通过 |
 | [关键词→一篇笔记→评论→CSV](examples/xiaohongshu/keyword_to_comments/README.zh-CN.md) | 串联以上配方 | [真实流程通过，CSV 15 行](docs/acceptance/xiaohongshu-2026-12-28.md) |
+| [已保存评论→用户需求与内容选题](examples/xiaohongshu/comments_to_insights/README.zh-CN.md) | Python 准备；中英文 AI 提示词 | [本地验收通过，合成参考报告](docs/acceptance/xiaohongshu-insights-2026-12-29.md) |
 
 API 配方仍使用合成响应；[真实验收回执](docs/acceptance/xiaohongshu-2026-12-28.md)记录了指定版本的
 成功调用、同键重放、保存结果读取与真实 CSV 导出，仅代表该日期的一页流程验证。

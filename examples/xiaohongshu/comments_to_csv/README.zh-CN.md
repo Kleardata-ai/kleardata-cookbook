@@ -38,3 +38,6 @@ python3 -m examples.xiaohongshu.comments_to_csv.python.main \
 可能被电子表格解释为公式的文本（以 `=`、`+`、`-`、`@` 开始，含前导空白情况），
 以及以制表符/换行开始的文本，会添加单引号前缀。这是可见的 CSV 转义，原 JSON 不修改。
 在表格软件中将标识列按文本导入以保留格式。CSV 是选定字段视图，不替代完整原件。
+
+接着使用[评论洞察配方](../comments_to_insights/README.zh-CN.md)，对保存的 CSV 计数、
+按 ID 去重，准备评论正文与标识，再生成带证据引用的单页分析。
