@@ -67,8 +67,15 @@ runs the JavaScript checks without installing npm dependencies.
 uv sync --frozen --group dev
 uv run --frozen python -m pytest -q
 uv run --frozen ruff check .
+uv run --frozen ruff format --check examples tests scripts
 npm test
+uv run --frozen python scripts/check_docs.py
 ```
+
+The [Cookbook CI workflow](.github/workflows/ci.yml) runs these checks on every
+pull request and on main with Python 3.12 and Node.js 22. It needs no API keys or
+paid data calls. Local document checks cover JSON, inline link targets and shell
+syntax; they do not fetch remote links or execute the examples.
 
 Tests mock HTTP and do not make API purchases. See [CONTRIBUTING.md](CONTRIBUTING.md)
 for the architecture, recipe template, language policy, and next stages.
