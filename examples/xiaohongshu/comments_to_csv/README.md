@@ -44,3 +44,6 @@ Untrusted string cells beginning with spreadsheet formula characters (`=`, `+`,
 with an apostrophe. This is visible CSV escaping; the saved JSON is never modified.
 Import identifier columns as text in your spreadsheet to preserve formatting.
 The CSV is a selected-field view, not a replacement for the original result.
+
+Use [comments to insights](../comments_to_insights/) to count and deduplicate this
+saved CSV, prepare comment text/IDs, and produce a cited single-page analysis.

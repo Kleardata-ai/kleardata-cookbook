@@ -19,21 +19,23 @@
 | --- | --- | --- |
 | [按关键词搜索笔记（v2）](examples/xiaohongshu/note_search/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-28 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [读取一篇笔记详情（v2）](examples/xiaohongshu/note_detail/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-28 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
-| [获取小红书笔记评论（v1）](examples/xiaohongshu/note_comments/README.zh-CN.md) | Python、Node.js、cURL | [Python / Node.js 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
+| [获取小红书笔记评论（v1）](examples/xiaohongshu/note_comments/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-29 首屏与第二页真实通过](docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md) |
 | [读取评论回复（v1）](examples/xiaohongshu/comment_replies/README.zh-CN.md) | Python、Node.js、cURL | [离线通过，真实验收阻塞](docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md) |
 | [分页与回复](examples/xiaohongshu/pagination_and_replies/README.zh-CN.md) | 显式分页步骤 | [搜索续页通过，评论/回复阻塞](docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md) |
 | [已保存评论转 CSV](examples/xiaohongshu/comments_to_csv/README.zh-CN.md) | Python，无网络 | 离线通过 |
 | [关键词→一篇笔记→评论→CSV](examples/xiaohongshu/keyword_to_comments/README.zh-CN.md) | 串联以上配方 | [真实流程通过，CSV 15 行](docs/acceptance/xiaohongshu-2026-12-28.md) |
+| [已保存评论→用户需求与内容选题](examples/xiaohongshu/comments_to_insights/README.zh-CN.md) | Python 准备；中英文 AI 提示词 | [本地验收通过，合成参考报告](docs/acceptance/xiaohongshu-insights-2026-12-29.md) |
 
 API 配方仍使用合成响应；[真实验收回执](docs/acceptance/xiaohongshu-2026-12-28.md)记录了指定版本的
-成功调用、同键重放、保存结果读取与真实 CSV 导出，仅代表该日期的一页流程验证。
+成功调用、同键重放、保存结果读取与真实 CSV 导出。另见[评论两页验收](docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md)，
+各回执仅代表对应日期的有界验证。
 
 ## 按工具找接入指南
 
 | 工具 | 指南范围 | 本仓库验收状态 |
 | --- | --- | --- |
-| [Claude](integrations/claude/README.zh-CN.md) | Claude Code；Claude 应用远程连接器 | 端到端待实测 |
-| [OpenAI](integrations/openai/README.zh-CN.md) | 区分 Codex、ChatGPT 和 API 接入 | 端到端待实测 |
+| [Claude](integrations/claude/README.zh-CN.md) | Claude Code；Claude 应用远程连接器 | 网页分析与 MCP 暂缓 |
+| [OpenAI](integrations/openai/README.zh-CN.md) | 区分 Codex、ChatGPT 和 API 接入 | 游客文本已实测；报告须审校 |
 | [WorkBuddy](integrations/workbuddy/README.zh-CN.md) | 连接器 → 自定义连接器 | 端到端待实测 |
 | [TRAE](integrations/trae/README.zh-CN.md) | 当前客户端的远程 MCP 要求 | 传输与鉴权待实测 |
 | [千问办公](integrations/qwen_office/README.zh-CN.md) | 扩展 → 连接器 | 端到端待实测 |

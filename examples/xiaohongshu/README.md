@@ -111,3 +111,9 @@ records the one-page workflow separately from offline tests. Official contracts:
 [authentication](https://docs.kleardata.ai/api/authentication),
 [calling and billing](https://docs.kleardata.ai/api/calling),
 [recovery](https://docs.kleardata.ai/api/errors).
+
+Comments v1 first and second pages passed live verification on 2026-12-29. Follow
+[the comments recipe](note_comments/#continue-exactly-one-more-page) for explicit
+preparation, requests and per-page CSV; see the [two-page receipt](../../docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md)
+for results and charges. Each page still needs its own budget and key; replies and
+complete pagination coverage are not established.

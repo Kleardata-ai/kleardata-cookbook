@@ -2,9 +2,10 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../README.md)
 
-**Status: setup documented; cookbook end-to-end acceptance pending.** Sources checked
+**Status: web analysis untested; sign-in and MCP acceptance deferred for this scope.**
+Sources checked
 on 2026-12-28: [KlearData service setup](https://dashboard.kleardata.ai/agent-setup?format=markdown) · [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp). Source verification flags are not a live receipt from this
-repository. No installed client version was tested here.
+repository. No native client version was tested here. The dated web receipt below records this run separately.
 
 ## Claude Code
 
@@ -36,3 +37,35 @@ credentials in a chat or repository file.
 After a successful connection check, continue your original task within its budget.
 For a programmable HTTP client, use the [REST recipe](../../examples/xiaohongshu/note_comments/)
 separately; it is not a replacement for checking that this client mounted MCP tools.
+
+## Actual use: a report from one saved comments page
+
+Run date: 2026-12-29. Use the same synthetic input and Chinese prompt from
+[comments to insights](../../examples/xiaohongshu/comments_to_insights/). See the
+[observed receipt](../../docs/acceptance/claude-chatgpt-2026-12-29.md).
+
+1. Prepare `analysis-input.json` locally as the recipe describes, then start a new
+   conversation. Share only synthetic or reviewed/redacted text.
+2. Upload that JSON when the account supports it, or paste its full contents. Add
+   the recipe's Chinese prompt; do not supply the reference report as an answer.
+   Record file upload and text paste separately. One does not qualify the other.
+3. Check every ID, included/excluded group, quote and single-page limitation. This
+   fixture has 12 unique IDs, 10 with text, 9 substantive comments, 1 link request
+   and 2 missing bodies.
+4. Reconcile the introduction, group table, denominators and conclusion. Empty
+   bodies must not acquire invented quotation footnotes. Themes may overlap; the
+   included/excluded record ledger must reconcile without double-counting.
+
+If needed, request a correction and inspect the entire new answer again:
+
+> Using only the original JSON, enumerate every comment_id and assign each to
+> exactly one included/excluded group. The comments list is already deduplicated;
+> duplicate_rows counts removed rows, so do not subtract it again. Reconcile all
+> groups to unique_comments, verify quotes verbatim, and create no quotations for
+> empty bodies. Correct the introduction, tables and conclusion consistently.
+> List theme ID sets/counts without proportions. Do not fetch additional data.
+
+The web page initially showed security verification and then reached sign-in. No
+analysis task or file was submitted. The maintainer deferred sign-in, so this path
+was paused; this observation says nothing about Claude report quality. Claude
+Code, desktop and MCP tool mounting were not exercised in this run.
