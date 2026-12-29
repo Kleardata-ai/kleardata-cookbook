@@ -61,6 +61,10 @@ operation, caller version, and safe outcome. Never commit API keys, OAuth tokens
 cookies, real comments, or private connection details. Synthetic fixture files
 remain tracked; generated local requests and responses stay ignored.
 
+Acceptance receipts and pull request descriptions cover documented API behavior
+and observable results. Keep internal routing, operational diagnostics and private
+service arrangements outside this public repository.
+
 ## Verification labels
 
 - **Offline tested**: the listed language's behavior tests passed against mocks.
