@@ -2,7 +2,7 @@
 
 [English](README.md) · [Cookbook](../../README.zh-CN.md)
 
-**状态：网页验收待登录；MCP 端到端未验收。**
+**状态：网页分析未测试；按当前范围暂缓登录和 MCP 验收。**
 依据核对日期为 2026-12-28：
 [KlearData service setup](https://dashboard.kleardata.ai/agent-setup?format=markdown) · [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp)。来源页的验证标记不等于本仓库的实际回执；未实测原生客户端版本；本轮网页操作结果单独记录于下方回执。
 
@@ -55,5 +55,5 @@ claude mcp add --transport http kleardata https://api.kleardata.ai/mcp
 > 开头、表格和结论都要同步纠正；只列主题 ID 集合与计数，不输出比例，不联网追加数据。
 
 本轮网页先显示安全验证，随后进入登录页，尚未提交分析任务或上传文件。
-需要在该浏览器会话完成登录后，才能继续同样的报告检查；不能据此判断 Claude 的报告质量。
+维护者已选择本轮不登录，因此暂停该网页路径；不能据此判断 Claude 的报告质量。
 Claude Code、桌面版及 MCP 工具挂载也未在本轮实测。

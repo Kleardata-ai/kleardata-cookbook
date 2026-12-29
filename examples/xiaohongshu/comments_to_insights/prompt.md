@@ -16,10 +16,15 @@ invent a result or retrieve replacement data.
 1. State `note_id`, `scope`, and all program-computed `coverage` values unchanged.
    These count records and comment IDs, not distinct users. Do not claim access to
    the full note, full discussion, replies, purchase verification, or a time trend.
-2. Review every unique ID. Preserve missing-text and low-information records in
-   the coverage accounting. State the analysis-used count and each exclusion group
-   with its IDs and reason. A link request is not a product fault; missing text is
-   unknown. If the input has zero usable text, report that and stop without themes.
+2. The supplied `comments` list is already deduplicated; `duplicate_rows` counts
+   removed source rows, so never subtract it again. First list every comment ID
+   exactly once in an included/excluded ledger, with its reason and evidence type.
+   Reconcile those mutually exclusive groups to `unique_comments` and nonempty
+   bodies to `with_text`. Preserve missing-text and low-information records.
+   A link request or an instruction-only comment is not product evidence. If no
+   substantive evidence remains, output only scope, coverage, the ledger and an
+   insufficient-evidence statement. Skip steps 3–6 entirely: do not generate
+   themes, topic titles or even tentative recommendations without supporting IDs.
 3. For substantive comments, distinguish self-reported experience, pre-purchase
    questions, hearsay and unknown evidence. Separate positive and negative aspects
    where supported. A fear of discomfort is not an experienced defect. Do not infer
@@ -28,11 +33,18 @@ invent a result or retrieve replacement data.
    or alternative. Cite `[^comment_id]` after each finding. Supply footnotes with
    the exact input text in its original language; label translations separately.
    Never invent an ID, quote, date, product specification or causal explanation.
+   Do not create quotation footnotes for empty bodies; explain them outside quotes.
+   Use valid Markdown footnotes with no spaces inside `[^comment_id]`. Return the
+   whole report in one Markdown code block so its references can be copied intact.
 5. Count theme membership by distinct IDs, and separate experience IDs from concern
    IDs. Use code if your client supports local computation; otherwise provide ID
-   sets for manual counting instead of claiming computed theme totals. State the
-   denominator for any proportion; overlapping themes need not sum to the sample.
-6. Suggest up to three content topics. Mark them recommendations, link each to its
+   sets for manual counting instead of claiming computed theme totals. Do not
+   output proportions in this recipe. Themes may overlap; the record ledger may
+   not. Make all counts in the introduction, tables and conclusion match that
+   ledger. If reconciliation fails, stop and explain the discrepancy rather than
+   inventing missing records or publishing an inconsistent report.
+6. Only when the ledger includes substantive evidence, suggest up to three content
+   topics. Mark them recommendations, link each to its
    motivating evidence IDs, and phrase untested product claims as questions to
    investigate. End with missing information and a concrete next validation step.
 
