@@ -23,10 +23,6 @@ the matching HTTP version and exact `meta.api_name`; they do not switch versions
 `data_projection_version=business-data-v1` describes the business envelope, not
 the HTTP operation version. Saved results for all three use the common `/v1/native/results/{query_id}` endpoint.
 
-The additional [reply recipe](comment_replies/) uses v1 and requires both a note
-and parent comment ID. See [pagination and replies](pagination_and_replies/) for
-explicit continuation steps.
-
 ## One logical request, one saved key
 
 Each recipe has a synthetic request file. Copy it to `request.json` once, replace
@@ -117,3 +113,7 @@ Comments v1 first and second pages passed live verification on 2026-12-29. Follo
 preparation, requests and per-page CSV; see the [two-page receipt](../../docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md)
 for results and charges. Each page still needs its own budget and key; replies and
 complete pagination coverage are not established.
+
+A third comments page was separately verified on 2026-12-29. See the
+[bounded pagination steps](pagination_and_replies/) and [third-page receipt](../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md).
+Reply retrieval is outside this verified scope.

@@ -1,8 +1,8 @@
 # Pagination and replies acceptance — 2026-12-28
 
-[Cookbook](../../README.md) · [Pagination guide](../../examples/xiaohongshu/pagination_and_replies/)
+[Cookbook](../../README.md) · [Pagination guide](../../examples/xiaohongshu/pagination_and_replies/) · [Later comments page-3 qualification](xiaohongshu-comments-page3-2026-12-29.md)
 
-**Partial; not accepted for merge.** Environment: KlearData production,
+**Historical partial observation, not the current merge qualification.** Environment: KlearData production,
 `https://api.kleardata.ai`. Request implementation: `d23790cfd17e66dc6d527275799f0feff7c65019`.
 Python 3.12.12 and Node.js 22.22.3 were used. Previously paid first-page results
 were reread without a new purchase; their business data and request identity matched.
@@ -49,8 +49,8 @@ The unused fourth request was not spent after the stop responses.
 Offline checks passed separately: Python **115**, Node.js **66**, and **20**
 executable pagination-guide controls for valid/full input, null, empty, array and
 existing-output cases. They do not establish production success for the blocked
-endpoints. The new reply client and pagination guide remain draft until the required
-live coverage passes.
+endpoints. At that time, the combined reply client and pagination guide remained draft until
+the required live coverage could pass.
 
 ## 中文结论
 
@@ -74,7 +74,7 @@ Neither returned usable business data. No further paid retry was submitted.
 Key-scoped statistics confirmed **0 additional charged Credits** and **0 remaining
 reservation** for these two attempts. Previous charges remain unchanged. Reply
 continuation and second-page comments CSV validation therefore remain unverified;
-this draft is still not qualified for merge.
+the combined draft was not qualified for merge at that point.
 
 维护者于 2026-12-29 明确要求重试后，使用新键各重试一次评论续页和回复，输入未改变。
 两项仍为 202 转 409，未取得数据；本次新增扣费 0、预留 0，未重复购买搜索。

@@ -19,9 +19,8 @@ bounded example, and keep the complete result for the next step.
 | --- | --- | --- |
 | [Search notes by keyword (v2)](examples/xiaohongshu/note_search/) | Python, Node.js, cURL | [Live verified 2026-12-28](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [Read one note (v2)](examples/xiaohongshu/note_detail/) | Python, Node.js, cURL | [Live verified 2026-12-28](docs/acceptance/xiaohongshu-2026-12-28.md) |
-| [Get Xiaohongshu / RED note comments (v1)](examples/xiaohongshu/note_comments/) | Python, Node.js, cURL | [Pages 1–2 live verified 2026-12-29](docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md) |
-| [Read comment replies (v1)](examples/xiaohongshu/comment_replies/) | Python, Node.js, cURL | [Offline tested; live blocked](docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md) |
-| [Pagination and replies](examples/xiaohongshu/pagination_and_replies/) | Explicit page steps | [Search page 2 passed; comments/replies blocked](docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md) |
+| [Get Xiaohongshu / RED note comments (v1)](examples/xiaohongshu/note_comments/) | Python, Node.js, cURL | [Pages 1–3 live verified 2026-12-29](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md) |
+| [Bounded pagination](examples/xiaohongshu/pagination_and_replies/) | Explicit Python/Node.js page steps | [Comments page 3 verified](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md) |
 | [Export saved comments to CSV](examples/xiaohongshu/comments_to_csv/) | Python, no network | Offline tested |
 | [Keyword → one note → comments → CSV](examples/xiaohongshu/keyword_to_comments/) | Composes the recipes above | [Live verified: 15 CSV rows](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [Saved comments → user needs and content ideas](examples/xiaohongshu/comments_to_insights/) | Python preparation; English/Chinese AI prompts | [Locally verified; synthetic report](docs/acceptance/xiaohongshu-insights-2026-12-29.md) |
@@ -29,7 +28,8 @@ bounded example, and keep the complete result for the next step.
 The API recipes use synthetic fixtures. The [live acceptance receipt](docs/acceptance/xiaohongshu-2026-12-28.md)
 records the version-correct three-step run, same-key replay, saved-result reads,
 and real local CSV export. A separate [two-page comments receipt](docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md)
-records continuation verification. These are dated, bounded observations.
+records the first continuation; the [third-page receipt](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md)
+records the next. These are dated, bounded observations.
 
 ## Connect your tools
 
