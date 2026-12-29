@@ -33,7 +33,7 @@ Further comments next input was returned and not followed. New IDs prove actual
 continuation in this case; has_more and a cursor alone would not. Live ranking,
 page size and availability can change. This is one note at one date, not a claim
 of full platform coverage. Request identities, real payloads and the CSV remain
-private; fixtures remain synthetic. No source connection details are published.
+private; fixtures remain synthetic.
 
 Search v2 page 2 was previously observed in the [historical receipt](xiaohongshu-pagination-replies-2026-12-28.md).
 Those original failed comments/reply attempts remain historical outcomes. The
