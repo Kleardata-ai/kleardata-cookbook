@@ -1,0 +1,12 @@
+{
+  "scope": "one_saved_comments_page",
+  "note_id": null,
+  "coverage": {
+    "rows_received": 0,
+    "unique_comments": 0,
+    "duplicate_rows": 0,
+    "with_text": 0,
+    "without_text": 0
+  },
+  "comments": []
+}

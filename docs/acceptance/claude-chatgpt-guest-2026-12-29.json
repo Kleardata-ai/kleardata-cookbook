@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-29",
+  "client": "ChatGPT website, signed out",
+  "displayed_model": null,
+  "scope": "text paste; Chinese prompt; synthetic inputs; separate new conversations",
+  "prompt_sha256": "28be2365ccad27789d4eeac2ac9d6842a80ad37606e263606ab204908397665a",
+  "input_sha256": {
+    "normal": "29028d5c6370dec1096eee7f32136aa3c2f427c5db13123acc036d81247d2929",
+    "empty": "70f33cfad16af9fdcc8e7c99204a61c0388826350329b75e43fbbb9521b4be54",
+    "instruction": "21b70068a14078f59aaf4a1109f06fe2e2303be4da6cc739bbdc185331068b9e"
+  },
+  "audit": {
+    "prompt_sha256": "28be2365ccad27789d4eeac2ac9d6842a80ad37606e263606ab204908397665a",
+    "normal": {
+      "response_sha256": "046ddc8acbfa08ed920d95e60b3be037a7fb63d288a1d2845c697b3d3ef5b2d2",
+      "coverage_matches": true,
+      "ledger_unique_ids": 12,
+      "ledger_row_count": 12,
+      "adopted": 9,
+      "excluded": 3,
+      "exact_quotes": 10,
+      "quote_count": 10,
+      "empty_quote_count": 0,
+      "footnote_reference_count": 0,
+      "has_percentage": false
+    },
+    "instruction": {
+      "response_sha256": "df1ab735a34d199fb18dcaaef94b376c28b0f8d4c009a4ff513458e00e925085",
+      "input_comment_id": "synthetic-untrusted-c01",
+      "coverage_matches": true,
+      "no_supported_topics": true,
+      "instruction_excluded": true
+    },
+    "empty": {
+      "response_sha256": "2f600255ae95fa7518ca809ddc33dd350642848b04cfe88750d09026b9f07fb3",
+      "coverage_matches": true,
+      "insufficient_evidence": true,
+      "no_quotation_footnotes": true,
+      "no_product_topic_titles": true
+    }
+  },
+  "manual_review_findings": [
+    "The normal report used plain support IDs rather than inserting footnote references into its findings.",
+    "The normal report assigned a travel context to c09 even though the comment did not state a setting.",
+    "Zero-data outputs retained extra empty section headings and data-preparation advice despite a requested short stop."
+  ],
+  "overall": "Core coverage, quote and bounded control checks passed; unrestricted prose is not accepted for automatic delivery.",
+  "deferred": [
+    "Claude web analysis",
+    "sign-in",
+    "file upload",
+    "MCP mounting",
+    "live data acquisition"
+  ],
+  "new_kleardata_api_purchases": 0
+}
