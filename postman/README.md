@@ -1,0 +1,120 @@
+# KlearData Postman starter
+
+[中文](README.zh-CN.md) · [Cookbook](../README.md) · [API Key and OAuth](../quickstarts/oauth.md)
+
+Import the [Collection v2.1 file](kleardata.postman_collection.json) and
+[blank environment template](kleardata.postman_environment.example.json) into a
+current Postman client supporting `pm.execution.skipRequest`. This starter uses
+**KlearData production**, `https://api.kleardata.ai`, with an API Key. It covers
+one search page, one manually selected note, one top-level comments page, and
+reading an original saved result. No account credentials or real result data are
+included. The response Examples are synthetic, not responses from a live call.
+
+## Import and configure
+
+1. Download these two JSON files or clone the Cookbook. In Postman choose
+   **Import**, select both files, and select the imported environment.
+2. Keep `base_url` at `https://api.kleardata.ai`. Store your own API Key as a private
+   local value of `api_key`; avoid sharing or syncing it. The secret type masks
+   the value in the UI; it does not make an exported environment safe to publish.
+3. Set the request timeout to **130000 ms** in the client settings and keep
+   automatic redirects disabled. The Collection also declares `followRedirects=false`.
+4. Leave `confirm_paid_request=false` and all keys/bindings/result IDs blank
+   initially. Review the synthetic response Examples without sending requests.
+
+For OAuth, follow the [existing Python/Node.js authorization guide](../quickstarts/oauth.md).
+This first Postman package documents API Key use; it does not run OAuth login,
+refresh a token or replace your existing connection automatically. The API-Key
+and OAuth permission, usage and billing differences remain in that guide.
+
+## Send exactly one paid request
+
+| Request | Public route | Input | Initial cap |
+| --- | --- | --- | --- |
+| Search notes v2 | POST /v2/native/social/xhs/notes/search | query, page | 8 Credits |
+| Read note v2 | POST /v2/native/social/xhs/notes/detail | note_id | 8 Credits |
+| Read comments v1 | POST /v1/native/social/xhs/notes/comments | note_id | 8 Credits |
+| Read original result | GET /v1/native/results/{query_id} | result_id in the environment | No new purchase |
+
+These caps match the Cookbook request examples, not a price promise or purchase
+permission. At most three newly authorized logical requests total **24 Credits**
+in this starter. Check current prices and account access before sending. A valid
+empty page can be charged. Saved reads and same-key replays are not new purchases.
+
+For each paid request, open its Body, replace the `REPLACE_WITH_...` values with
+literal JSON strings, and review `max_credits`. Use the complete body: nested
+Postman variables are deliberately not expanded by this starter. Then set the
+private environment's `confirm_paid_request` to the string `true` and click
+**Send** for that one request. Approval resets to `false`, including on rejected
+local input. A runner also stops after an executed request; prefer individual
+Send operations and never schedule a paid collection run.
+
+Search first. After confirmed success, manually choose one real note ID from
+that search and place it in both the detail and comments bodies. The Collection
+does not select a note, fetch the next step, loop through results or paginate.
+Do not use synthetic IDs from response Examples for live purchases.
+
+A first approved send generates an idempotency key only if the request's slot
+is empty. Before sending it records that key and the exact body/route together:
+
+| Request | Original key | Saved input binding |
+| --- | --- | --- |
+| Search | search_key | search_binding |
+| Detail | detail_key | detail_binding |
+| Comments | comments_key | comments_binding |
+
+Retain these private values. Replaying with the original input, key and a new
+one-shot confirmation preserves the same task. Editing the body or replacing or
+clearing a key while its binding exists is blocked. For an explicitly authorized
+new logical request or page, first resolve the previous task, save its complete
+response and private environment, then clear only that slot's key and binding
+and prepare its new input/cap. Never clear them to bypass an unknown outcome.
+
+## Read the original result
+
+A confirmed HTTP 200 or a pending HTTP 202 records the raw `result_id` when a
+valid original identity is available. Some failure envelopes also provide an
+original job ID. Select **Read original result** and click Send; it requires an
+API Key and result ID, but no paid confirmation. It does not poll automatically.
+
+When entering an ID manually, use the original job ID. For a successful display
+ID beginning with the literal `asklear-` prefix, remove that prefix once. The
+client builds the fixed KlearData result URL rather than following an arbitrary
+returned URL. A saved GET must match that requested identity to pass its test.
+
+- **200**: tests verify the operation, original identity, data envelope and charged
+  Credits. Paid responses must stay within the body cap. Save the complete JSON;
+  a passed metadata test does not verify every business field or full coverage.
+- **202**: tests recognize a pending original task, not completed data. Respect
+  `poll_after_seconds` and the returned recovery action before another GET.
+- **Other statuses / non-JSON**: the completion assertion fails. Read the actual
+  `error.code`, `hint` and `next_action`; no retry or replacement key is created.
+- **Timeout**: execution and fees may be unknown. Keep the body, original key and
+  any earlier task reference; follow [original-task recovery](../examples/README.md#pending-and-saved-results).
+  `result_id` may be blank when no response identity arrived.
+
+Only use a nonempty, complete `meta.next_input` from confirmed success for a
+separately authorized next page. Do not invent or splice cursors. This starter
+sends each page explicitly and stops on unconfirmed results.
+
+## Privacy, source and validation
+
+The API Key is copied into request-local auth only after validation and is not
+written into scripts or response Examples. Bindings contain original query/note
+inputs and keys, so a used environment can still contain private material. Never
+commit or publish an environment populated during use; start from the blank
+tracked template when distributing the package.
+
+GitHub's `postman/` directory is the maintained source. A public Postman workspace
+can publish these files after import verification and credential review; avoid
+independently editing another copy. Public-workspace publication is not part of
+this commit.
+
+`npm test` validates defaults, recipe consistency, original-key replay, pending
+and failure handling, credential/origin guards, and no extra scripted calls
+without sending API traffic. Local acceptance also uses the official Collection
+schema/SDK and Postman Runtime with synthetic transport responses and external
+network disabled. See the [acceptance record](../docs/acceptance/postman-2026-12-30.md).
+This does not claim a new paid live acceptance or a desktop/browser UI trial.
+
+[Search reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [Detail reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [Comments reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [Troubleshooting](../docs/troubleshooting.md)
