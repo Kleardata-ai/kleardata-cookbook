@@ -2,6 +2,14 @@
 
 [Cookbook](README.md) · [中文入口](README.zh-CN.md)
 
+## Report a problem
+
+Check the [troubleshooting index](docs/troubleshooting.md) or
+[中文索引](docs/troubleshooting.zh-CN.md), then use the
+[Cookbook issue template](.github/ISSUE_TEMPLATE/cookbook_issue.md).
+Include versions and a minimal sanitized reproduction; keep credentials and
+private result payloads out of public issues.
+
 ## Architecture
 
 - `quickstarts/`: choose REST, MCP, or CLI and complete the first connection.

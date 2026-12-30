@@ -7,6 +7,26 @@
 Runnable recipes for getting and using data with KlearData. Choose a task, run a
 bounded example, and keep the complete result for the next step.
 
+## Try it in 5 minutes — no API key
+
+Download the whole repository and run from its root with **Python 3.12+** in a
+macOS/Linux terminal. This local demo uses synthetic data and the standard
+library: no account, dependencies, API calls or Credits are needed.
+
+```sh
+DEMO_DIR="$(mktemp -d)"
+python3 -m examples.douyin.keyword_to_video.python.main \
+  --search examples/douyin/keyword_to_video/search.example.json \
+  --detail examples/douyin/keyword_to_video/detail.example.json \
+  --keyword '扫地机器人' --output "$DEMO_DIR/results"
+printf '%s\n' "$DEMO_DIR/results"
+```
+
+The printed directory contains `videos.csv` (**4 snapshot rows, 3 unique videos**)
+and `analysis-input.json`. The selected detail is a second snapshot of one video.
+Each run chooses a new temporary directory. See the [offline quickstart](quickstarts/offline.md)
+for setup, expected coverage and the next step.
+
 ## Start here
 
 | I want to… | Start with |
@@ -78,6 +98,13 @@ API parameters, prices, and authentication contracts remain in the official docs
 Examples do not automatically retry, paginate, or switch services. Keep the original
 idempotency key when recovering an uncertain request. Credentials and generated
 responses stay local; committed fixtures contain synthetic data.
+
+## Troubleshooting and feedback
+
+Start with the [common problems and recovery index](docs/troubleshooting.md) for
+local setup, authentication, Credits, pending tasks, timeouts and rate limits.
+If the problem remains, [open an issue with the template](https://github.com/Kleardata-ai/kleardata-cookbook/issues/new?template=cookbook_issue.md)
+and include versions, a minimal reproduction and sanitized errors.
 
 ## Development and contributions
 

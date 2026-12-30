@@ -7,6 +7,24 @@
 用 KlearData 完成具体数据任务的可运行配方。从一次有明确预算的调用开始，
 保存完整结果，再继续处理或分析。
 
+## 5 分钟试跑，无需 API Key
+
+下载完整仓库，在仓库根目录使用 **Python 3.12+** 和 macOS/Linux 终端运行。
+本地演示仅用标准库和合成数据，无需账户、安装依赖或联网取数，不消耗 Credits。
+
+```sh
+DEMO_DIR="$(mktemp -d)"
+python3 -m examples.douyin.keyword_to_video.python.main \
+  --search examples/douyin/keyword_to_video/search.example.json \
+  --detail examples/douyin/keyword_to_video/detail.example.json \
+  --keyword '扫地机器人' --output "$DEMO_DIR/results"
+printf '%s\n' "$DEMO_DIR/results"
+```
+
+打印的目录中有 videos.csv（**4 行快照、3 个独立作品**）和 analysis-input.json。
+选中详情是同一作品的另一份快照。每次试跑使用新的临时目录，详见
+[无 Key 快速开始](quickstarts/offline.zh-CN.md)的环境准备、预期覆盖和后续步骤。
+
 ## 第一次使用
 
 | 我想做什么 | 从这里开始 |
@@ -71,6 +89,13 @@ Node.js；Java 按明确需求增加。cURL 保留在配方说明中。
 
 参数、价格与鉴权契约继续由正式文档维护。示例不自动重试、翻页或切换服务；
 结果未知时保留原幂等键。凭据和实际响应只保存在本地，入库样例只含合成数据。
+
+## 常见问题与反馈
+
+遇到环境、鉴权、Credits、待完成任务、超时或限流问题，先看
+[常见问题与恢复索引](docs/troubleshooting.zh-CN.md)。仍有问题时，按
+[反馈模板创建 Issue](https://github.com/Kleardata-ai/kleardata-cookbook/issues/new?template=cookbook_issue.md)，
+提供版本、最小复现与脱敏错误。
 
 ## 开发与贡献
 
