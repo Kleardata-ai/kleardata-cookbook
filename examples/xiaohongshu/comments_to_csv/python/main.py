@@ -9,6 +9,8 @@ import json
 import sys
 from pathlib import Path
 
+from examples._shared.csv_export import csv_cell
+
 FIELDS = (
     "request_id",
     "note_id",
@@ -20,20 +22,6 @@ FIELDS = (
     "reply_count",
     "timestamp",
 )
-
-
-def _cell(value: object) -> str:
-    """Keep optional scalar values while preventing spreadsheet formula execution."""
-    if value is None:
-        return ""
-    if type(value) not in (str, int):
-        raise TypeError("Expected a string, integer or null field")
-    text = str(value)
-    if text.startswith(("\t", "\r", "\n")) or text.lstrip(" \t\r\n\ufeff").startswith(
-        ("=", "+", "-", "@")
-    ):
-        return "'" + text
-    return text
 
 
 def export_comments(source: Path, output: Path) -> int:
@@ -79,7 +67,7 @@ def export_comments(source: Path, output: Path) -> int:
             raise TypeError("Invalid author record")
         writer.writerow(
             [
-                _cell(value)
+                csv_cell(value)
                 for value in (
                     meta["request_id"],
                     comment.get("note_id"),

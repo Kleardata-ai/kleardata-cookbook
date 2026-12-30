@@ -77,6 +77,8 @@ into the next request's input with a new key and budget. Preserve all keyword,
 filter and cursor fields; do not reuse Xiaohongshu/TikTok continuations.
 The default workflow stops after one search page and one selected detail.
 
+The [complete keyword workflow](keyword_to_video/) also prepares a local snapshot CSV and content-topic material from saved results.
+
 ## Verification
 
 [Offline verification](../../docs/acceptance/douyin-offline-2026-12-29.md) uses only
