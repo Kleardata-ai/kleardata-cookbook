@@ -26,7 +26,7 @@ API Key 与 OAuth：[选择鉴权方式并运行 Python / Node.js](quickstarts/o
 | [已保存评论转 CSV](examples/xiaohongshu/comments_to_csv/README.zh-CN.md) | Python，无网络 | 离线通过 |
 | [搜索抖音视频（v1）](examples/douyin/video_search/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [读取抖音视频详情（v1）](examples/douyin/video_detail/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |
-| [关键词→一条抖音视频详情](examples/douyin/keyword_to_video/README.zh-CN.md) | 串联搜索与详情 | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |
+| [抖音关键词→作品清单→详情→CSV→选题材料](examples/douyin/keyword_to_video/README.zh-CN.md) | Python/Node.js 取数，Python 本地准备 | [保存的生产结果验收通过](docs/acceptance/douyin-content-workflow-2026-12-30.md) |
 | [搜索快手作品（v1）](examples/kuaishou/video_search/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [读取快手作品详情（v2）](examples/kuaishou/video_detail/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [指定视频号内搜索（v1）](examples/wechat_channels/video_search/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |

@@ -1,0 +1,25 @@
+{
+  "data": {
+    "code": 200,
+    "data": {
+      "aweme_detail": {
+        "aweme_id": "synthetic-video-1",
+        "desc": "墙角纸屑与桌腿绕行演示；仅记录这一段路线，未测整屋清洁。",
+        "create_time": 1700000000,
+        "share_url": "https://example.invalid/video/synthetic-video-1",
+        "statistics": {
+          "digg_count": 15,
+          "comment_count": 4,
+          "share_count": 2,
+          "collect_count": 5
+        }
+      }
+    }
+  },
+  "meta": {
+    "api_name": "social.douyin.video.detail",
+    "request_id": "synthetic-workflow-detail",
+    "credits_charged": 2,
+    "next_input": null
+  }
+}
