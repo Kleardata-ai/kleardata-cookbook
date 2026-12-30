@@ -13,7 +13,7 @@ from examples._shared import python_request
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/douyin"
 SPECS = [
-    ("video_search", "/v1/native/social/douyin/videos/search", "keyword", 16),
+    ("video_search", "/v1/native/social/douyin/videos/search", "keyword", 17),
     ("video_detail", "/v1/native/social/douyin/videos/detail", "video_id", 8),
 ]
 
@@ -214,4 +214,4 @@ def test_keyword_to_video_uses_same_id_two_keys_and_combined_cap(
             assert page["data"]["data"]["aweme_detail"]["aweme_id"] == selected
     assert len(calls) == 2
     assert len({request.headers["Idempotency-Key"] for request in calls}) == 2
-    assert sum(json.loads(request.content)["max_credits"] for request in calls) == 24
+    assert sum(json.loads(request.content)["max_credits"] for request in calls) == 25

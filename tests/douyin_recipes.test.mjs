@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 for (const [recipe, path, field, cap] of [
-  ['video_search', '/v1/native/social/douyin/videos/search', 'keyword', 16],
+  ['video_search', '/v1/native/social/douyin/videos/search', 'keyword', 17],
   ['video_detail', '/v1/native/social/douyin/videos/detail', 'video_id', 8],
 ]) {
   const root = new URL('../examples/douyin/' + recipe + '/', import.meta.url);

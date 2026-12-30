@@ -5,9 +5,11 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import math
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Literal
 
@@ -71,7 +73,40 @@ _CONTRACTS: dict[Operation, tuple[str, str, tuple[str, ...]]] = {
         (),
     ),
 }
-PRODUCTION_ORIGINS = {"https://api.kleardata.ai", "https://api.kleardata.ai"}
+PRODUCTION_ORIGIN = "https://api.kleardata.ai"
+
+
+def read_oauth_record(path: Path) -> dict[str, Any]:
+    """Read a KlearData token pair without refreshing or printing credentials."""
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if (
+        not isinstance(record, dict)
+        or record.get("api_origin") != PRODUCTION_ORIGIN
+        or any(
+            not isinstance(record.get(field), str)
+            or not record[field]
+            or any(not 33 <= ord(c) <= 126 for c in record[field])
+            for field in ("client_id", "access_token", "refresh_token")
+        )
+        or type(record.get("expires_at")) not in (int, float)
+        or not math.isfinite(record["expires_at"])
+    ):
+        raise ValueError("Invalid KlearData OAuth record")
+    return record
+
+
+def bearer_token() -> str:
+    """Choose exactly one explicit credential source before a paid request."""
+    api_key = os.environ.get("KLEARDATA_API_KEY", "").strip()
+    token_file = os.environ.get("KLEARDATA_OAUTH_TOKEN_FILE", "").strip()
+    if bool(api_key) == bool(token_file):
+        raise ValueError("Choose an API Key or OAuth token file")
+    if token_file:
+        record = read_oauth_record(Path(token_file))
+        if record["expires_at"] <= time.time() + 60:
+            raise ValueError("Run the OAuth quickstart to refresh before submitting")
+        return record["access_token"]
+    return api_key
 
 
 def _validate_channels_input(operation: Operation, inputs: dict[str, Any]) -> None:
@@ -109,7 +144,7 @@ def _validate_channels_input(operation: Operation, inputs: dict[str, Any]) -> No
 
 async def _request_page(
     base_url: str,
-    api_key: str,
+    token: str,
     body: dict[str, Any],
     idempotency_key: str,
     operation: Operation,
@@ -128,7 +163,7 @@ async def _request_page(
                 base_url + path,
                 json=body,
                 headers={
-                    "Authorization": "Bearer " + api_key,
+                    "Authorization": "Bearer " + token,
                     "Idempotency-Key": idempotency_key,
                     "Accept": "application/json",
                 },
@@ -198,11 +233,11 @@ def run(operation: Operation) -> int:
         base_url = os.environ.get(
             "KLEARDATA_BASE_URL", "https://api.kleardata.ai"
         ).rstrip("/")
-        api_key = os.environ["KLEARDATA_API_KEY"].strip()
-        if base_url not in PRODUCTION_ORIGINS:
+        token = bearer_token()
+        if base_url != PRODUCTION_ORIGIN:
             raise ValueError("Use a documented production API origin")
-        if not api_key or any(
-            not 32 <= ord(char) <= 126 for char in api_key + args.idempotency_key
+        if not token or any(
+            not 32 <= ord(char) <= 126 for char in token + args.idempotency_key
         ):
             raise ValueError("Set valid credentials and an idempotency key")
         if (
@@ -247,5 +282,5 @@ def run(operation: Operation) -> int:
         )
         return 1
     return asyncio.run(
-        _request_page(base_url, api_key, body, args.idempotency_key, operation)
+        _request_page(base_url, token, body, args.idempotency_key, operation)
     )

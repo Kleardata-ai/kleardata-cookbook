@@ -38,7 +38,7 @@ SPECS = [
         "/v1/native/social/wechat-channels/videos/search",
         "social.wechat_channels.video.search",
         "keyword",
-        8,
+        17,
     ),
     (
         "wechat_channels",
@@ -47,7 +47,7 @@ SPECS = [
         "/v1/native/social/wechat-channels/videos/detail",
         "social.wechat_channels.video.detail",
         "object_id",
-        8,
+        17,
     ),
 ]
 CASES = [

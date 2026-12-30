@@ -12,9 +12,9 @@ export KLEARDATA_BASE_URL='https://api.kleardata.ai'
 export KLEARDATA_API_KEY='<your KlearData API key>'
 ```
 
-These examples explicitly select **KlearData production**. KlearData users may select
-`https://api.kleardata.ai` with credentials for that service. No automatic switch or
-redirect is followed. Never commit your key or generated results.
+These examples connect only to **KlearData production**. Never commit credentials or private results.
+
+Python / Node.js also support OAuth: [comparison and complete authorization code](../../quickstarts/oauth.md). cURL examples use an API key.
 
 ## Fixed versions
 

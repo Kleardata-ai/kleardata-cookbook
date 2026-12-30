@@ -2,6 +2,8 @@
 
 [English](README.md) · [平台指南](../README.zh-CN.md) · [设置](../../README.zh-CN.md)
 
+最新：[2026-12-30 KlearData 生产真实验收](../../../docs/acceptance/social-oauth-live-2026-12-30.md)。
+
 **合成离线流程，真实调用待验收。** 一页搜索中选定精确作品身份，再读取详情 v2。
 最多两个新请求：搜索上限 24 Credits，详情 8，合计示例上限 **32 Credits**，不是报价或采购授权。
 已有适用保存结果就复用。

@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../README.md) · [Keyword → video](keyword_to_video/)
 
+Latest: [2026-12-30 KlearData production acceptance](../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 These recipes use the published **Douyin video search v1 and video detail v1**
 contracts. They do not use TikTok or Xiaohongshu endpoints/parameters. Python 3.12+
 (httpx) and Node.js 22+ (native fetch) share the repository's existing request logic
@@ -15,6 +17,8 @@ export KLEARDATA_API_KEY='<your KlearData API key>'
 
 This explicitly selects **KlearData production**. Credentials for another service
 must not be silently substituted. Keep keys and actual data out of Git.
+
+Python / Node.js also support OAuth: [comparison and complete authorization code](../../quickstarts/oauth.md). cURL examples use an API key.
 
 ## One logical request, one saved key
 
@@ -39,7 +43,7 @@ to stderr, and use a 130-second request deadline without automatic retry or poll
 | 1 | Local rejection or non-200/202 API response; inspect the returned instructions |
 | 2 | Pending, unknown transport outcome, or unverifiable metadata |
 
-The example caps are search 16 Credits and detail 8 Credits. They are not price
+The example caps are search 17 Credits and detail 8 Credits. They are not price
 promises or authorization; current account access and prices apply. Valid empty
 pages can be charged. A successful envelope does not verify every business field.
 

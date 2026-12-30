@@ -16,6 +16,8 @@ export KLEARDATA_API_KEY='<你的 KlearData API Key>'
 任务请求文件有显式预算上限，实际采购前确认当前价格和授权。合法空页也可能收费，
 上限不是实际单价或采购许可。
 
+Python / Node.js 也支持 OAuth，见[鉴权对比与完整授权代码](../quickstarts/oauth.zh-CN.md)。cURL 示例使用 API Key。
+
 ## 新请求保留一个原键
 
 仅为新逻辑请求生成键，选择一种运行时，将键与请求体一并保存：
