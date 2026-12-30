@@ -200,6 +200,7 @@ def prepare(search: Path, detail: Path | None, keyword: str, output: Path) -> di
 
 
 def main() -> int:
+    """Validate saved Douyin snapshots and create local analysis files."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--search", type=Path, required=True)
     parser.add_argument("--detail", type=Path)

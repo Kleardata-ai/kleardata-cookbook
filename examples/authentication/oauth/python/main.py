@@ -12,11 +12,12 @@ import urllib.parse
 import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from typing import Any, Mapping
 
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
-from examples._shared.python_request import PRODUCTION_ORIGIN, read_oauth_record
+from examples._shared.auth import PRODUCTION_ORIGIN, read_oauth_record
 
 BASE = PRODUCTION_ORIGIN
 TOKEN_FILE = Path(
@@ -27,7 +28,14 @@ TOKEN_FILE = Path(
 )
 
 
-def request(path, *, data=None, token=None, form=False):
+def request(
+    path: str,
+    *,
+    data: Mapping[str, Any] | None = None,
+    token: str | None = None,
+    form: bool = False,
+) -> dict[str, Any]:
+    """Send one bounded OAuth protocol request without following redirects."""
     headers = {"Accept": "application/json"}
     if token:
         headers["Authorization"] = "Bearer " + token
@@ -44,7 +52,8 @@ def request(path, *, data=None, token=None, form=False):
     return response.json()
 
 
-def save_token(client_id, data):
+def save_token(client_id: str, data: Mapping[str, Any]) -> dict[str, Any]:
+    """Atomically save a validated access and refresh token pair."""
     if (
         not isinstance(data, dict)
         or not isinstance(data.get("token_type"), str)
@@ -81,7 +90,8 @@ def save_token(client_id, data):
     return record
 
 
-def callback_result(path, state):
+def callback_result(path: str, state: str) -> dict[str, str | bool] | None:
+    """Validate one loopback callback and return its single result."""
     try:
         parsed = urllib.parse.urlsplit(path)
     except ValueError:
@@ -102,7 +112,8 @@ def callback_result(path, state):
     return {"error": bool(errors), "code": codes[0] if codes else ""}
 
 
-def login():
+def login() -> dict[str, Any]:
+    """Register a public PKCE client and complete one browser authorization."""
     state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(64)
     challenge = (
         base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
@@ -112,14 +123,17 @@ def login():
     result = {}
 
     class Callback(BaseHTTPRequestHandler):
-        def setup(self):
+        def setup(self) -> None:
+            """Apply a short timeout to one loopback connection."""
             self.request.settimeout(5)
             super().setup()
 
-        def log_message(self, *args):
-            pass  # Callback URLs contain authorization codes.
+        def log_message(self, *args: object) -> None:
+            """Suppress callback URLs because they can contain authorization codes."""
+            pass
 
-        def do_GET(self):
+        def do_GET(self) -> None:
+            """Validate and acknowledge one browser callback."""
             value = callback_result(self.path, state)
             if value is None:
                 self.send_response(400)
@@ -186,7 +200,8 @@ def login():
     )
 
 
-def refresh(record):
+def refresh(record: Mapping[str, Any]) -> dict[str, Any]:
+    """Rotate the saved refresh token pair once."""
     return save_token(
         record["client_id"],
         request(
@@ -202,7 +217,8 @@ def refresh(record):
     )
 
 
-def main():
+def main() -> None:
+    """Authorize or refresh a local client, then print account usage."""
     record = read_oauth_record(TOKEN_FILE) if TOKEN_FILE.exists() else login()
     if record["expires_at"] <= time.time() + 60:
         record = refresh(record)
