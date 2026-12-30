@@ -84,6 +84,8 @@ GitHub 的 postman/ 是维护源。导入验证并核对凭证后可从这些文
 
 npm test 离线检查默认值、配方契约、原键重放、202/失败语义、鉴权/域名保护及无额外脚本调用。
 本地验收还使用官方 Schema、Collection SDK 和 Postman Runtime，模拟响应并禁止外部网络。
-详见[验收记录](../docs/acceptance/postman-2026-12-30.md)；不将其写成新一轮付费调用或桌面/网页界面实测。
+详见[验收记录](../docs/acceptance/postman-2026-12-30.md)：初始检查使用模拟 HTTP，
+随后本机 Postman 桌面已在 KlearData 生产完成评论 v1、原键回放及原结果 GET 实测。
+搜索/详情 GUI、新建 API Key、网页界面及公共工作区发布仍未验收。
 
 [搜索说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [详情说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [评论说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [常见问题](../docs/troubleshooting.zh-CN.md)
