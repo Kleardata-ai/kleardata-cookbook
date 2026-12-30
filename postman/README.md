@@ -115,6 +115,9 @@ and failure handling, credential/origin guards, and no extra scripted calls
 without sending API traffic. Local acceptance also uses the official Collection
 schema/SDK and Postman Runtime with synthetic transport responses and external
 network disabled. See the [acceptance record](../docs/acceptance/postman-2026-12-30.md).
-This does not claim a new paid live acceptance or a desktop/browser UI trial.
+The initial checks used synthetic HTTP. The same record now also documents a
+local Postman desktop comments-v1 call, original-key replay and saved-result GET
+in KlearData production. Search/detail GUI execution, a newly issued API Key,
+browser UI use and public-workspace publication remain untested.
 
 [Search reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [Detail reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [Comments reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [Troubleshooting](../docs/troubleshooting.md)
