@@ -8,7 +8,7 @@ acceptance. Original-language footnotes are retained for checking.
 
 Research question: Which use situations, unmet needs and content questions appear
 in this saved page? Note: `synthetic-note-pillow`; scope: `one_saved_comments_page`.
-No other notes, replies or pages were examined. No observation period or verified
+No other notes or pages were examined. No observation period or verified
 buyer status is available.
 
 | Coverage | Records |

@@ -99,7 +99,7 @@ null 表示未提供经校验的下一页，不能从业务数据的原始 token
 
 评论 v1 于 2026-12-29 实际通过首屏与第二页验证；完整准备、调用和逐页 CSV 步骤见
 [评论配方](note_comments/README.zh-CN.md#显式继续第二页)，结果与费用见[两页回执](../../docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md)。
-每页仍单独确认预算并生成新键；此结果不验证回复或全部可达分页。
+每页仍单独确认预算并生成新键；此结果不验证全部可达分页。
 
-评论第三页于 2026-12-29 另行通过验证，见[有界分页步骤](pagination_and_replies/README.zh-CN.md)
-与[第三页回执](../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md)。回复取数不在已通过范围内。
+评论第三页于 2026-12-29 另行通过验证，见[有界分页步骤](pagination/README.zh-CN.md)
+与[第三页回执](../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md)。

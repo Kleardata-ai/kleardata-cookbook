@@ -28,8 +28,8 @@ idempotency keys, between operations. A failed v1 attempt does not establish v2 
 - One detail request and one top-level comments page for that same ID.
 - At most three new logical requests, each capped at 8 Credits: **24 Credits total**
   is this example's maximum budget, not an advertised price.
-- CSV conversion is local and makes no API call. No replies, automatic pagination,
-  retry or additional-note loop is included.
+- CSV conversion is local and makes no API call. No automatic pagination, retry
+  or additional-note loop is included.
 
 Check current prices and account access before authorizing real requests. The guide
 does not itself authorize spending. Stop at a pending, failed or unconfirmed step;
@@ -59,8 +59,8 @@ The checked example uses `data.data[].note_list[]`; preserve its full text and f
 Use [note comments](../note_comments/) with the **same selected note ID**, its own
 budget and another distinct key. Save the confirmed result as
 `examples/xiaohongshu/note_comments/page1.json`. A valid empty comments array is a
-successful page; missing or unavailable data is a different outcome. Do not fetch
-comment replies or follow `meta.next_input` within this three-request workflow.
+successful page; missing or unavailable data is a different outcome. Do not
+follow `meta.next_input` within this three-request workflow.
 
 Each step has a separate original key. Reuse a step's original key only when
 recovering that exact step; do not reuse the search key for detail or comments.

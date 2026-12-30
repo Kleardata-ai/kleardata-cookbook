@@ -47,7 +47,7 @@ both running guides; HTTP endpoint version and display prefixes are separate con
 ## Scope and limits / 验收范围
 
 This verifies one search page, one selected note, and one top-level comments page.
-It does not establish complete platform coverage, pagination, comment replies,
+It does not establish complete platform coverage, pagination,
 future availability, or any AI client's interface integration. cURL commands were
 syntax-checked but were not a third live execution client.
 

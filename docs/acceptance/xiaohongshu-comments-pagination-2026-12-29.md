@@ -42,8 +42,8 @@ real CSV remain private; committed examples still contain synthetic data.
 ## Boundaries and history
 
 This observation qualifies the first two comments pages for one note at this date.
-It does not establish complete coverage, stable page sizes/order, comment replies,
-future availability, or any AI-client connection. No third page or reply was purchased.
+It does not establish complete coverage, stable page sizes/order, future availability,
+or any AI-client connection. No third page was purchased.
 The earlier failed observations remain historical evidence; this fresh successful
 pair does not change those original outcomes or replay identities. Existing failed
 requests must not be relabeled successful.
@@ -56,7 +56,7 @@ It does not change the service's API contract, authentication or request mapping
 评论 v1 首屏和第二页实际通过：各 15 条，第二页新增 15 个 ID、无重叠。
 第二页完整复用首屏的 meta.next_input，保留 cursor 与 sort=default；不需要改变公开接口字段。
 结果读取与跨语言同键重放一致，第二页 CSV 为 15 行；新增扣费 10 Credits，预留 0。
-回复和后续页面未纳入本次成功声明，旧失败记录保持原状。
+后续页面未纳入本次成功声明，旧失败记录保持原状。
 
 ## Cookbook verification
 
