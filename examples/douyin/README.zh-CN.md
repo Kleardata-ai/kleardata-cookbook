@@ -68,6 +68,8 @@ curl --silent --show-error --fail-with-body --max-time 30 \
 保留关键词、筛选和所有游标字段；不混用小红书或 TikTok 的续页输入。
 默认流程止于一页搜索和一条选中详情。
 
+[完整关键词流程](keyword_to_video/README.zh-CN.md)还可从保存结果生成本地快照 CSV 与选题材料。
+
 ## 验证状态
 
 [离线验证](../../docs/acceptance/douyin-offline-2026-12-29.md)仅使用合成 HTTP。

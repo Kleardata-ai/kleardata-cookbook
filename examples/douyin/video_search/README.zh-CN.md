@@ -4,7 +4,7 @@
 
 最新：[2026-12-30 KlearData 生产真实验收](../../../docs/acceptance/social-oauth-live-2026-12-30.md)。
 
-**离线测试通过，真实取数待验收。** 本次未新增付费调用，入库 ID、正文、统计和 URL 均为合成内容。
+**2026-12-30 已通过 KlearData 生产真实验收，见上方回执。** 本次未新增付费调用，入库 ID、正文、统计和 URL 均为合成内容。
 详见[验证范围](../../../docs/acceptance/douyin-offline-2026-12-29.md)。
 
 `POST /v1/native/social/douyin/videos/search` · `social.douyin.video.search` · [正式接口说明](https://docs.kleardata.ai/zh/capabilities/native-http%3Asocial.douyin.video.search)

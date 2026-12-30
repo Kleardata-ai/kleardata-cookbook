@@ -99,7 +99,8 @@ cannot remain pending merely because only documentation changed.
    [single-page comments-to-insights](examples/xiaohongshu/comments_to_insights/)
    with local coverage preparation and cited synthetic reports; REST/MCP/CLI starts;
    six client guides with explicit verification states; [Douyin video search/detail](examples/douyin/)
-   with Python/Node.js/cURL and a bounded keyword-to-video workflow;
+   with Python/Node.js/cURL and a [keyword-to-video workflow](examples/douyin/keyword_to_video/)
+   that exports snapshot CSV and cited content-analysis material locally;
    [Kuaishou](examples/kuaishou/) and [WeChat Channels](examples/wechat_channels/)
    content search/detail examples with exact-identity and reference checks.
 2. **Next / 下一阶段**: extend beyond the [accepted single-page workflow](docs/acceptance/xiaohongshu-2026-12-28.md)

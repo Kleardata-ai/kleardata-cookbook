@@ -28,7 +28,7 @@ API Key and OAuth: [choose credentials and run Python / Node.js](quickstarts/oau
 | [Saved comments → user needs and content ideas](examples/xiaohongshu/comments_to_insights/) | Python preparation; English/Chinese AI prompts | [Locally verified; synthetic report](docs/acceptance/xiaohongshu-insights-2026-12-29.md) |
 | [Search Douyin videos (v1)](examples/douyin/video_search/) | Python, Node.js, cURL | [Live accepted 2026-12-30](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [Read a Douyin video (v1)](examples/douyin/video_detail/) | Python, Node.js, cURL | [Live accepted 2026-12-30](docs/acceptance/social-oauth-live-2026-12-30.md) |
-| [Keyword → one Douyin video detail](examples/douyin/keyword_to_video/) | Composes search and detail | [Live accepted 2026-12-30](docs/acceptance/social-oauth-live-2026-12-30.md) |
+| [Douyin keyword → videos → detail → CSV → content topics](examples/douyin/keyword_to_video/) | Python/Node.js retrieval; Python preparation | [Accepted on saved production results](docs/acceptance/douyin-content-workflow-2026-12-30.md) |
 | [Search Kuaishou videos (v1)](examples/kuaishou/video_search/) | Python, Node.js, cURL | [Live accepted 2026-12-30](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [Read a Kuaishou video (v2)](examples/kuaishou/video_detail/) | Python, Node.js, cURL | [Live accepted 2026-12-30](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [Search within a WeChat Channel (v1)](examples/wechat_channels/video_search/) | Python, Node.js, cURL | [Live accepted 2026-12-30](docs/acceptance/social-oauth-live-2026-12-30.md) |

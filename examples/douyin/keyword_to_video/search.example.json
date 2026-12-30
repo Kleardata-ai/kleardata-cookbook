@@ -1,0 +1,66 @@
+{
+  "data": {
+    "code": 200,
+    "params": {
+      "keyword": "扫地机器人"
+    },
+    "data": {
+      "aweme_list": null,
+      "data": [
+        {
+          "aweme_info": {
+            "aweme_id": "synthetic-video-1",
+            "desc": "扫地机器人墙角怎么清？纸屑与桌腿绕行演示。",
+            "create_time": 1700000000,
+            "share_url": "https://example.invalid/video/synthetic-video-1",
+            "statistics": {
+              "digg_count": 12,
+              "comment_count": 3,
+              "share_count": 2,
+              "collect_count": 4
+            }
+          }
+        },
+        {
+          "type": 6,
+          "doc_type": 108,
+          "related_word_list": [
+            {
+              "word": "合成相关搜索词"
+            }
+          ]
+        },
+        {
+          "aweme_info": {
+            "aweme_id": "synthetic-video-2",
+            "desc": "养猫家庭毛发清理记录：拆洗滚刷要多久？",
+            "create_time": 1700086400,
+            "share_url": "https://example.invalid/video/synthetic-video-2",
+            "statistics": {
+              "digg_count": 5,
+              "comment_count": 0,
+              "share_count": 1,
+              "play_count": 0
+            }
+          }
+        },
+        {
+          "aweme_info": {
+            "aweme_id": "synthetic-video-3",
+            "desc": null,
+            "create_time": null,
+            "share_url": "https://example.invalid/video/synthetic-video-3",
+            "statistics": null
+          }
+        }
+      ],
+      "has_more": false
+    }
+  },
+  "meta": {
+    "api_name": "social.douyin.video.search",
+    "request_id": "synthetic-workflow-search",
+    "credits_charged": 17,
+    "next_input": null
+  }
+}

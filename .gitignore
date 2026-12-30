@@ -19,3 +19,6 @@ examples/xiaohongshu/comments_to_insights/report.zh-CN.md
 
 **/cookbook-oauth.json
 **/.kleardata-oauth-*
+
+examples/douyin/keyword_to_video/output-synthetic/
+examples/douyin/keyword_to_video/output-live/
