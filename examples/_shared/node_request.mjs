@@ -13,7 +13,28 @@ const CONTRACTS = {
   channels_search: ['/v1/native/social/wechat-channels/videos/search', 'social.wechat_channels.video.search', ['username', 'keyword']],
   channels_detail: ['/v1/native/social/wechat-channels/videos/detail', 'social.wechat_channels.video.detail', []],
 };
-const ORIGINS = new Set(['https://api.kleardata.ai', 'https://api.asklear.cn']);
+export const PRODUCTION_ORIGIN = 'https://api.kleardata.ai';
+
+export async function readOAuthRecord(path) {
+  const record = JSON.parse(await readFile(path, 'utf8'));
+  if (!record || Array.isArray(record) || record.api_origin !== PRODUCTION_ORIGIN
+      || !['client_id', 'access_token', 'refresh_token'].every(field =>
+        typeof record[field] === 'string' && record[field] && !/[^\x21-\x7e]/.test(record[field]))
+      || typeof record.expires_at !== 'number' || !Number.isFinite(record.expires_at)) {
+    throw new Error('Invalid KlearData OAuth record');
+  }
+  return record;
+}
+
+async function bearerToken() {
+  const apiKey = (process.env.KLEARDATA_API_KEY ?? '').trim();
+  const tokenFile = (process.env.KLEARDATA_OAUTH_TOKEN_FILE ?? '').trim();
+  if (Boolean(apiKey) === Boolean(tokenFile)) throw new Error('Choose an API Key or OAuth token file');
+  if (!tokenFile) return apiKey;
+  const record = await readOAuthRecord(tokenFile);
+  if (record.expires_at <= Date.now() / 1000 + 60) throw new Error('Run the OAuth quickstart before submitting');
+  return record.access_token;
+}
 
 function validateChannelsInput(operation, input) {
   if (Object.hasOwn(input, 'raw') && typeof input.raw !== 'boolean') throw new Error('raw must be a JSON boolean');
@@ -38,7 +59,7 @@ function validateChannelsInput(operation, input) {
 
 export async function run(operation, args = process.argv.slice(2)) {
   const [path, apiName, fields] = CONTRACTS[operation];
-  let baseUrl, apiKey, key, body;
+  let baseUrl, token, key, body;
   try {
     const { values } = parseArgs({
       args,
@@ -52,11 +73,11 @@ export async function run(operation, args = process.argv.slice(2)) {
       console.log('Use the task entrypoint with --input request.json --idempotency-key <original-key>');
       return 0;
     }
-    baseUrl = (process.env.ASKLEAR_BASE_URL ?? 'https://api.kleardata.ai').replace(/\/+$/, '');
-    apiKey = (process.env.ASKLEAR_API_KEY ?? '').trim();
+    baseUrl = (process.env.KLEARDATA_BASE_URL ?? 'https://api.kleardata.ai').replace(/\/+$/, '');
+    token = await bearerToken();
     key = values['idempotency-key'] ?? '';
-    if (!ORIGINS.has(baseUrl) || !apiKey || !key.trim() || key.length > 128
-        || /[^\x20-\x7e]/.test(apiKey + key) || !values.input) {
+    if (baseUrl !== PRODUCTION_ORIGIN || !token || !key.trim() || key.length > 128
+        || /[^\x20-\x7e]/.test(token + key) || !values.input) {
       throw new Error('Invalid configuration');
     }
     body = JSON.parse(await readFile(values.input, 'utf8'));
@@ -89,7 +110,7 @@ export async function run(operation, args = process.argv.slice(2)) {
       redirect: 'manual',
       signal: AbortSignal.timeout(130_000),
       headers: {
-        Authorization: 'Bearer ' + apiKey,
+        Authorization: 'Bearer ' + token,
         'Idempotency-Key': key,
         Accept: 'application/json',
         'Content-Type': 'application/json',

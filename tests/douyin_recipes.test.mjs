@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 for (const [recipe, path, field, cap] of [
-  ['video_search', '/v1/native/social/douyin/videos/search', 'keyword', 16],
+  ['video_search', '/v1/native/social/douyin/videos/search', 'keyword', 17],
   ['video_detail', '/v1/native/social/douyin/videos/detail', 'video_id', 8],
 ]) {
   const root = new URL('../examples/douyin/' + recipe + '/', import.meta.url);
@@ -15,7 +15,7 @@ for (const [recipe, path, field, cap] of [
     test(recipe + ' entrypoint: ' + kind, async t => {
       const directory = await mkdtemp(join(tmpdir(), 'kleardata-douyin-'));
       t.after(() => rm(directory, { recursive: true, force: true }));
-      for (const [key, value] of Object.entries({ ASKLEAR_API_KEY: 'synthetic-key', ASKLEAR_BASE_URL: 'https://api.kleardata.ai' })) {
+      for (const [key, value] of Object.entries({ KLEARDATA_API_KEY: 'synthetic-key', KLEARDATA_BASE_URL: 'https://api.kleardata.ai' })) {
         const previous = process.env[key]; process.env[key] = value;
         t.after(() => { if (previous === undefined) delete process.env[key]; else process.env[key] = previous; });
       }

@@ -8,13 +8,15 @@
 
 ```sh
 uv sync --frozen
-export ASKLEAR_BASE_URL='https://api.kleardata.ai'
-export ASKLEAR_API_KEY='<你的 KlearData API Key>'
+export KLEARDATA_BASE_URL='https://api.kleardata.ai'
+export KLEARDATA_API_KEY='<你的 KlearData API Key>'
 ```
 
 这里明确选择 **KlearData 生产**，不替换其他服务凭据，不提交密钥或私密结果。
 任务请求文件有显式预算上限，实际采购前确认当前价格和授权。合法空页也可能收费，
 上限不是实际单价或采购许可。
+
+Python / Node.js 也支持 OAuth，见[鉴权对比与完整授权代码](../quickstarts/oauth.zh-CN.md)。cURL 示例使用 API Key。
 
 ## 新请求保留一个原键
 
@@ -54,8 +56,8 @@ RESULT_ID='<原业务请求标识>'
 RESULT_ID="${RESULT_ID#asklear-}"
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 curl --silent --show-error --fail-with-body --max-time 30 \
-  "$ASKLEAR_BASE_URL/v1/native/results/$RESULT_PATH" \
-  --header "Authorization: Bearer $ASKLEAR_API_KEY" \
+  "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \
+  --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --output examples/kuaishou/saved-result.json \
   --write-out '%{stderr}HTTP %{http_code}\n'
 ```

@@ -7,8 +7,8 @@ import test from 'node:test';
 const specs = [
   ['kuaishou', 'video_search', 'kuaishou_search', '/v1/native/social/kuaishou/videos/search', 'social.kuaishou.video.search', 'keyword', 24],
   ['kuaishou', 'video_detail', 'kuaishou_detail', '/v2/native/social/kuaishou/videos/detail', 'social.kuaishou.video.detail.v2', 'photo_id', 8],
-  ['wechat_channels', 'video_search', 'channels_search', '/v1/native/social/wechat-channels/videos/search', 'social.wechat_channels.video.search', 'keyword', 8],
-  ['wechat_channels', 'video_detail', 'channels_detail', '/v1/native/social/wechat-channels/videos/detail', 'social.wechat_channels.video.detail', 'object_id', 8],
+  ['wechat_channels', 'video_search', 'channels_search', '/v1/native/social/wechat-channels/videos/search', 'social.wechat_channels.video.search', 'keyword', 17],
+  ['wechat_channels', 'video_detail', 'channels_detail', '/v1/native/social/wechat-channels/videos/detail', 'social.wechat_channels.video.detail', 'object_id', 17],
 ];
 const baseline = {
   kuaishou_search: { keyword: '合成话题' },
@@ -24,7 +24,7 @@ async function invoke(t, spec, input, kind = 'success') {
   const { main } = await import(new URL('nodejs/main.mjs', root));
   const directory = await mkdtemp(join(tmpdir(), 'cookbook-social-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
-  for (const [key, value] of Object.entries({ ASKLEAR_API_KEY: 'synthetic-key', ASKLEAR_BASE_URL: 'https://api.kleardata.ai' })) {
+  for (const [key, value] of Object.entries({ KLEARDATA_API_KEY: 'synthetic-key', KLEARDATA_BASE_URL: 'https://api.kleardata.ai' })) {
     const previous = process.env[key]; process.env[key] = value;
     t.after(() => { if (previous === undefined) delete process.env[key]; else process.env[key] = previous; });
   }

@@ -2,6 +2,8 @@
 
 [English](README.md) · [平台指南](../README.zh-CN.md) · [共用设置与恢复](../../README.zh-CN.md)
 
+最新：[2026-12-30 KlearData 生产真实验收](../../../docs/acceptance/social-oauth-live-2026-12-30.md)。
+
 **离线测试通过，真实取数待验收。** 入库 ID、正文及计数均为合成内容。
 详见[验证范围](../../../docs/acceptance/kuaishou-channels-offline-2026-12-29.md)。
 
@@ -48,8 +50,8 @@ node "$RECIPE/nodejs/main.mjs" \
 
 ```sh
 curl --silent --show-error --fail-with-body --max-time 130 \
-  --request POST "$ASKLEAR_BASE_URL/v2/native/social/kuaishou/videos/detail" \
-  --header "Authorization: Bearer $ASKLEAR_API_KEY" \
+  --request POST "$KLEARDATA_BASE_URL/v2/native/social/kuaishou/videos/detail" \
+  --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --header "Idempotency-Key: $REQUEST_KEY" \
   --header 'Content-Type: application/json' --data-binary @"$RECIPE/request.json" \
   --dump-header "$RECIPE/page1-curl.headers" --output "$RECIPE/page1-curl.json" \

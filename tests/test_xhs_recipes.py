@@ -72,8 +72,8 @@ def test_task_entrypoints_keep_their_own_route_input_and_response_identity(
         "AsyncClient",
         partial(httpx.AsyncClient, transport=httpx.MockTransport(handle)),
     )
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.kleardata.ai")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
     path = tmp_path / "request.json"
     path.write_text(json.dumps(body))
     monkeypatch.setattr(
@@ -103,7 +103,7 @@ def test_search_query_limit_is_checked_before_sending(monkeypatch, tmp_path, cap
 
     path = tmp_path / "request.json"
     path.write_text(json.dumps({"input": {"query": "x" * 201}, "max_credits": 8}))
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
     monkeypatch.setattr(
         sys,
         "argv",
@@ -139,8 +139,8 @@ def test_keyword_to_one_note_and_csv_uses_three_distinct_bounded_requests(
         "AsyncClient",
         partial(httpx.AsyncClient, transport=httpx.MockTransport(handle)),
     )
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.kleardata.ai")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
     selected = None
     for operation in ("search", "detail", "comments"):
         entrypoint = importlib.import_module(

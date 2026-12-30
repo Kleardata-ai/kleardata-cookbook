@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../README.md) · [Keyword → video](keyword_to_video/)
 
+Latest: [2026-12-30 KlearData production acceptance](../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 These recipes use the published **Douyin video search v1 and video detail v1**
 contracts. They do not use TikTok or Xiaohongshu endpoints/parameters. Python 3.12+
 (httpx) and Node.js 22+ (native fetch) share the repository's existing request logic
@@ -9,12 +11,14 @@ in `examples/_shared/`; download the whole repository and run from its root.
 
 ```sh
 uv sync --frozen
-export ASKLEAR_BASE_URL='https://api.kleardata.ai'
-export ASKLEAR_API_KEY='<your KlearData API key>'
+export KLEARDATA_BASE_URL='https://api.kleardata.ai'
+export KLEARDATA_API_KEY='<your KlearData API key>'
 ```
 
 This explicitly selects **KlearData production**. Credentials for another service
 must not be silently substituted. Keep keys and actual data out of Git.
+
+Python / Node.js also support OAuth: [comparison and complete authorization code](../../quickstarts/oauth.md). cURL examples use an API key.
 
 ## One logical request, one saved key
 
@@ -39,7 +43,7 @@ to stderr, and use a 130-second request deadline without automatic retry or poll
 | 1 | Local rejection or non-200/202 API response; inspect the returned instructions |
 | 2 | Pending, unknown transport outcome, or unverifiable metadata |
 
-The example caps are search 16 Credits and detail 8 Credits. They are not price
+The example caps are search 17 Credits and detail 8 Credits. They are not price
 promises or authorization; current account access and prices apply. Valid empty
 pages can be charged. A successful envelope does not verify every business field.
 
@@ -56,8 +60,8 @@ RESULT_ID='<original business request ID>'
 RESULT_ID="${RESULT_ID#asklear-}"
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 curl --silent --show-error --fail-with-body --max-time 30 \
-  "$ASKLEAR_BASE_URL/v1/native/results/$RESULT_PATH" \
-  --header "Authorization: Bearer $ASKLEAR_API_KEY" \
+  "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \
+  --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --output examples/douyin/saved-result.json \
   --write-out '%{stderr}HTTP %{http_code}\n'
 ```

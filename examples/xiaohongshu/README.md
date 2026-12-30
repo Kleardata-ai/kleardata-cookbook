@@ -8,13 +8,13 @@ download the whole repository; an individual entrypoint depends on `examples/_sh
 
 ```sh
 uv sync --frozen
-export ASKLEAR_BASE_URL='https://api.kleardata.ai'
-export ASKLEAR_API_KEY='<your KlearData API key>'
+export KLEARDATA_BASE_URL='https://api.kleardata.ai'
+export KLEARDATA_API_KEY='<your KlearData API key>'
 ```
 
-These examples explicitly select **KlearData production**. Asklear users may select
-`https://api.asklear.cn` with credentials for that service. No automatic switch or
-redirect is followed. Never commit your key or generated results.
+These examples connect only to **KlearData production**. Never commit credentials or private results.
+
+Python / Node.js also support OAuth: [comparison and complete authorization code](../../quickstarts/oauth.md). cURL examples use an API key.
 
 ## Fixed versions
 
@@ -83,8 +83,8 @@ Choose a new local filename if `saved-result.json` already contains useful data:
 
 ```sh
 curl --silent --show-error --fail-with-body --max-time 30 \
-  "$ASKLEAR_BASE_URL/v1/native/results/$RESULT_PATH" \
-  --header "Authorization: Bearer $ASKLEAR_API_KEY" \
+  "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \
+  --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --output examples/xiaohongshu/saved-result.json \
   --write-out '%{stderr}HTTP %{http_code}\n'
 ```

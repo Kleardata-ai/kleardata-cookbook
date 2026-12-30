@@ -2,17 +2,21 @@
 
 [English](README.md) · [Cookbook](../../README.zh-CN.md) · [关键词→视频](keyword_to_video/README.zh-CN.md)
 
+最新：[2026-12-30 KlearData 生产真实验收](../../docs/acceptance/social-oauth-live-2026-12-30.md)。
+
 本组采用公开的**抖音视频搜索 v1、视频详情 v1**，不使用 TikTok 或小红书的参数与接口。
 Python 3.12+（httpx）、Node.js 22+（原生 fetch）共用 examples/_shared/ 的现有请求逻辑，
 请下载整个仓库并在根目录执行。
 
 ```sh
 uv sync --frozen
-export ASKLEAR_BASE_URL='https://api.kleardata.ai'
-export ASKLEAR_API_KEY='<你的 KlearData API Key>'
+export KLEARDATA_BASE_URL='https://api.kleardata.ai'
+export KLEARDATA_API_KEY='<你的 KlearData API Key>'
 ```
 
 这里显式选择 **KlearData 生产**，不能静默替换其他服务的凭据。真实数据和密钥不入库。
+
+Python / Node.js 也支持 OAuth，见[鉴权对比与完整授权代码](../../quickstarts/oauth.zh-CN.md)。cURL 示例使用 API Key。
 
 ## 一个逻辑请求保留一个原键
 
@@ -36,7 +40,7 @@ REQUEST_KEY="$(node --input-type=module -e 'import { randomUUID } from "node:cry
 | 1 | 本地拒绝或 API 非 200/202 响应，读取实际指引 |
 | 2 | 待完成、传输结果未知或元数据不可确认 |
 
-示例搜索上限 16 Credits，详情上限 8 Credits；不是单价或采购授权，以当前账户权限、价格为准。
+示例搜索上限 17 Credits，详情上限 8 Credits；不是单价或采购授权，以当前账户权限、价格为准。
 合法空页也可能收费，成功外层响应不证明所有业务字段完整。
 
 ## 待完成与已保存结果
@@ -50,8 +54,8 @@ RESULT_ID='<原业务请求标识>'
 RESULT_ID="${RESULT_ID#asklear-}"
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 curl --silent --show-error --fail-with-body --max-time 30 \
-  "$ASKLEAR_BASE_URL/v1/native/results/$RESULT_PATH" \
-  --header "Authorization: Bearer $ASKLEAR_API_KEY" \
+  "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \
+  --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --output examples/douyin/saved-result.json \
   --write-out '%{stderr}HTTP %{http_code}\n'
 ```

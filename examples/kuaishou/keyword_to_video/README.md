@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Platform guide](../README.md) · [Setup](../../README.md)
 
+Latest: [2026-12-30 KlearData production acceptance](../../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 **Synthetic offline workflow; live retrieval pending.** Search one page, select
 one exact work ID, then read that work using detail v2. This is at most two new
 requests: search capped at 24 Credits, detail at 8, **32 Credits total** as an

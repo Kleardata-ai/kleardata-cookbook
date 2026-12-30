@@ -10,12 +10,14 @@
 使用 cURL 7.76+ 读取公开能力目录：
 
 ```sh
-export ASKLEAR_BASE_URL='https://api.kleardata.ai'
+export KLEARDATA_BASE_URL='https://api.kleardata.ai'
 curl --silent --show-error --fail-with-body --max-time 30 \
-  "$ASKLEAR_BASE_URL/v1/public/capabilities?view=reference"
+  "$KLEARDATA_BASE_URL/v1/public/capabilities?view=reference"
 ```
 
 此读取匿名、免费。按目录中的文档链接了解能力并检查入口状态；列出能力不代表账户已获执行权限。
+
+选择 [API Key 或 OAuth](oauth.zh-CN.md)：提供两种方式的区别、Python / Node.js 完整授权与刷新代码，均仅连接 KlearData。
 
 ## 完成一次任务
 
@@ -26,8 +28,6 @@ curl --silent --show-error --fail-with-body --max-time 30 \
 该流程已完成指定版本的[真实验收](../docs/acceptance/xiaohongshu-2026-12-28.md)。成功的空页也可能收费；
 同一逻辑请求使用原输入和原键，新页面使用新键并单独确认预算。
 
-Asklear 用户显式选择自己的服务地址与匹配凭据；示例不会自动切换地址。
-程序 OAuth 接入见[正式授权指南](https://docs.kleardata.ai/oauth)。
 
 ## 契约与验收
 

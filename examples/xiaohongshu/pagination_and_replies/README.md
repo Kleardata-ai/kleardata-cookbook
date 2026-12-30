@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../../README.md) · [Shared setup](../README.md)
 
+Reply update: [2026-12-30 production recheck](../../../docs/acceptance/social-oauth-live-2026-12-30.md) still failed, with no charge; no second page was requested.
+
 **Comments v1 verified through page 3 on 2026-12-29.** See the
 [third-page receipt](../../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md).
 Search v2 page 2 was previously checked in the [historical receipt](../../../docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md).

@@ -10,13 +10,15 @@ examples default to **KlearData production** at `https://api.kleardata.ai`.
 From a terminal with cURL 7.76+, read the public capability catalog:
 
 ```sh
-export ASKLEAR_BASE_URL='https://api.kleardata.ai'
+export KLEARDATA_BASE_URL='https://api.kleardata.ai'
 curl --silent --show-error --fail-with-body --max-time 30 \
-  "$ASKLEAR_BASE_URL/v1/public/capabilities?view=reference"
+  "$KLEARDATA_BASE_URL/v1/public/capabilities?view=reference"
 ```
 
 This read is anonymous and free. Follow a capability's documentation and check its
 entrypoint status. Catalog visibility does not grant account access.
+
+Choose [API key or OAuth](oauth.md) for a comparison and runnable Python / Node.js authorization and refresh code. Both connect only to KlearData.
 
 ## Run one task
 
@@ -29,9 +31,6 @@ The version-correct workflow has a [dated live acceptance receipt](../docs/accep
 page may still be charged. Keep the same input and key for the same logical request;
 a new page needs a new key and its own budget.
 
-Asklear users explicitly select their own origin and matching credentials; no
-example switches origins automatically. OAuth programs should follow the
-[programmatic OAuth guide](https://docs.kleardata.ai/oauth).
 
 ## Contract and verification
 

@@ -38,7 +38,7 @@ SPECS = [
         "/v1/native/social/wechat-channels/videos/search",
         "social.wechat_channels.video.search",
         "keyword",
-        8,
+        17,
     ),
     (
         "wechat_channels",
@@ -47,7 +47,7 @@ SPECS = [
         "/v1/native/social/wechat-channels/videos/detail",
         "social.wechat_channels.video.detail",
         "object_id",
-        8,
+        17,
     ),
 ]
 CASES = [
@@ -124,8 +124,8 @@ def invoke(monkeypatch, tmp_path, capsys, spec, inputs, case="success"):
         "AsyncClient",
         partial(httpx.AsyncClient, transport=httpx.MockTransport(respond)),
     )
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.kleardata.ai")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
     body = {"input": inputs, "max_credits": cap}
     request = tmp_path / "request.json"
     request.write_text(json.dumps(body))
@@ -211,8 +211,8 @@ def test_kuaishou_workflow_preserves_selected_id_and_two_request_budgets(
         "AsyncClient",
         partial(httpx.AsyncClient, transport=httpx.MockTransport(respond)),
     )
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.kleardata.ai")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
     selected = None
     for spec in mapping.values():
         request = tmp_path / (spec[1] + ".json")
