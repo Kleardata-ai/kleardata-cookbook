@@ -8,6 +8,7 @@ import time
 import httpx
 import pytest
 
+from examples._shared import auth as credentials
 from examples._shared import python_request as client
 from examples.authentication.oauth.python import main as oauth
 
@@ -59,7 +60,7 @@ def test_rotation_saves_both_tokens_privately(token_file):
             "expires_in": 1200,
         },
     )
-    assert client.read_oauth_record(token_file) == record
+    assert credentials.read_oauth_record(token_file) == record
     assert record["access_token"] == "rotated-access"
     assert record["refresh_token"] == "rotated-refresh"
     assert os.stat(token_file).st_mode & 0o777 == 0o600
@@ -123,7 +124,7 @@ def test_recipe_uses_one_auth_source_without_refresh_or_retry(
     body = {"input": {"note_id": "synthetic-note"}, "max_credits": 8}
     request_file = token_file.parent / "request.json"
     request_file.write_text(json.dumps(body))
-    record = client.read_oauth_record(token_file)
+    record = credentials.read_oauth_record(token_file)
     if case == "expired":
         record["expires_at"] = time.time() - 1
     if case == "foreign":
@@ -176,7 +177,7 @@ def test_refresh_is_form_encoded_and_never_retried(token_file, monkeypatch):
         calls.append((method, url, kwargs))
         assert kwargs["follow_redirects"] is False
         assert kwargs["data"]["grant_type"] == "refresh_token"
-        assert kwargs["data"]["resource"] == client.PRODUCTION_ORIGIN + "/mcp"
+        assert kwargs["data"]["resource"] == credentials.PRODUCTION_ORIGIN + "/mcp"
         return httpx.Response(
             400, request=httpx.Request(method, url), json={"error": "invalid_grant"}
         )
@@ -184,7 +185,7 @@ def test_refresh_is_form_encoded_and_never_retried(token_file, monkeypatch):
     monkeypatch.setattr(oauth.httpx, "request", request)
     before = token_file.read_bytes()
     with pytest.raises(httpx.HTTPStatusError):
-        oauth.refresh(client.read_oauth_record(token_file))
+        oauth.refresh(credentials.read_oauth_record(token_file))
     assert len(calls) == 1
     assert calls[0][:2] == ("POST", "https://api.kleardata.ai/token")
     assert token_file.read_bytes() == before
@@ -194,7 +195,7 @@ def test_refresh_is_form_encoded_and_never_retried(token_file, monkeypatch):
 def test_usage_flow_rotates_once_and_prints_only_balances(
     token_file, monkeypatch, capsys, mode
 ):
-    record = client.read_oauth_record(token_file)
+    record = credentials.read_oauth_record(token_file)
     if mode == "expired":
         record["expires_at"] = 0
         token_file.write_text(json.dumps(record))
@@ -240,4 +241,6 @@ def test_usage_flow_rotates_once_and_prints_only_balances(
         "refund_holds": 0,
     }
     assert "access" not in output.out + output.err
-    assert client.read_oauth_record(token_file)["refresh_token"] == "rotated-refresh"
+    assert (
+        credentials.read_oauth_record(token_file)["refresh_token"] == "rotated-refresh"
+    )

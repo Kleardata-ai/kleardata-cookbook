@@ -50,6 +50,7 @@ def check_files(root: Path, paths: list[Path]) -> list[str]:
 
 
 def main() -> int:
+    """Check tracked JSON, local links and shell syntax without network I/O."""
     root = Path(__file__).resolve().parents[1]
     tracked = subprocess.run(
         ["git", "ls-files", "-z", "--", "*.md", "*.json"],

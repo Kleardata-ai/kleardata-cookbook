@@ -60,6 +60,7 @@ def prepare_comments(source: Path, output: Path) -> dict:
 
 
 def main() -> int:
+    """Prepare one local comments CSV and report its coverage."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
