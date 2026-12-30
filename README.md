@@ -1,5 +1,7 @@
 # KlearData Cookbook
 
+<p align="center"><img src="assets/kleardata-icon.svg" alt="KlearData" width="64" height="64"></p>
+
 [简体中文](README.zh-CN.md) · [API documentation](https://docs.kleardata.ai/) · [Dashboard](https://dashboard.kleardata.ai/)
 
 Runnable recipes for getting and using data with KlearData. Choose a task, run a
@@ -13,7 +15,17 @@ bounded example, and keep the complete result for the next step.
 | Connect an AI assistant | [MCP quickstart](quickstarts/mcp.md) |
 | Use terminal commands | [CLI quickstart](quickstarts/cli.md) |
 
-API Key and OAuth: [choose credentials and run Python / Node.js](quickstarts/oauth.md).
+## Choose authentication
+
+| Method | Use it for | Credential setup |
+| --- | --- | --- |
+| API Key | Your trusted backend, scripts or CI | Create a key in the Dashboard; no token refresh |
+| OAuth | Apps acting with user consent; personal connections | Browser login and consent first, then refresh expiring tokens |
+
+Both use the same business endpoints and consume Credits under the account's
+permissions and applicable limits. Keep credentials private. See the
+[full comparison and Python / Node.js examples](quickstarts/oauth.md) for usage
+reporting, refresh and revocation differences.
 
 ## Find a task
 
