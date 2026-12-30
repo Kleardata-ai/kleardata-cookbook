@@ -15,7 +15,7 @@ invent a result or retrieve replacement data.
 
 1. State `note_id`, `scope`, and all program-computed `coverage` values unchanged.
    These count records and comment IDs, not distinct users. Do not claim access to
-   the full note, full discussion, replies, purchase verification, or a time trend.
+   the full note, full discussion, purchase verification, or a time trend.
 2. The supplied `comments` list is already deduplicated; `duplicate_rows` counts
    removed source rows, so never subtract it again. First list every comment ID
    exactly once in an included/excluded ledger, with its reason and evidence type.

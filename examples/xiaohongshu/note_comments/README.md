@@ -12,7 +12,7 @@ The JSON fixtures remain synthetic; they are not a complete business field list.
 ## Input and expected result
 
 Replace `input.note_id` with the selected note ID. This request fetches one page
-of top-level comments; replies are a separate capability and are not requested.
+of top-level comments.
 The synthetic response has `data.data.comments[]`, including optional content,
 author, counts and timestamp fields. Additional fields and complete text are retained.
 An empty comments array is valid; a missing or null array is not proof of zero comments.
@@ -144,8 +144,8 @@ python3 -m examples.xiaohongshu.comments_to_csv.python.main \
 The verified run returned 15 comments on each page, with 15 new IDs and no overlap
 on page 2. Saved-result reads and cross-language same-key replays matched; the CSV
 had 15 rows. Live ordering can shift between separate executions, so these counts
-are an observation, not a page-size guarantee. Further pages and replies are
-outside this two-page exercise.
+are an observation, not a page-size guarantee. Further pages are outside this
+two-page exercise.
 
 ## Budget, pagination and recovery
 
