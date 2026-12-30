@@ -22,3 +22,6 @@ examples/xiaohongshu/comments_to_insights/report.zh-CN.md
 
 examples/douyin/keyword_to_video/output-synthetic/
 examples/douyin/keyword_to_video/output-live/
+
+postman/*.local.json
+postman/*.postman_environment.json
