@@ -33,6 +33,13 @@ case, cURL for basic calls, and Java for a concrete user need. Languages may sha
 test cases but must pass their own runtime checks. A language being listed does
 not establish its live acceptance.
 
+Python uses Ruff's Google docstring convention, import checks and required
+annotations for `examples/` and `scripts/`; tests may omit those presentation
+rules so their fixtures stay compact. Keep production example modules under
+roughly 300 lines where practical. Split a module when credential policy,
+transport, parsing or file export becomes an independent responsibility; test
+files may be larger when their cases are genuinely orthogonal.
+
 For integrations, state the exact product (for example Claude Code versus Claude
 web, or Codex versus the OpenAI API), source URL, date checked, and client version
 when actually tested. Link common MCP setup instead of copying its full contract.
