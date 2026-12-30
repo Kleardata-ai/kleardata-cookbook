@@ -1,5 +1,7 @@
 # KlearData Cookbook
 
+<p align="center"><img src="assets/kleardata-icon.svg" alt="KlearData" width="64" height="64"></p>
+
 [简体中文](README.zh-CN.md) · [API documentation](https://docs.kleardata.ai/) · [Dashboard](https://dashboard.kleardata.ai/)
 
 Runnable recipes for getting and using data with KlearData. Choose a task, run a

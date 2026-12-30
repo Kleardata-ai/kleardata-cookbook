@@ -1,5 +1,7 @@
 # KlearData Cookbook
 
+<p align="center"><img src="assets/kleardata-icon.svg" alt="KlearData" width="64" height="64"></p>
+
 [English](README.md) · [接口文档](https://docs.kleardata.ai/) · [控制台](https://dashboard.kleardata.ai/)
 
 用 KlearData 完成具体数据任务的可运行配方。从一次有明确预算的调用开始，
