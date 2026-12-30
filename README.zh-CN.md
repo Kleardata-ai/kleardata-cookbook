@@ -15,7 +15,16 @@
 | 连接 AI 助手 | [MCP 快速开始](quickstarts/mcp.zh-CN.md) |
 | 在终端运行命令 | [CLI 快速开始](quickstarts/cli.zh-CN.md) |
 
-API Key 与 OAuth：[选择鉴权方式并运行 Python / Node.js](quickstarts/oauth.zh-CN.md)。
+## 选择鉴权方式
+
+| 方式 | 适用场景 | 凭证设置 |
+| --- | --- | --- |
+| API Key | 自己控制的服务端、脚本或 CI | 在控制台创建 Key，无需刷新令牌 |
+| OAuth | 需要用户授权的应用、个人授权连接 | 首次浏览器登录并同意授权，之后刷新到期令牌 |
+
+两者调用同一套业务接口，均受账户权限及相应额度限制并消耗 Credits。凭证应保密。
+用量查询、刷新和撤销的完整区别及代码见
+[API Key / OAuth 对比与 Python / Node.js 示例](quickstarts/oauth.zh-CN.md)。
 
 ## 按任务找示例
 
