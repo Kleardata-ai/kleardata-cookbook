@@ -25,8 +25,8 @@ def invocation(monkeypatch, tmp_path):
     body["input"]["note_id"] = "synthetic-note-1"
     path = tmp_path / "request.json"
     path.write_text(json.dumps(body))
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.kleardata.ai")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
     monkeypatch.setattr(
         sys,
         "argv",
@@ -198,9 +198,9 @@ def test_local_rejection_sends_no_request(
 ):
     _replies, requests = transport
     if invalid == "origin":
-        monkeypatch.setenv("ASKLEAR_BASE_URL", "https://example.invalid")
+        monkeypatch.setenv("KLEARDATA_BASE_URL", "https://example.invalid")
     elif invalid == "key":
-        monkeypatch.delenv("ASKLEAR_API_KEY")
+        monkeypatch.delenv("KLEARDATA_API_KEY")
     else:
         path, body = invocation
         body["max_credits"] = True
@@ -239,9 +239,9 @@ def test_invalid_input_is_rejected_before_spending(
     elif invalid == "empty-note":
         body["input"]["note_id"] = "  "
     elif invalid == "unicode-key":
-        monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-凭据")
+        monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-凭据")
     elif invalid == "control-key":
-        monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-\x01-key")
+        monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-\x01-key")
     elif invalid in {"unicode-idempotency", "control-idempotency"}:
         key = (
             "synthetic-键" if invalid == "unicode-idempotency" else "synthetic-\x00-key"
@@ -264,7 +264,7 @@ def test_invalid_input_is_rejected_before_spending(
 def test_default_origin_is_kleardata_without_cross_service_fallback(
     invocation, transport, monkeypatch, capsys
 ):
-    monkeypatch.delenv("ASKLEAR_BASE_URL")
+    monkeypatch.delenv("KLEARDATA_BASE_URL")
     replies, requests = transport
     replies.append(httpx.Response(503, json={"error": {"code": "service_unavailable"}}))
 
@@ -274,18 +274,9 @@ def test_default_origin_is_kleardata_without_cross_service_fallback(
     assert requests[0].url.host == "api.kleardata.ai"
 
 
-def test_explicit_asklear_origin_uses_only_its_own_service(
+def test_other_origin_is_rejected_before_network(
     invocation, transport, monkeypatch, capsys
 ):
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.asklear.cn")
-    replies, requests = transport
-    replies.append(
-        httpx.Response(
-            200, json=json.loads((ROOT / "response.example.json").read_text())
-        )
-    )
-
-    assert example.main() == 0
-
-    assert len(requests) == 1
-    assert requests[0].url.host == "api.asklear.cn"
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://other.example.invalid")
+    assert example.main() == 1
+    assert transport[1] == []

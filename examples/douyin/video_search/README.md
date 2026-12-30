@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Setup and recovery](../README.md) · [Keyword workflow](../keyword_to_video/)
 
+Latest: [2026-12-30 KlearData production acceptance](../../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 **Offline tested; live retrieval pending.** No API purchase was made for this
 addition. All committed IDs, text, statistics and URLs are synthetic.
 [Verification scope](../../../docs/acceptance/douyin-offline-2026-12-29.md).
@@ -62,8 +64,8 @@ cURL 7.76+ alternative:
 
 ```sh
 curl --silent --show-error --fail-with-body --max-time 130 \
-  --request POST "$ASKLEAR_BASE_URL/v1/native/social/douyin/videos/search" \
-  --header "Authorization: Bearer $ASKLEAR_API_KEY" \
+  --request POST "$KLEARDATA_BASE_URL/v1/native/social/douyin/videos/search" \
+  --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --header "Idempotency-Key: $REQUEST_KEY" \
   --header 'Content-Type: application/json' --data-binary @"$RECIPE/request.json" \
   --dump-header "$RECIPE/page1-curl.headers" --output "$RECIPE/page1-curl.json" \
@@ -72,7 +74,7 @@ curl --silent --show-error --fail-with-body --max-time 130 \
 
 ## Budget and recovery
 
-`max_credits: 16` is this request's cap, not a price promise or permission to spend.
+`max_credits: 17` is this request's cap, not a price promise or permission to spend.
 Check current prices and access. Each successful request/page, including legitimate
 empty pages, can be charged. The code sends one POST and retains the full response;
 there is no automatic retry, polling, pagination, redirect or version switch.

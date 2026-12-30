@@ -2,6 +2,8 @@
 
 [English](README.md) · [平台指南](../README.zh-CN.md) · [设置](../../README.zh-CN.md)
 
+最新：[2026-12-30 KlearData 生产真实验收](../../../docs/acceptance/social-oauth-live-2026-12-30.md)。
+
 **仅离线控制项通过，真实取数待验收。** 从已知 finder username 和关键词开始，
 不是微信全站搜索。读取[号内一页搜索](../video_search/README.zh-CN.md)，保留完整结果、
 选中记录及对应关系，raw 模式可能改变布局。
@@ -37,9 +39,9 @@ page = json.loads(Path("examples/wechat_channels/video_search/response.example.j
 item = page["data"]["data"]["items"][0]
 object_id, export_id = item.get("objectId"), item.get("exportId")
 if isinstance(object_id, str) and re.fullmatch(r"[0-9]{1,32}", object_id):
-    result = {"input": {"object_id": object_id}, "max_credits": 8}
+    result = {"input": {"object_id": object_id}, "max_credits": 17}
 elif isinstance(export_id, str) and export_id.startswith("export/") and len(export_id) > 7:
-    result = {"input": {"export_id": export_id}, "max_credits": 8}
+    result = {"input": {"export_id": export_id}, "max_credits": 17}
 else:
     result = {"detail_ready": False, "reason": "No documented detail reference; doc_id is insufficient."}
 print(json.dumps(result, indent=2))
@@ -55,9 +57,9 @@ const page = JSON.parse(readFileSync('examples/wechat_channels/video_search/resp
 const item = page.data.data.items[0];
 let result;
 if (typeof item.objectId === 'string' && /^[0-9]{1,32}$/.test(item.objectId)) {
-  result = { input: { object_id: item.objectId }, max_credits: 8 };
+  result = { input: { object_id: item.objectId }, max_credits: 17 };
 } else if (typeof item.exportId === 'string' && item.exportId.startsWith('export/') && item.exportId.length > 7) {
-  result = { input: { export_id: item.exportId }, max_credits: 8 };
+  result = { input: { export_id: item.exportId }, max_credits: 17 };
 } else {
   result = { detail_ready: false, reason: 'No documented detail reference; doc_id is insufficient.' };
 }
@@ -68,7 +70,7 @@ JS
 两者均输出 detail_ready=false：合成记录只有 doc_id，没有可用详情引用。
 不能用该合成 ID 购买详情；已有正式支持的作品引用时可以独立运行详情配方。
 
-搜索与有条件的有效详情各以 8 Credits 为示例上限，合计**最多 16 Credits**，不是报价或采购授权。
+搜索与有条件的有效详情各以 17 Credits 为示例上限，合计**最多 34 Credits**，不是报价或采购授权。
 无引用时止于一次搜索。各步保留原体/原键，不确定时先[恢复原结果](../../README.zh-CN.md#待完成与已保存结果)。
 本流程不追加页面、账号查询、媒体下载或转写。
 详见[验证范围](../../../docs/acceptance/kuaishou-channels-offline-2026-12-29.md)。

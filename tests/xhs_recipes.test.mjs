@@ -13,8 +13,8 @@ for (const operation of ['search', 'detail', 'comments']) {
     test(operation + ' entrypoint: ' + kind, async t => {
       const directory = await mkdtemp(join(tmpdir(), 'kleardata-recipe-'));
       t.after(() => rm(directory, { recursive: true, force: true }));
-      const previous = { ASKLEAR_API_KEY: process.env.ASKLEAR_API_KEY, ASKLEAR_BASE_URL: process.env.ASKLEAR_BASE_URL };
-      Object.assign(process.env, { ASKLEAR_API_KEY: 'synthetic-key', ASKLEAR_BASE_URL: 'https://api.kleardata.ai' });
+      const previous = { KLEARDATA_API_KEY: process.env.KLEARDATA_API_KEY, KLEARDATA_BASE_URL: process.env.KLEARDATA_BASE_URL };
+      Object.assign(process.env, { KLEARDATA_API_KEY: 'synthetic-key', KLEARDATA_BASE_URL: 'https://api.kleardata.ai' });
       t.after(() => {
         for (const [key, value] of Object.entries(previous)) {
           if (value === undefined) delete process.env[key];

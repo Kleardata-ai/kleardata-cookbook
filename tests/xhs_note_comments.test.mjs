@@ -14,7 +14,7 @@ async function invocation(t) {
   const directory = await mkdtemp(join(tmpdir(), 'kleardata-node-test-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   for (const [name, value] of Object.entries({
-    ASKLEAR_API_KEY: 'synthetic-key', ASKLEAR_BASE_URL: 'https://api.kleardata.ai',
+    KLEARDATA_API_KEY: 'synthetic-key', KLEARDATA_BASE_URL: 'https://api.kleardata.ai',
   })) {
     const previous = process.env[name];
     process.env[name] = value;
@@ -124,11 +124,11 @@ for (const broken of ['json', 'identity', 'budget', 'boolean-charge', 'missing-i
 for (const invalid of ['origin', 'key', 'budget', 'placeholder', 'missing-note', 'empty-note', 'unicode-key', 'unicode-idempotency', 'control-key', 'control-idempotency', 'missing-file', 'json']) {
   test('invalid local input sends no request: ' + invalid, async t => {
     const state = await invocation(t);
-    if (invalid === 'origin') process.env.ASKLEAR_BASE_URL = 'https://example.invalid';
-    if (invalid === 'key') delete process.env.ASKLEAR_API_KEY;
-    if (invalid === 'unicode-key') process.env.ASKLEAR_API_KEY = 'synthetic-凭据';
+    if (invalid === 'origin') process.env.KLEARDATA_BASE_URL = 'https://example.invalid';
+    if (invalid === 'key') delete process.env.KLEARDATA_API_KEY;
+    if (invalid === 'unicode-key') process.env.KLEARDATA_API_KEY = 'synthetic-凭据';
     if (invalid === 'unicode-idempotency') state.args[3] = 'synthetic-键';
-    if (invalid === 'control-key') process.env.ASKLEAR_API_KEY = 'synthetic-\x01-key';
+    if (invalid === 'control-key') process.env.KLEARDATA_API_KEY = 'synthetic-\x01-key';
     if (invalid === 'control-idempotency') state.args[3] = 'synthetic-\x00-key';
     if (invalid === 'budget') state.input.max_credits = true;
     if (invalid === 'placeholder') state.input.input.note_id = 'REPLACE_WITH_YOUR_NOTE_ID';
@@ -163,20 +163,19 @@ test('complete next_input and arbitrary business data stay intact', async t => {
   assert.equal(state.calls.length, 1);
 });
 
-test('default origin is KlearData and an explicit Asklear origin is preserved', async t => {
+test('default origin is KlearData and other origins are rejected', async t => {
   const state = await invocation(t);
-  delete process.env.ASKLEAR_BASE_URL;
+  delete process.env.KLEARDATA_BASE_URL;
   assert.equal(await main(state.args), 0);
   assert.equal(state.calls[0][0], 'https://api.kleardata.ai/v1/native/social/xhs/notes/comments');
-  process.env.ASKLEAR_BASE_URL = 'https://api.asklear.cn';
-  assert.equal(await main(state.args), 0);
-  assert.equal(state.calls[1][0], 'https://api.asklear.cn/v1/native/social/xhs/notes/comments');
-  assert.equal(state.calls.length, 2);
+  process.env.KLEARDATA_BASE_URL = 'https://other.example.invalid';
+  assert.equal(await main(state.args), 1);
+  assert.equal(state.calls.length, 1);
 });
 
 test('help is available without credentials or requests', async t => {
   const state = await invocation(t);
-  delete process.env.ASKLEAR_API_KEY;
+  delete process.env.KLEARDATA_API_KEY;
   assert.equal(await main(['--help']), 0);
   assert.match(state.output.stdout, /--idempotency-key/);
   assert.equal(state.calls.length, 0);

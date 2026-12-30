@@ -2,6 +2,8 @@
 
 [English](README.md) · [Cookbook](../../../README.zh-CN.md) · [设置](../README.zh-CN.md)
 
+最新：[2026-12-30 KlearData 生产真实验收](../../../docs/acceptance/social-oauth-live-2026-12-30.md)。
+
 找到相关视频，再保留完整详情响应。本任务串联两个真实 API 配方入口，不批量采集，
 也不分析媒体本身。**合成 HTTP 离线流程通过，真实调用待验收。**
 
@@ -9,10 +11,10 @@
 
 | 步骤 | 配方 | API | 示例上限 |
 | --- | --- | --- | --- |
-| 一页搜索 | [video_search](../video_search/README.zh-CN.md) | POST /v1/native/social/douyin/videos/search | 16 Credits |
+| 一页搜索 | [video_search](../video_search/README.zh-CN.md) | POST /v1/native/social/douyin/videos/search | 17 Credits |
 | 选中一条详情 | [video_detail](../video_detail/README.zh-CN.md) | POST /v1/native/social/douyin/videos/detail | 8 Credits |
 
-最多两个新逻辑请求，合计示例上限 **24 Credits**，不是单价或采购授权。
+最多两个新逻辑请求，合计示例上限 **25 Credits**，不是单价或采购授权。
 搜索与详情分别使用不同键，同次重放保留原键；改变输入、页面或能力时单独确认预算和新键。
 读取保存结果不购买新页。
 

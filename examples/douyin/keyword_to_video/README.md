@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../../README.md) · [Setup](../README.md)
 
+Latest: [2026-12-30 KlearData production acceptance](../../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 Find a relevant video, then preserve its full detail response. This task combines
 two real API recipe entrypoints; it does not perform a bulk crawl or analyze the
 media itself. **Offline workflow verified with synthetic HTTP; live acceptance pending.**
@@ -10,10 +12,10 @@ media itself. **Offline workflow verified with synthetic HTTP; live acceptance p
 
 | Step | Recipe | API | Example cap |
 | --- | --- | --- | --- |
-| One search page | [video_search](../video_search/) | POST /v1/native/social/douyin/videos/search | 16 Credits |
+| One search page | [video_search](../video_search/) | POST /v1/native/social/douyin/videos/search | 17 Credits |
 | One selected detail | [video_detail](../video_detail/) | POST /v1/native/social/douyin/videos/detail | 8 Credits |
 
-At most two new logical requests: **24 Credits total** is the example ceiling,
+At most two new logical requests: **25 Credits total** is the example ceiling,
 not a price promise or authorization. Use different keys for search and detail.
 Keep a request's original key for replay; changing input/page/operation needs a
 separate key and budget. Saved-result reads do not purchase another page.
@@ -24,7 +26,7 @@ Run [search](../video_search/) with `input.keyword` and the example's
 `content_type: "1"`, save a confirmed success as
 `examples/douyin/video_search/page1.json`, then inspect the actual returned video
 records. The synthetic example uses `data.data.aweme_list[].aweme_id`; other
-published shapes include `items[].aweme_info.aweme_id` and
+published shapes include `data[].aweme_info.aweme_id`, `items[].aweme_info.aweme_id` and
 `itemList[].AwemeInfo.AwemeId`. Do not flatten or silently discard the full response.
 
 Choose **one** relevant record with a nonempty string video ID and retain its

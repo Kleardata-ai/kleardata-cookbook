@@ -13,7 +13,7 @@ from examples._shared import python_request
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/douyin"
 SPECS = [
-    ("video_search", "/v1/native/social/douyin/videos/search", "keyword", 16),
+    ("video_search", "/v1/native/social/douyin/videos/search", "keyword", 17),
     ("video_detail", "/v1/native/social/douyin/videos/detail", "video_id", 8),
 ]
 
@@ -98,8 +98,8 @@ def test_douyin_entrypoint_keeps_its_contract_without_retry(
         "AsyncClient",
         partial(httpx.AsyncClient, transport=httpx.MockTransport(respond)),
     )
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.kleardata.ai")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
     request_path = tmp_path / "request.json"
     request_path.write_text(json.dumps(body))
     monkeypatch.setattr(
@@ -161,8 +161,8 @@ def test_douyin_input_limits_are_checked_before_sending(
         "AsyncClient",
         partial(httpx.AsyncClient, transport=httpx.MockTransport(respond)),
     )
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.kleardata.ai")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
     path = tmp_path / "request.json"
     path.write_text(json.dumps(body))
     monkeypatch.setattr(
@@ -192,8 +192,8 @@ def test_keyword_to_video_uses_same_id_two_keys_and_combined_cap(
         "AsyncClient",
         partial(httpx.AsyncClient, transport=httpx.MockTransport(respond)),
     )
-    monkeypatch.setenv("ASKLEAR_API_KEY", "synthetic-key")
-    monkeypatch.setenv("ASKLEAR_BASE_URL", "https://api.kleardata.ai")
+    monkeypatch.setenv("KLEARDATA_API_KEY", "synthetic-key")
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
     selected = None
     for recipe, _, field, cap in SPECS:
         value = "扫地机器人" if field == "keyword" else selected
@@ -214,4 +214,4 @@ def test_keyword_to_video_uses_same_id_two_keys_and_combined_cap(
             assert page["data"]["data"]["aweme_detail"]["aweme_id"] == selected
     assert len(calls) == 2
     assert len({request.headers["Idempotency-Key"] for request in calls}) == 2
-    assert sum(json.loads(request.content)["max_credits"] for request in calls) == 24
+    assert sum(json.loads(request.content)["max_credits"] for request in calls) == 25

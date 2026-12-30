@@ -9,14 +9,16 @@ account access; parameters are platform-specific.
 
 ```sh
 uv sync --frozen
-export ASKLEAR_BASE_URL='https://api.kleardata.ai'
-export ASKLEAR_API_KEY='<your KlearData API key>'
+export KLEARDATA_BASE_URL='https://api.kleardata.ai'
+export KLEARDATA_API_KEY='<your KlearData API key>'
 ```
 
 This explicitly selects **KlearData production**. Do not substitute another
 service's credentials or commit private results and keys. Each recipe's request
 fixture has a budget cap; check current prices and approve any real purchase first.
 Valid empty pages can be charged. A cap is not an actual price or authorization.
+
+Python / Node.js also support OAuth: [comparison and complete authorization code](../quickstarts/oauth.md). cURL examples use an API key.
 
 ## One new request, one retained key
 
@@ -63,8 +65,8 @@ RESULT_ID='<original business request ID>'
 RESULT_ID="${RESULT_ID#asklear-}"
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 curl --silent --show-error --fail-with-body --max-time 30 \
-  "$ASKLEAR_BASE_URL/v1/native/results/$RESULT_PATH" \
-  --header "Authorization: Bearer $ASKLEAR_API_KEY" \
+  "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \
+  --header "Authorization: Bearer $KLEARDATA_API_KEY" \
   --output examples/kuaishou/saved-result.json \
   --write-out '%{stderr}HTTP %{http_code}\n'
 ```
