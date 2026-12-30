@@ -4,8 +4,8 @@
 
 Latest: [2026-12-30 KlearData production acceptance](../../../docs/acceptance/social-oauth-live-2026-12-30.md).
 
-**Offline tested; live retrieval pending.** No API purchase was made for this
-addition. All committed IDs, text, statistics and URLs are synthetic.
+**Live verified in KlearData production on 2026-12-30.** See the dated receipt
+linked above. The original addition used offline tests only. All committed IDs, text, statistics and URLs are synthetic.
 [Verification scope](../../../docs/acceptance/douyin-offline-2026-12-29.md).
 
 `POST /v1/native/social/douyin/videos/search` · `social.douyin.video.search` · [API reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.douyin.video.search)
