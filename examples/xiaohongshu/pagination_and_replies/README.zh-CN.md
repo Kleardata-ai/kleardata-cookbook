@@ -2,6 +2,8 @@
 
 [English](README.md) · [Cookbook](../../../README.zh-CN.md) · [共用设置](../README.zh-CN.md)
 
+回复更新：[2026-12-30 生产重验](../../../docs/acceptance/social-oauth-live-2026-12-30.md)仍未通过，未扣费；第二页未发起。
+
 **2026-12-29 评论 v1 已实际验收到第三页。** 详见
 [第三页回执](../../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md)。
 搜索 v2 第二页的结果见[历史回执](../../../docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md)。

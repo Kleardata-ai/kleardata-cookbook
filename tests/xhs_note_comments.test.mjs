@@ -163,15 +163,14 @@ test('complete next_input and arbitrary business data stay intact', async t => {
   assert.equal(state.calls.length, 1);
 });
 
-test('default origin is KlearData and an explicit KlearData origin is preserved', async t => {
+test('default origin is KlearData and other origins are rejected', async t => {
   const state = await invocation(t);
   delete process.env.KLEARDATA_BASE_URL;
   assert.equal(await main(state.args), 0);
   assert.equal(state.calls[0][0], 'https://api.kleardata.ai/v1/native/social/xhs/notes/comments');
-  process.env.KLEARDATA_BASE_URL = 'https://api.kleardata.ai';
-  assert.equal(await main(state.args), 0);
-  assert.equal(state.calls[1][0], 'https://api.kleardata.ai/v1/native/social/xhs/notes/comments');
-  assert.equal(state.calls.length, 2);
+  process.env.KLEARDATA_BASE_URL = 'https://other.example.invalid';
+  assert.equal(await main(state.args), 1);
+  assert.equal(state.calls.length, 1);
 });
 
 test('help is available without credentials or requests', async t => {

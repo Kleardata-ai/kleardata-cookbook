@@ -2,6 +2,8 @@
 
 [English](README.md) · [设置与恢复](../README.zh-CN.md) · [关键词流程](../keyword_to_video/README.zh-CN.md)
 
+最新：[2026-12-30 KlearData 生产真实验收](../../../docs/acceptance/social-oauth-live-2026-12-30.md)。
+
 **离线测试通过，真实取数待验收。** 本次未新增付费调用，入库 ID、正文、统计和 URL 均为合成内容。
 详见[验证范围](../../../docs/acceptance/douyin-offline-2026-12-29.md)。
 
@@ -65,7 +67,7 @@ curl --silent --show-error --fail-with-body --max-time 130 \
 
 ## 预算与恢复
 
-max_credits: 16 只是本次上限，不承诺单价，也不代表采购授权。先核对当前价格和权限；
+max_credits: 17 只是本次上限，不承诺单价，也不代表采购授权。先核对当前价格和权限；
 成功请求/页面含合法空页均可能收费。代码只发一次 POST，保留完整响应，
 不自动重试、轮询、翻页、跟随重定向或切版本。
 

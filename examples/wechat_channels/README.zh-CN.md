@@ -2,6 +2,8 @@
 
 [English](README.md) · [Cookbook](../../README.zh-CN.md) · [共用设置与恢复](../README.zh-CN.md)
 
+最新：[2026-12-30 KlearData 生产真实验收](../../docs/acceptance/social-oauth-live-2026-12-30.md)。
+
 | 任务 | 接口 | 范围 |
 | --- | --- | --- |
 | [内容搜索](video_search/README.zh-CN.md) | v1 | 一页 |

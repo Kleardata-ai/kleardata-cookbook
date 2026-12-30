@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Platform guide](../README.md) · [Setup](../../README.md)
 
+Latest: [2026-12-30 KlearData production acceptance](../../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 **Offline controls only; live retrieval pending.** Start from a known finder
 username and search keyword, not global WeChat search. Read
 [one in-channel search page](../video_search/). Preserve its full returned data,
@@ -44,9 +46,9 @@ page = json.loads(Path("examples/wechat_channels/video_search/response.example.j
 item = page["data"]["data"]["items"][0]
 object_id, export_id = item.get("objectId"), item.get("exportId")
 if isinstance(object_id, str) and re.fullmatch(r"[0-9]{1,32}", object_id):
-    result = {"input": {"object_id": object_id}, "max_credits": 8}
+    result = {"input": {"object_id": object_id}, "max_credits": 17}
 elif isinstance(export_id, str) and export_id.startswith("export/") and len(export_id) > 7:
-    result = {"input": {"export_id": export_id}, "max_credits": 8}
+    result = {"input": {"export_id": export_id}, "max_credits": 17}
 else:
     result = {"detail_ready": False, "reason": "No documented detail reference; doc_id is insufficient."}
 print(json.dumps(result, indent=2))
@@ -62,9 +64,9 @@ const page = JSON.parse(readFileSync('examples/wechat_channels/video_search/resp
 const item = page.data.data.items[0];
 let result;
 if (typeof item.objectId === 'string' && /^[0-9]{1,32}$/.test(item.objectId)) {
-  result = { input: { object_id: item.objectId }, max_credits: 8 };
+  result = { input: { object_id: item.objectId }, max_credits: 17 };
 } else if (typeof item.exportId === 'string' && item.exportId.startsWith('export/') && item.exportId.length > 7) {
-  result = { input: { export_id: item.exportId }, max_credits: 8 };
+  result = { input: { export_id: item.exportId }, max_credits: 17 };
 } else {
   result = { detail_ready: false, reason: 'No documented detail reference; doc_id is insufficient.' };
 }
@@ -76,8 +78,8 @@ Both print detail_ready=false: the fixture has a doc_id, with no usable detail
 reference. Do not purchase detail using that synthetic ID. A detail can be run
 independently when you already have its documented reference.
 
-Search and a conditionally valid detail each have an 8-Credit example cap:
-**at most 16 Credits**, not a quote or authorization. With no reference, the flow
+Search and a conditionally valid detail each have an 17-Credit example cap:
+**at most 34 Credits**, not a quote or authorization. With no reference, the flow
 stops after one search. Keep each operation's body/key, use
 [original-result recovery](../../README.md#pending-and-saved-results) on uncertainty,
 and add no extra page, account lookup, media download or transcription here.

@@ -18,6 +18,8 @@ service's credentials or commit private results and keys. Each recipe's request
 fixture has a budget cap; check current prices and approve any real purchase first.
 Valid empty pages can be charged. A cap is not an actual price or authorization.
 
+Python / Node.js also support OAuth: [comparison and complete authorization code](../quickstarts/oauth.md). cURL examples use an API key.
+
 ## One new request, one retained key
 
 Generate a key only for a new logical request. Choose a runtime and retain the

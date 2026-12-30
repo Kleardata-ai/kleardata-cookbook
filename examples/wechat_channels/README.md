@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../README.md) · [Shared setup/recovery](../README.md)
 
+Latest: [2026-12-30 KlearData production acceptance](../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 | Task | Contract | Scope |
 | --- | --- | --- |
 | [Content search](video_search/) | v1 | One page |

@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Platform guide](../README.md) · [Shared setup/recovery](../../README.md)
 
+Latest: [2026-12-30 KlearData production acceptance](../../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 **Offline tested; live retrieval pending.** All committed IDs, text and counts are synthetic.
 [Verification scope](../../../docs/acceptance/kuaishou-channels-offline-2026-12-29.md).
 

@@ -18,6 +18,8 @@ curl --silent --show-error --fail-with-body --max-time 30 \
 This read is anonymous and free. Follow a capability's documentation and check its
 entrypoint status. Catalog visibility does not grant account access.
 
+Choose [API key or OAuth](oauth.md) for a comparison and runnable Python / Node.js authorization and refresh code. Both connect only to KlearData.
+
 ## Run one task
 
 Create your own API key in the [Dashboard](https://dashboard.kleardata.ai/).
@@ -29,9 +31,6 @@ The version-correct workflow has a [dated live acceptance receipt](../docs/accep
 page may still be charged. Keep the same input and key for the same logical request;
 a new page needs a new key and its own budget.
 
-KlearData users explicitly select their own origin and matching credentials; no
-example switches origins automatically. OAuth programs should follow the
-[programmatic OAuth guide](https://docs.kleardata.ai/oauth).
 
 ## Contract and verification
 

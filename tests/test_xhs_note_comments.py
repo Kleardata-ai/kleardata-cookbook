@@ -274,18 +274,9 @@ def test_default_origin_is_kleardata_without_cross_service_fallback(
     assert requests[0].url.host == "api.kleardata.ai"
 
 
-def test_explicit_kleardata_origin_uses_only_its_own_service(
+def test_other_origin_is_rejected_before_network(
     invocation, transport, monkeypatch, capsys
 ):
-    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://api.kleardata.ai")
-    replies, requests = transport
-    replies.append(
-        httpx.Response(
-            200, json=json.loads((ROOT / "response.example.json").read_text())
-        )
-    )
-
-    assert example.main() == 0
-
-    assert len(requests) == 1
-    assert requests[0].url.host == "api.kleardata.ai"
+    monkeypatch.setenv("KLEARDATA_BASE_URL", "https://other.example.invalid")
+    assert example.main() == 1
+    assert transport[1] == []

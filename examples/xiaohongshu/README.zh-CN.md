@@ -12,14 +12,15 @@ export KLEARDATA_BASE_URL='https://api.kleardata.ai'
 export KLEARDATA_API_KEY='<你的 KlearData API Key>'
 ```
 
-示例显式选择 **KlearData 生产**。KlearData 用户可显式选择 `https://api.kleardata.ai` 并使用该服务凭据，
-不会自动切换服务或跟随重定向。Key 和实际响应不入库。
+示例仅连接 **KlearData 生产**，不提交凭据或私密结果。
 
 ## 固定版本
 
 本流程固定使用**搜索 v2、详情 v2、评论 v1**。共享客户端检查对应 HTTP 版本和精确
 `meta.api_name`，不自动切换版本。`data_projection_version=business-data-v1` 描述业务封装，
 不等于 HTTP 接口版本。三者的保存结果统一通过 `/v1/native/results/{query_id}` 读取。
+
+Python / Node.js 也支持 OAuth，见[鉴权对比与完整授权代码](../../quickstarts/oauth.zh-CN.md)。cURL 示例使用 API Key。
 
 ## 一次逻辑请求，保留一个键
 

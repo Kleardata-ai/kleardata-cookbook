@@ -7,8 +7,8 @@ import test from 'node:test';
 const specs = [
   ['kuaishou', 'video_search', 'kuaishou_search', '/v1/native/social/kuaishou/videos/search', 'social.kuaishou.video.search', 'keyword', 24],
   ['kuaishou', 'video_detail', 'kuaishou_detail', '/v2/native/social/kuaishou/videos/detail', 'social.kuaishou.video.detail.v2', 'photo_id', 8],
-  ['wechat_channels', 'video_search', 'channels_search', '/v1/native/social/wechat-channels/videos/search', 'social.wechat_channels.video.search', 'keyword', 8],
-  ['wechat_channels', 'video_detail', 'channels_detail', '/v1/native/social/wechat-channels/videos/detail', 'social.wechat_channels.video.detail', 'object_id', 8],
+  ['wechat_channels', 'video_search', 'channels_search', '/v1/native/social/wechat-channels/videos/search', 'social.wechat_channels.video.search', 'keyword', 17],
+  ['wechat_channels', 'video_detail', 'channels_detail', '/v1/native/social/wechat-channels/videos/detail', 'social.wechat_channels.video.detail', 'object_id', 17],
 ];
 const baseline = {
   kuaishou_search: { keyword: '合成话题' },

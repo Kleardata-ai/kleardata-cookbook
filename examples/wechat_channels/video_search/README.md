@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Platform guide](../README.md) · [Shared setup/recovery](../../README.md)
 
+Latest: [2026-12-30 KlearData production acceptance](../../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 **Offline tested; live retrieval pending.** All committed IDs, text and counts are synthetic.
 [Verification scope](../../../docs/acceptance/kuaishou-channels-offline-2026-12-29.md).
 
@@ -64,7 +66,7 @@ curl --silent --show-error --fail-with-body --max-time 130 \
   --write-out '%{stderr}HTTP %{http_code}\n'
 ```
 
-The example cap is **8 Credits**, not a unit price or permission to spend. Check
+The example cap is **17 Credits**, not a unit price or permission to spend. Check
 current access/prices; valid empty pages can be charged. The clients send one
 bounded POST, retain full data and do not retry, poll, paginate or switch versions.
 Exit 0 verifies the expected operation, request identity and charge within cap,

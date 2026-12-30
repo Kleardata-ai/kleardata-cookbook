@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Setup and recovery](../README.md) · [Keyword workflow](../keyword_to_video/)
 
+Latest: [2026-12-30 KlearData production acceptance](../../../docs/acceptance/social-oauth-live-2026-12-30.md).
+
 **Offline tested; live retrieval pending.** No API purchase was made for this
 addition. All committed IDs, text, statistics and URLs are synthetic.
 [Verification scope](../../../docs/acceptance/douyin-offline-2026-12-29.md).
