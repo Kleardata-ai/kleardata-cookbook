@@ -18,6 +18,8 @@ private result payloads out of public issues.
   API recipes reuse `examples/_shared/` request boundaries per language; run
   Python entrypoints with `python -m` from the repository root.
 - `integrations/<client>/`: native client setup and observed compatibility.
+- `postman/`: versioned request collections and blank environment templates;
+  publish these files to a public workspace without maintaining a second source.
 - `tests/`: behavior tests; shared HTTP cases and request/response fixtures are
   reused across languages.
 - `templates/`: authoring templates, not recipes listed as ready to run.
@@ -126,3 +128,12 @@ cannot remain pending merely because only documentation changed.
 
 The current stage does not create empty future domains, a full SDK, a separate
 website, or an automated index. Their maintenance cost needs actual content demand.
+
+## Postman examples
+
+The [Postman starter](postman/README.md) shares the existing API recipe fixtures.
+Its Node.js tests run in Cookbook CI without sending HTTP requests or installing
+Postman runtime dependencies. They check contract/default drift and execute the
+embedded scripts with synthetic responses. Keep credentials blank in committed
+environments, preserve original-key recovery and explicit per-request consent,
+and test actual Postman Runtime behavior separately before claiming compatibility.
