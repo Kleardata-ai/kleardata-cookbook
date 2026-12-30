@@ -22,7 +22,7 @@ API Key 与 OAuth：[选择鉴权方式并运行 Python / Node.js](quickstarts/o
 | [按关键词搜索笔记（v2）](examples/xiaohongshu/note_search/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-28 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [读取一篇笔记详情（v2）](examples/xiaohongshu/note_detail/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-28 真实验收通过](docs/acceptance/xiaohongshu-2026-12-28.md) |
 | [获取小红书笔记评论（v1）](examples/xiaohongshu/note_comments/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-29 已真实验收到第三页](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md) |
-| [有界分页](examples/xiaohongshu/pagination_and_replies/README.zh-CN.md) | Python / Node.js 显式分页步骤 | [评论第三页通过](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md) |
+| [有界分页](examples/xiaohongshu/pagination/README.zh-CN.md) | Python / Node.js 显式分页步骤 | [评论第三页通过](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md) |
 | [已保存评论转 CSV](examples/xiaohongshu/comments_to_csv/README.zh-CN.md) | Python，无网络 | 离线通过 |
 | [搜索抖音视频（v1）](examples/douyin/video_search/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [读取抖音视频详情（v1）](examples/douyin/video_detail/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |

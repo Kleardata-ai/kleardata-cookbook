@@ -2,11 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../../README.md) · [Shared setup](../README.md)
 
-Reply update: [2026-12-30 production recheck](../../../docs/acceptance/social-oauth-live-2026-12-30.md) still failed, with no charge; no second page was requested.
-
 **Comments v1 verified through page 3 on 2026-12-29.** See the
 [third-page receipt](../../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md).
-Search v2 page 2 was previously checked in the [historical receipt](../../../docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md).
+Search v2 page 2 was previously checked in the [historical receipt](../../../docs/acceptance/xiaohongshu-pagination-2026-12-28.md).
 Use search v2 and comments v1; detail v2 needs no pagination. Each client sends one
 bounded POST. The following steps are explicit actions, not an automatic loop.
 
@@ -108,6 +106,3 @@ The live third page returned 15 new IDs, no overlap with the 30 retained IDs fro
 pages 1–2, and a 15-row CSV. Saved reads and cross-language same-key replay matched.
 A further next input was not followed. Page sizes and ranking may change between
 executions; this does not qualify complete platform collection.
-
-Replies are a separate capability and remain outside this verified comments/search
-workflow. No successful reply retrieval or reply pagination is claimed here.

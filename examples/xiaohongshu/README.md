@@ -111,9 +111,8 @@ records the one-page workflow separately from offline tests. Official contracts:
 Comments v1 first and second pages passed live verification on 2026-12-29. Follow
 [the comments recipe](note_comments/#continue-exactly-one-more-page) for explicit
 preparation, requests and per-page CSV; see the [two-page receipt](../../docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md)
-for results and charges. Each page still needs its own budget and key; replies and
-complete pagination coverage are not established.
+for results and charges. Each page still needs its own budget and key; complete
+pagination coverage is not established.
 
 A third comments page was separately verified on 2026-12-29. See the
-[bounded pagination steps](pagination_and_replies/) and [third-page receipt](../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md).
-Reply retrieval is outside this verified scope.
+[bounded pagination steps](pagination/) and [third-page receipt](../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md).

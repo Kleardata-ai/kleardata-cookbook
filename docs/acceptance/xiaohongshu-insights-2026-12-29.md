@@ -4,8 +4,7 @@
 
 **Passed locally on synthetic data.** This qualifies the preparation workflow and
 the authored worked reports. No new live data purchase or external AI-client/model
-acceptance is claimed. The branch starts from Cookbook main `5acfaee`; the earlier
-draft pagination/replies branch is not included.
+acceptance is claimed. The branch starts from Cookbook main `5acfaee`.
 
 ## Method sources
 
@@ -59,7 +58,7 @@ themes or generate a report; the supplied prompt is applied in the reader's chos
 AI client. The included reports are authored examples with checked quotes and counts.
 Free text can still contain personal information even after author columns are
 omitted, so users must review it before sharing. Model quality, client compatibility,
-live retrieval, additional pages and replies are outside this acceptance.
+live retrieval and additional pages are outside this acceptance.
 
 本次验证范围是本地合成输入、准备程序和参考报告；不新增付费调用。
 数据准备不自动生成主题或报告，各 AI 客户端表现仍需单独验收。

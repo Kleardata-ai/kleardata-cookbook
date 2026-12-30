@@ -17,7 +17,7 @@ The synthetic transport fixture uses `data.data[]`, where each entry may
 contain `note_list[]` with `id`, `title`, `desc`, author and additional optional fields.
 The client retains this list structure unchanged; it does not flatten or invent a
 single note object. Check the returned note ID against your selection.
-This detail request fetches no comments or replies automatically.
+This detail request fetches no comments automatically.
 
 The v2 public contract has no verified response sample yet; the fixture is illustrative and not a complete schema.
 
