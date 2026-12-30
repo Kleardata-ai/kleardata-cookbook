@@ -95,7 +95,7 @@ cannot remain pending merely because only documentation changed.
 1. **Current stage / 当前阶段**: three navigation layers; Python and Node.js search,
    detail and comments recipes; a local CSV exporter and bounded keyword-to-CSV
    workflow; [comments verified through page 3](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md)
-   and an explicit [pagination guide](examples/xiaohongshu/pagination_and_replies/);
+   and an explicit [pagination guide](examples/xiaohongshu/pagination/);
    [single-page comments-to-insights](examples/xiaohongshu/comments_to_insights/)
    with local coverage preparation and cited synthetic reports; REST/MCP/CLI starts;
    six client guides with explicit verification states; [Douyin video search/detail](examples/douyin/)

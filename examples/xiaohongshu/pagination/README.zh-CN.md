@@ -2,11 +2,9 @@
 
 [English](README.md) · [Cookbook](../../../README.zh-CN.md) · [共用设置](../README.zh-CN.md)
 
-回复更新：[2026-12-30 生产重验](../../../docs/acceptance/social-oauth-live-2026-12-30.md)仍未通过，未扣费；第二页未发起。
-
 **2026-12-29 评论 v1 已实际验收到第三页。** 详见
 [第三页回执](../../../docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md)。
-搜索 v2 第二页的结果见[历史回执](../../../docs/acceptance/xiaohongshu-pagination-replies-2026-12-28.md)。
+搜索 v2 第二页的结果见[历史回执](../../../docs/acceptance/xiaohongshu-pagination-2026-12-28.md)。
 搜索用 v2、评论用 v1，详情 v2 不分页。客户端每次只发一次有界 POST，以下步骤均需显式执行。
 
 ## 选择下一页
@@ -99,5 +97,3 @@ python3 -m examples.xiaohongshu.comments_to_csv.python.main \
 本次第三页返回 15 个新 ID，与前两页保留的 30 个 ID 无重叠，CSV 为 15 行；
 保存结果与跨语言同键重放一致。未继续第四页。不同执行之间的页大小和排序可能变化，
 本次不代表完整采集。
-
-回复属于独立能力，不在本指南已验证的评论/搜索流程内；这里不宣称回复取数或回复续页成功。
