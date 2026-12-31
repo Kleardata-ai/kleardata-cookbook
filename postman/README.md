@@ -5,8 +5,8 @@
 Package **1.1.0**: four-platform starter. [Acceptance and publication status](../docs/acceptance/postman-social-2026-12-31.md).
 
 Browse the [public workspace](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook),
-[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-bc2c2631-7021-423f-8cc5-1edc0aa051c8),
-and [blank environment](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-4efc3f76-cce7-4edb-988a-c6de2b364301)
+[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-61645ff6-e2d1-4e61-851a-0dcc1dd99a04),
+and [blank environment](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-5d231d5c-936a-4cbb-a7e6-eea2f24801ae)
 without signing in. Review the synthetic Examples first; keep live credentials
 and responses in your own private workspace.
 
@@ -15,8 +15,9 @@ Import the [Collection v2.1 file](kleardata.postman_collection.json) and
 current Postman client supporting `pm.execution.skipRequest`. This starter uses
 **KlearData production**, `https://api.kleardata.ai`, with an API Key. It covers
 search/detail requests for Xiaohongshu, Douyin, Kuaishou and WeChat Channels,
-one Xiaohongshu top-level comments page, and original-result reads. No account credentials or real result data are
-included. The response Examples are synthetic, not responses from a live call.
+one Xiaohongshu top-level comments page, and original-result reads. No account
+credentials or real result data are included. The response Examples are synthetic,
+not responses from a live call.
 
 ## Import and configure
 
@@ -31,7 +32,7 @@ included. The response Examples are synthetic, not responses from a live call.
    initially. Review the synthetic response Examples without sending requests.
 
 For OAuth, follow the [existing Python/Node.js authorization guide](../quickstarts/oauth.md).
-This first Postman package documents API Key use; it does not run OAuth login,
+This Postman package documents API Key use; it does not run OAuth login,
 refresh a token or replace your existing connection automatically. The API-Key
 and OAuth permission, usage and billing differences remain in that guide.
 
@@ -53,8 +54,8 @@ and OAuth permission, usage and billing differences remain in that guide.
 These caps match the Cookbook request examples, not a price promise or purchase
 permission. Each row applies to one separately confirmed logical request.
 Choose only the requests needed for your task; check current prices and account
-access before sending. A valid
-empty page can be charged. Saved reads and same-key replays are not new purchases.
+access before sending. A valid empty page can be charged. Saved reads and
+same-key replays are not new purchases.
 
 For each paid request, open its Body, replace the `REPLACE_WITH_...` values with
 literal JSON strings, and review `max_credits`. Use the complete body: nested
@@ -168,7 +169,9 @@ The initial checks used synthetic HTTP. The same record now also documents a
 local Postman desktop comments-v1 call, original-key replay and saved-result GET
 in KlearData production. The [API Key follow-up](../docs/acceptance/postman-2026-12-31.md)
 records desktop search/detail, their original-key replays, and signed-out browser
-readback of the public workspace, four requests and blank environment. Sending
+readback of the earlier four-request starter. The [four-platform receipt](../docs/acceptance/postman-social-2026-12-31.md)
+records package 1.1.0 import, a Personal Workspace Fork, blank environment setup,
+and signed-out access to all 10 requests and 9 synthetic Examples. Sending
 requests from the web app and completing OAuth inside Postman remain untested.
 
 [Search reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [Detail reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [Comments reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [Troubleshooting](../docs/troubleshooting.md)
