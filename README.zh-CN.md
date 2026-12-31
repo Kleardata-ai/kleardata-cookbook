@@ -73,11 +73,11 @@ printf '%s\n' "$DEMO_DIR/results"
 | 连接 AI 助手 | [MCP 快速开始](quickstarts/mcp.zh-CN.md) |
 | 在终端运行命令 | [CLI 快速开始](quickstarts/cli.zh-CN.md) |
 
-![未登录的 Postman 公共 Collection：四平台共 10 个请求，右侧展示已保存的小红书搜索合成响应，未选择环境。](assets/screenshots/postman-starter.png)
+![Postman 中文导读版：保留未登录公共页面的真实英文界面，标明四平台 10 个请求、合成 Example 和未选择环境的状态。](assets/screenshots/postman-starter.zh-CN.png)
 
-通过 [Postman 入门包](postman/README.zh-CN.md)免写代码浏览请求。截图来自未登录的公共页面，
-展示四平台目录与已保存的合成 Example；画面中的状态和 Credits 均为样例值，截图过程未发送 API 请求。
-[查看原图](assets/screenshots/postman-starter.png)。
+通过 [Postman 入门包](postman/README.zh-CN.md)免写代码浏览请求。中文导读保留真实英文界面，
+说明四平台目录与已保存的合成 Example；画面中的状态和 Credits 均为样例值，未发送 API 请求。
+[放大导读图](assets/screenshots/postman-starter.zh-CN.png) · [英文原图](assets/screenshots/postman-starter.png)。
 
 ## 选择鉴权方式
 
