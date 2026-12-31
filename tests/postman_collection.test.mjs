@@ -8,9 +8,15 @@ const template = JSON.parse(await readFile(new URL('../postman/kleardata.postman
 const pre = collection.event.find(x => x.listen === 'prerequest').script.exec.join('\n');
 const post = collection.event.find(x => x.listen === 'test').script.exec.join('\n');
 const specs = [
-  ['note_search', '/v2/native/social/xhs/notes/search', 'search', 'query'],
-  ['note_detail', '/v2/native/social/xhs/notes/detail', 'detail', 'note_id'],
-  ['note_comments', '/v1/native/social/xhs/notes/comments', 'comments', 'note_id'],
+  ["xiaohongshu/note_search","/v2/native/social/xhs/notes/search","search",["query"],0],
+  ["xiaohongshu/note_detail","/v2/native/social/xhs/notes/detail","detail",["note_id"],1],
+  ["xiaohongshu/note_comments","/v1/native/social/xhs/notes/comments","comments",["note_id"],2],
+  ["douyin/video_search","/v1/native/social/douyin/videos/search","douyin_search",["keyword"],4],
+  ["douyin/video_detail","/v1/native/social/douyin/videos/detail","douyin_detail",["video_id"],5],
+  ["kuaishou/video_search","/v1/native/social/kuaishou/videos/search","kuaishou_search",["keyword"],6],
+  ["kuaishou/video_detail","/v2/native/social/kuaishou/videos/detail","kuaishou_detail",["photo_id"],7],
+  ["wechat_channels/video_search","/v1/native/social/wechat-channels/videos/search","channels_search",["username","keyword"],8],
+  ["wechat_channels/video_detail","/v1/native/social/wechat-channels/videos/detail","channels_detail",["object_id"],9],
 ];
 
 function invocation(index = 0, state) {
@@ -19,7 +25,7 @@ function invocation(index = 0, state) {
   const local = new Map();
   const result = { skipped: false, next: undefined, failures: [], item, env, local };
   const replaceIn = text => text.replace(/\{\{([^{}]+)\}\}/g, (match, key) =>
-    key === '$guid' ? 'synthetic-original-key' : local.get(key) ?? env.get(key) ?? match);
+    key === '$guid' ? 'synthetic-original-key-' + index : local.get(key) ?? env.get(key) ?? match);
   const pm = {
     info: { requestName: item.name },
     environment: { get: key => env.get(key), set: (key, value) => env.set(key, value) },
@@ -35,7 +41,8 @@ function invocation(index = 0, state) {
     env.set('confirm_paid_request', 'true');
     if (pm.request.body) {
       const body = JSON.parse(pm.request.body.raw);
-      body.input[index === 0 ? 'query' : 'note_id'] = index === 0 ? '测试关键词' : 'synthetic-note';
+      const values = { query: '测试关键词', note_id: 'synthetic-note', keyword: '测试关键词', video_id: 'synthetic-video', photo_id: '9000001', username: 'v2_0123456789abcdef@finder', object_id: '9000000000000000001' };
+      for (const field of specs.find(spec => spec[4] === index)[3]) body.input[field] = values[field];
       pm.request.body.raw = JSON.stringify(body);
     } else env.set('result_id', 'nsearch_synthetic');
   };
@@ -46,10 +53,10 @@ function invocation(index = 0, state) {
   return result;
 }
 
-for (const [index, [recipe, path]] of specs.entries()) {
+for (const [recipe, path, slot, fields, index] of specs) {
   test('Collection matches the published recipe: ' + recipe, async () => {
-    const request = JSON.parse(await readFile(new URL(`../examples/xiaohongshu/${recipe}/request.example.json`, import.meta.url)));
-    const response = JSON.parse(await readFile(new URL(`../examples/xiaohongshu/${recipe}/response.example.json`, import.meta.url)));
+    const request = JSON.parse(await readFile(new URL(`../examples/${recipe}/request.example.json`, import.meta.url)));
+    const response = JSON.parse(await readFile(new URL(`../examples/${recipe}/response.example.json`, import.meta.url)));
     const item = collection.item[index];
     assert.equal(item.request.method, 'POST');
     assert.equal(item.request.url.raw, '{{base_url}}' + path);
@@ -59,7 +66,6 @@ for (const [index, [recipe, path]] of specs.entries()) {
   });
   test('One-shot approval, original identity and explicit new-page boundary: ' + recipe, () => {
     const first = invocation(index); first.ready(); first.execute(pre);
-    const slot = specs[index][2];
     const key = first.env.get(slot + '_key');
     assert.equal(first.skipped, false);
     assert.equal(first.env.get('confirm_paid_request'), 'false');
@@ -76,11 +82,26 @@ for (const [index, [recipe, path]] of specs.entries()) {
     assert.equal(changed.local.get('request_token'), '');
     assert.equal(changed.env.get(slot + '_key'), key);
   });
+  test('Required fields and explicit approval stop before sending: ' + recipe, () => {
+    for (const field of fields) {
+      const state = invocation(index); state.ready();
+      const body = JSON.parse(state.pm.request.body.raw); delete body.input[field];
+      state.pm.request.body.raw = JSON.stringify(body);
+      assert.throws(() => state.execute(pre));
+      assert.equal(state.skipped, true);
+      assert.equal(state.local.get('request_token'), '');
+      assert.equal(state.env.get(slot + '_key'), '');
+    }
+    const denied = invocation(index); denied.ready(); denied.env.set('confirm_paid_request', 'false');
+    assert.throws(() => denied.execute(pre));
+    assert.equal(denied.skipped, true);
+    assert.equal(denied.local.get('request_token'), '');
+  });
   test('Original key cannot be cleared or replaced for a repeat: ' + recipe, () => {
     const original = invocation(index); original.ready(); original.execute(pre);
     for (const key of ['', 'synthetic-replacement']) {
       const next = invocation(index, new Map(original.env)); next.ready();
-      next.env.set(specs[index][2] + '_key', key);
+      next.env.set(slot + '_key', key);
       assert.throws(() => next.execute(pre), /Input or key changed/);
       assert.equal(next.local.get('request_token'), '');
     }
@@ -135,10 +156,10 @@ test('GET needs no paid approval and retains the exact original result identity'
   assert.equal(state.local.get('result_id'), 'nsearch_synthetic');
 });
 
-for (const [index, [recipe]] of specs.entries()) {
+for (const [recipe, , , , index] of specs) {
   test('Confirmed envelope saves original ID and accepts an explicit empty business page: ' + recipe, async () => {
     const state = invocation(index); state.ready(); state.execute(pre);
-    const fixture = JSON.parse(await readFile(new URL(`../examples/xiaohongshu/${recipe}/response.example.json`, import.meta.url)));
+    const fixture = JSON.parse(await readFile(new URL(`../examples/${recipe}/response.example.json`, import.meta.url)));
     fixture.data = []; state.respond(200, fixture);
     assert.deepEqual(state.failures, []);
     assert.equal(state.env.get('result_id'), fixture.meta.request_id.replace(/^asklear-/, ''));
@@ -181,7 +202,8 @@ test('Saved result must match the requested identity', () => {
 });
 
 test('Import defaults contain no credentials and scripts make no extra calls', () => {
-  assert.equal(collection.item.length, 4);
+  assert.equal(collection.item.length, 10);
+  assert.equal(collection.info.version, '1.1.0');
   assert.equal(collection.protocolProfileBehavior.followRedirects, false);
   assert.equal(collection.auth.bearer[0].value, '{{request_token}}');
   assert.equal(template.values.find(x => x.key === 'api_key').type, 'secret');
@@ -207,5 +229,62 @@ for (const status of [202, 409]) {
     state.respond(status, status === 202 ? { job_id: 'another-job' } : { error: { job_id: 'another-job' } });
     assert.equal(state.failures.length, 1);
     assert.equal(state.env.get('result_id'), 'nsearch_synthetic');
+  });
+}
+
+for (const [recipe, , , , index] of specs) {
+  test('Response operation/cap and original-result recovery: ' + recipe, async () => {
+    const fixture = JSON.parse(await readFile(new URL('../examples/' + recipe + '/response.example.json', import.meta.url)));
+    for (const mutation of ['api', 'charge']) {
+      const state = invocation(index); state.ready(); state.execute(pre);
+      const wrong = structuredClone(fixture);
+      if (mutation === 'api') wrong.meta.api_name = 'another.api';
+      else wrong.meta.credits_charged = state.local.get('request_cap') + 1;
+      state.respond(200, wrong);
+      assert.equal(state.failures.length, 1);
+      assert.equal(state.env.get('result_id'), '');
+    }
+    const saved = invocation(3); saved.ready();
+    saved.env.set('result_id', fixture.meta.request_id.replace(/^asklear-/, ''));
+    saved.execute(pre); saved.respond(200, fixture);
+    assert.deepEqual(saved.failures, []);
+    assert.equal(saved.next, null);
+  });
+}
+
+test('Platform request slots retain each original identity independently', () => {
+  const env = new Map(template.values.map(x => [x.key, x.value]));
+  const retained = new Map();
+  for (const [, , slot, , index] of specs) {
+    const state = invocation(index, env); state.ready(); state.execute(pre);
+    retained.set(slot, [env.get(slot + '_key'), env.get(slot + '_binding')]);
+    for (const [name, [key, binding]] of retained) {
+      assert.equal(env.get(name + '_key'), key);
+      assert.equal(env.get(name + '_binding'), binding);
+    }
+  }
+  assert.equal(new Set([...retained.values()].map(x => x[0])).size, specs.length);
+});
+
+for (const [index, field, value] of [
+  [4, 'keyword', '📝'.repeat(101)],
+  [5, 'video_id', '../wrong'],
+  [8, 'username', '频道昵称'],
+  [8, 'keyword', '📝'.repeat(101)],
+  [8, 'raw', 'false'],
+  [8, 'cursor', 'x'.repeat(4097)],
+  [9, 'object_id', 'synthetic-doc-1'],
+  [9, 'object_id', 9000001],
+  [9, 'raw', 'false'],
+  [9, 'object_nonce_id', 'doc-id'],
+]) {
+  test('Platform-specific input is rejected before a credential is attached: ' + index + '/' + field, () => {
+    const state = invocation(index); state.ready();
+    const body = JSON.parse(state.pm.request.body.raw); body.input[field] = value;
+    state.pm.request.body.raw = JSON.stringify(body);
+    assert.throws(() => state.execute(pre));
+    assert.equal(state.skipped, true);
+    assert.equal(state.local.get('request_token'), '');
+    assert.equal(state.env.get('confirm_paid_request'), 'false');
   });
 }
