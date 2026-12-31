@@ -2,17 +2,17 @@
 
 [English](README.md) · [Cookbook](../README.zh-CN.md) · [API Key 与 OAuth](../quickstarts/oauth.zh-CN.md)
 
-最新：[2026-12-31 API Key 桌面搜索与详情验收](../docs/acceptance/postman-2026-12-31.md)。
+版本 **1.1.0**：四平台入门包。[验收及发布状态](../docs/acceptance/postman-social-2026-12-31.md)。
 
 无需登录即可浏览[公共工作区](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook)、
-[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-bc2c2631-7021-423f-8cc5-1edc0aa051c8)
-和[空白环境](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-4efc3f76-cce7-4edb-988a-c6de2b364301)。
+[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-61645ff6-e2d1-4e61-851a-0dcc1dd99a04)
+和[空白环境](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-5d231d5c-936a-4cbb-a7e6-eea2f24801ae)。
 可以先查看合成 Examples；真实凭证与响应保留在自己的私密工作区。
 
 将 [Collection v2.1 文件](kleardata.postman_collection.json) 和
 [空白环境模板](kleardata.postman_environment.example.json)导入支持 pm.execution.skipRequest
 的当前 Postman 客户端。入门包使用 API Key，仅连接 **KlearData 生产** https://api.kleardata.ai，
-覆盖一页搜索、人工选中笔记的详情、一页一级评论及原任务结果读取。文件不含账户凭证或真实响应；
+覆盖小红书、抖音、快手、视频号的搜索与详情，小红书一页一级评论及原任务结果读取。文件不含账户凭证或真实响应；
 Response Examples 为合成示例，不代表实时取数结果。
 
 ## 导入与配置
@@ -34,10 +34,16 @@ OAuth 继续使用[已有 Python / Node.js 授权指南](../quickstarts/oauth.zh
 | Search notes v2 | POST /v2/native/social/xhs/notes/search | query、page | 8 Credits |
 | Read note v2 | POST /v2/native/social/xhs/notes/detail | note_id | 8 Credits |
 | Read comments v1 | POST /v1/native/social/xhs/notes/comments | note_id | 8 Credits |
+| Search Douyin videos v1 | POST /v1/native/social/douyin/videos/search | keyword | 17 Credits |
+| Read Douyin video v1 | POST /v1/native/social/douyin/videos/detail | video_id | 8 Credits |
+| Search Kuaishou videos v1 | POST /v1/native/social/kuaishou/videos/search | keyword | 24 Credits |
+| Read Kuaishou video v2 | POST /v2/native/social/kuaishou/videos/detail | photo_id | 8 Credits |
+| Search within a WeChat Channel v1 | POST /v1/native/social/wechat-channels/videos/search | username、keyword | 17 Credits |
+| Read WeChat Channels video v1 | POST /v1/native/social/wechat-channels/videos/detail | object_id | 17 Credits |
 | Read original result | GET /v1/native/results/{query_id} | 环境中的 result_id | 不新增采购 |
 
-上限沿用 Cookbook 请求样例，不是固定报价或采购授权。入门流程最多三笔经单独确认的新逻辑请求，
-合计上限 **24 Credits**；发送前核对当前价格和账户权限。合法空页也可能收费，读取保存结果及
+上限沿用 Cookbook 请求样例，不是固定报价或采购授权。每行对应一笔单独确认的逻辑请求；
+只选择任务需要的请求，发送前核对当前价格和账户权限。合法空页也可能收费，读取保存结果及
 同键重放不构成新采购。
 
 每笔请求在 Body 中把 REPLACE_WITH_... 替换成字面的 JSON 字符串，核对 max_credits。
@@ -46,8 +52,14 @@ confirm_paid_request 设置为字符串 true，对这一笔请求点击 **Send**
 确认会立即重置为 false，本地输入无效时也会消耗本次确认；Runner 在执行一笔请求后也会停止。
 建议逐条 Send，不为付费 Collection 设置定时运行。
 
-先搜索，确认成功后人工选择真实笔记 ID，再分别填入详情和评论的正文。
-Collection 不自动选笔记、串行采购下一步、循环结果或分页；不要用 Examples 的合成 ID 真实采购。
+先选择平台并阅读对应[配方](../examples/README.zh-CN.md)。小红书搜索确认成功后，人工选择
+真实笔记 ID 填入详情与评论正文；抖音使用 video_id，快手 v2 使用文档支持的 photo_id 引用。
+ID 保持字符串。Collection 不自动选作品、串行采购、循环或分页，合成 Examples 不能用于真实采购。
+
+视频号搜索仅限**已知的指定视频号内**，需要准确的 v2_<hex>@finder 标识和不超过 100 个 Unicode
+字符的关键词。此 Postman 详情模板使用不超过 32 位的数字字符串 object_id，不能用搜索 doc_id 替代。
+需要独立确认作品引用；export/share 引用见[Python / Node.js 详情配方](../examples/wechat_channels/video_detail/README.zh-CN.md)，
+搜索结果本身可能不足以继续详情调用。
 
 首次确认发送时，只有原请求的键为空才会生成键；发送前保存键与完整正文、路由的绑定：
 
@@ -56,6 +68,12 @@ Collection 不自动选笔记、串行采购下一步、循环结果或分页；
 | 搜索 | search_key | search_binding |
 | 详情 | detail_key | detail_binding |
 | 评论 | comments_key | comments_binding |
+| 抖音搜索 | douyin_search_key | douyin_search_binding |
+| 抖音详情 | douyin_detail_key | douyin_detail_binding |
+| 快手搜索 | kuaishou_search_key | kuaishou_search_binding |
+| 快手详情 | kuaishou_detail_key | kuaishou_detail_binding |
+| 视频号搜索 | channels_search_key | channels_search_binding |
+| 视频号详情 | channels_detail_key | channels_detail_binding |
 
 这些值保留在私密环境中。再次确认并用相同正文、原键发送时，仍读取同一任务。
 已有绑定时，改正文、替换或清空原键都会被阻止。确实要提交已授权的新逻辑请求或新页面时，
@@ -80,6 +98,20 @@ Collection 不自动选笔记、串行采购下一步、循环结果或分页；
 单独授权续页时，仅复制已确认成功响应中的非空完整 meta.next_input，不猜测或拼造游标。
 每页显式发送，结果未知就停止后续操作。
 
+## 发布与更新
+
+1. 以仓库中的两个 JSON 为维护源，发布时递增 info.version，并在公共工作区 README 标明
+   来源 Git 提交与验收日期。
+2. 通过 Cookbook CI，检查凭证、键、绑定及真实响应；环境始终分发新的空白模板。
+3. 保持公共工作区 URL 稳定，用仓库文件更新 Collection 与环境。如果 Postman 导入为新资源，
+   先核验新链接，再更新指南及工作区 README；保留旧入口兼容已有链接，明确标出当前版本。
+4. 将公共 Collection Fork 到私密工作区，导入空白环境，检查 10 个请求、9 个合成 Examples、
+   20 个空白凭证/状态槽、生产域名及 confirm_paid_request=false。导入和 Fork 无需调用
+   KlearData API，验收时不启用付费发送。
+5. 未登录重新打开公开链接，将观察结果、剩余范围和来源版本/提交记录到带日期的验收回执。
+
+已有 Fork 可能保留旧版本。替换使用过的私密副本前，先保存完整响应、原键和绑定，确保原任务可恢复。
+
 ## 隐私、维护与验证
 
 API Key 只在校验通过后放入请求局部鉴权变量，不写入脚本或响应 Examples。
@@ -94,7 +126,8 @@ npm test 离线检查默认值、配方契约、原键重放、202/失败语义�
 详见[验收记录](../docs/acceptance/postman-2026-12-30.md)：初始检查使用模拟 HTTP，
 随后本机 Postman 桌面已在 KlearData 生产完成评论 v1、原键回放及原结果 GET 实测。
 [API Key 后续回执](../docs/acceptance/postman-2026-12-31.md)记录了桌面搜索/详情、各自原键重放，
-以及未登录浏览器对公共工作区、四个请求和空白环境的回读。网页端发送请求及在 Postman 内
-完成 OAuth 授权流程仍未验收。
+以及早期四请求版本的匿名回读。[四平台回执](../docs/acceptance/postman-social-2026-12-31.md)记录
+1.1.0 导入、个人私密工作区 Fork、空白环境配置，以及未登录访问 10 个请求和 9 个合成 Examples。
+网页端发送请求及在 Postman 内完成 OAuth 授权流程仍未验收。
 
 [搜索说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [详情说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [评论说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [常见问题](../docs/troubleshooting.zh-CN.md)

@@ -2,11 +2,11 @@
 
 [中文](README.zh-CN.md) · [Cookbook](../README.md) · [API Key and OAuth](../quickstarts/oauth.md)
 
-Latest: [2026-12-31 API Key desktop search/detail acceptance](../docs/acceptance/postman-2026-12-31.md).
+Package **1.1.0**: four-platform starter. [Acceptance and publication status](../docs/acceptance/postman-social-2026-12-31.md).
 
 Browse the [public workspace](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook),
-[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-bc2c2631-7021-423f-8cc5-1edc0aa051c8),
-and [blank environment](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-4efc3f76-cce7-4edb-988a-c6de2b364301)
+[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-61645ff6-e2d1-4e61-851a-0dcc1dd99a04),
+and [blank environment](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-5d231d5c-936a-4cbb-a7e6-eea2f24801ae)
 without signing in. Review the synthetic Examples first; keep live credentials
 and responses in your own private workspace.
 
@@ -14,9 +14,10 @@ Import the [Collection v2.1 file](kleardata.postman_collection.json) and
 [blank environment template](kleardata.postman_environment.example.json) into a
 current Postman client supporting `pm.execution.skipRequest`. This starter uses
 **KlearData production**, `https://api.kleardata.ai`, with an API Key. It covers
-one search page, one manually selected note, one top-level comments page, and
-reading an original saved result. No account credentials or real result data are
-included. The response Examples are synthetic, not responses from a live call.
+search/detail requests for Xiaohongshu, Douyin, Kuaishou and WeChat Channels,
+one Xiaohongshu top-level comments page, and original-result reads. No account
+credentials or real result data are included. The response Examples are synthetic,
+not responses from a live call.
 
 ## Import and configure
 
@@ -31,7 +32,7 @@ included. The response Examples are synthetic, not responses from a live call.
    initially. Review the synthetic response Examples without sending requests.
 
 For OAuth, follow the [existing Python/Node.js authorization guide](../quickstarts/oauth.md).
-This first Postman package documents API Key use; it does not run OAuth login,
+This Postman package documents API Key use; it does not run OAuth login,
 refresh a token or replace your existing connection automatically. The API-Key
 and OAuth permission, usage and billing differences remain in that guide.
 
@@ -42,12 +43,19 @@ and OAuth permission, usage and billing differences remain in that guide.
 | Search notes v2 | POST /v2/native/social/xhs/notes/search | query, page | 8 Credits |
 | Read note v2 | POST /v2/native/social/xhs/notes/detail | note_id | 8 Credits |
 | Read comments v1 | POST /v1/native/social/xhs/notes/comments | note_id | 8 Credits |
+| Search Douyin videos v1 | POST /v1/native/social/douyin/videos/search | keyword | 17 Credits |
+| Read Douyin video v1 | POST /v1/native/social/douyin/videos/detail | video_id | 8 Credits |
+| Search Kuaishou videos v1 | POST /v1/native/social/kuaishou/videos/search | keyword | 24 Credits |
+| Read Kuaishou video v2 | POST /v2/native/social/kuaishou/videos/detail | photo_id | 8 Credits |
+| Search within a WeChat Channel v1 | POST /v1/native/social/wechat-channels/videos/search | username, keyword | 17 Credits |
+| Read WeChat Channels video v1 | POST /v1/native/social/wechat-channels/videos/detail | object_id | 17 Credits |
 | Read original result | GET /v1/native/results/{query_id} | result_id in the environment | No new purchase |
 
 These caps match the Cookbook request examples, not a price promise or purchase
-permission. At most three newly authorized logical requests total **24 Credits**
-in this starter. Check current prices and account access before sending. A valid
-empty page can be charged. Saved reads and same-key replays are not new purchases.
+permission. Each row applies to one separately confirmed logical request.
+Choose only the requests needed for your task; check current prices and account
+access before sending. A valid empty page can be charged. Saved reads and
+same-key replays are not new purchases.
 
 For each paid request, open its Body, replace the `REPLACE_WITH_...` values with
 literal JSON strings, and review `max_credits`. Use the complete body: nested
@@ -57,10 +65,18 @@ private environment's `confirm_paid_request` to the string `true` and click
 local input. A runner also stops after an executed request; prefer individual
 Send operations and never schedule a paid collection run.
 
-Search first. After confirmed success, manually choose one real note ID from
-that search and place it in both the detail and comments bodies. The Collection
-does not select a note, fetch the next step, loop through results or paginate.
-Do not use synthetic IDs from response Examples for live purchases.
+Choose the platform and read its existing [recipe](../examples/README.md).
+For Xiaohongshu, select a real note ID from confirmed search results for detail
+and comments. Douyin uses video_id; Kuaishou v2 accepts its documented photo_id
+reference. Keep IDs as strings. The Collection does not select an item, chain
+purchases, loop or paginate; synthetic Examples never qualify a live request.
+
+WeChat Channels searches **within an already known Channel**, using its exact
+v2_<hex>@finder username and a keyword of at most 100 Unicode characters.
+This Postman detail template supports a numeric-string object_id of up to 32
+digits. A search doc_id cannot replace it. Use an independently confirmed object
+reference, or follow the [Python/Node.js detail recipe](../examples/wechat_channels/video_detail/)
+for export/share references; a search result alone may not qualify a detail call.
 
 A first approved send generates an idempotency key only if the request's slot
 is empty. Before sending it records that key and the exact body/route together:
@@ -70,6 +86,12 @@ is empty. Before sending it records that key and the exact body/route together:
 | Search | search_key | search_binding |
 | Detail | detail_key | detail_binding |
 | Comments | comments_key | comments_binding |
+| Douyin search | douyin_search_key | douyin_search_binding |
+| Douyin detail | douyin_detail_key | douyin_detail_binding |
+| Kuaishou search | kuaishou_search_key | kuaishou_search_binding |
+| Kuaishou detail | kuaishou_detail_key | kuaishou_detail_binding |
+| Channels search | channels_search_key | channels_search_binding |
+| Channels detail | channels_detail_key | channels_detail_binding |
 
 Retain these private values. Replaying with the original input, key and a new
 one-shot confirmation preserves the same task. Editing the body or replacing or
@@ -105,6 +127,26 @@ Only use a nonempty, complete `meta.next_input` from confirmed success for a
 separately authorized next page. Do not invent or splice cursors. This starter
 sends each page explicitly and stops on unconfirmed results.
 
+## Publish and update
+
+1. Maintain the two JSON files here, increment info.version for a package release,
+   and record the source Git commit and acceptance date in the public workspace README.
+2. Pass Cookbook CI and review all credentials, keys, bindings and real-response
+   data before distribution. Always distribute the fresh blank environment.
+3. Keep the public workspace URL stable. Update its Collection/environment from
+   the repository files. If Postman imports a new asset, verify its links before
+   updating this guide and the workspace README; retain the older entry for
+   existing links and identify the current package clearly.
+4. Fork the public Collection into a private workspace, import the blank environment,
+   and check 10 requests, 9 synthetic Examples, 20 empty credential/state slots,
+   the production origin and confirm_paid_request=false. Importing/forking needs
+   no KlearData request; do not enable a paid send for this check.
+5. Reopen the public links while signed out. Record observed results and remaining
+   gaps in a dated acceptance receipt, including source version/commit.
+
+Existing forks can retain an older package. Before replacing a used private copy,
+save its full responses and original keys/bindings so pending tasks remain recoverable.
+
 ## Privacy, source and validation
 
 The API Key is copied into request-local auth only after validation and is not
@@ -127,7 +169,9 @@ The initial checks used synthetic HTTP. The same record now also documents a
 local Postman desktop comments-v1 call, original-key replay and saved-result GET
 in KlearData production. The [API Key follow-up](../docs/acceptance/postman-2026-12-31.md)
 records desktop search/detail, their original-key replays, and signed-out browser
-readback of the public workspace, four requests and blank environment. Sending
+readback of the earlier four-request starter. The [four-platform receipt](../docs/acceptance/postman-social-2026-12-31.md)
+records package 1.1.0 import, a Personal Workspace Fork, blank environment setup,
+and signed-out access to all 10 requests and 9 synthetic Examples. Sending
 requests from the web app and completing OAuth inside Postman remain untested.
 
 [Search reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [Detail reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [Comments reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [Troubleshooting](../docs/troubleshooting.md)
