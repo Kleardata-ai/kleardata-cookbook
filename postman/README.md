@@ -6,6 +6,7 @@ Package **1.1.1**: four-platform starter with label-independent native result re
 The public Collection has been replaced from the repository JSON; use the updated link below.
 The blank environment remains at 1.1.0 because its configuration is unchanged.
 [Acceptance and publication status](../docs/acceptance/postman-social-2026-12-31.md).
+[1.1.1 publication check](../docs/acceptance/postman-maintenance-2026-12-31.md).
 
 Browse the [public workspace](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook),
 [Collection](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook/collection/1965505-24e45114-aa6a-4dd3-82f9-032a432682d9),

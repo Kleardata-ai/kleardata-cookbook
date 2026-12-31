@@ -6,6 +6,7 @@
 公共 Collection 已从仓库 JSON 替换，请使用下方更新后的链接；
 空白环境配置未变，仍为 1.1.0。
 [验收及发布状态](../docs/acceptance/postman-social-2026-12-31.md)。
+[1.1.1 发布核验](../docs/acceptance/postman-maintenance-2026-12-31.md)。
 
 无需登录即可浏览[公共工作区](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook)、
 [Collection](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook/collection/1965505-24e45114-aa6a-4dd3-82f9-032a432682d9)
