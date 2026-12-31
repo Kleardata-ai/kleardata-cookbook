@@ -5,8 +5,8 @@
 版本 **1.1.0**：四平台入门包。[验收及发布状态](../docs/acceptance/postman-social-2026-12-31.md)。
 
 无需登录即可浏览[公共工作区](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook)、
-[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-bc2c2631-7021-423f-8cc5-1edc0aa051c8)
-和[空白环境](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-4efc3f76-cce7-4edb-988a-c6de2b364301)。
+[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-61645ff6-e2d1-4e61-851a-0dcc1dd99a04)
+和[空白环境](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-5d231d5c-936a-4cbb-a7e6-eea2f24801ae)。
 可以先查看合成 Examples；真实凭证与响应保留在自己的私密工作区。
 
 将 [Collection v2.1 文件](kleardata.postman_collection.json) 和
@@ -126,7 +126,8 @@ npm test 离线检查默认值、配方契约、原键重放、202/失败语义�
 详见[验收记录](../docs/acceptance/postman-2026-12-30.md)：初始检查使用模拟 HTTP，
 随后本机 Postman 桌面已在 KlearData 生产完成评论 v1、原键回放及原结果 GET 实测。
 [API Key 后续回执](../docs/acceptance/postman-2026-12-31.md)记录了桌面搜索/详情、各自原键重放，
-以及未登录浏览器对公共工作区、四个请求和空白环境的回读。网页端发送请求及在 Postman 内
-完成 OAuth 授权流程仍未验收。
+以及早期四请求版本的匿名回读。[四平台回执](../docs/acceptance/postman-social-2026-12-31.md)记录
+1.1.0 导入、个人私密工作区 Fork、空白环境配置，以及未登录访问 10 个请求和 9 个合成 Examples。
+网页端发送请求及在 Postman 内完成 OAuth 授权流程仍未验收。
 
 [搜索说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [详情说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [评论说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [常见问题](../docs/troubleshooting.zh-CN.md)
