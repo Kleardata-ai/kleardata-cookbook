@@ -47,11 +47,11 @@ REQUEST_KEY="$(node --input-type=module -e 'import { randomUUID } from "node:cry
 
 202 时保留原 job_id、status_url 和等待提示，先读原结果，不直接进入详情、重新搜索或切版本。
 这两个能力保存结果都通过 GET /v1/native/results/{query_id} 读取。
-成功展示 ID 有 asklear- 字面前缀时只去掉该前缀，pending job_id 已为原始 ID。
+使用原 `job_id`；成功响应的 `meta.request_id` 若带展示标签，保留从 `nsearch_` 开始的
+完整原生 ID，只省略前面的标签。保存的完整响应保持原样。
 
 ```sh
-RESULT_ID='<原业务请求标识>'
-RESULT_ID="${RESULT_ID#asklear-}"
+RESULT_ID='<原始 nsearch_ 任务 ID>'
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 curl --silent --show-error --fail-with-body --max-time 30 \
   "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \

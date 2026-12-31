@@ -2,7 +2,7 @@
 
 [English](cli.md) · [Cookbook](../README.zh-CN.md)
 
-用终端发现能力、管理任务，无需先配置 MCP。KlearData 的命令名仍为 `asklear`。
+用终端发现能力、管理任务，无需先配置 MCP。
 
 ## 安装当前服务发布的客户端
 
@@ -11,24 +11,18 @@ SHA-256，校验后按指南安装。Cookbook 不另行钉一套客户端版本�
 
 ## 检查连接
 
-安装后，以下命令显式选择 **KlearData 生产**，通过隐藏提示输入 API Key：
+使用安装版本的正式指南所列命令名及配置方式；本仓库不分发或重命名该客户端。
 
-```sh
-export ASKLEAR_BASE_URL='https://api.kleardata.ai'
-asklear --version
-asklear --help
-asklear login --auth api-key --base-url "$ASKLEAR_BASE_URL"
-asklear auth status --json
-asklear discover --json
-```
+1. 检查安装版本与内置帮助。
+2. 显式选择 **KlearData 生产** `https://api.kleardata.ai`，通过客户端的隐藏提示输入
+   API Key，或使用其文档说明的 OAuth 流程。
+3. 先检查鉴权状态、发现当前账号能力，再提交业务任务。
 
-在隐藏提示中输入自己的 KlearData Key。`auth status` 检查连接，`discover` 查看当前账号能力，
-以上命令不提交付费数据任务。也可按正式指南选择客户端原生 OAuth；已注入的
-`ASKLEAR_API_KEY` 优先于保存的登录状态。
+凭证保留在客户端的私密存储中。其配置与本仓库 REST 配方使用的 `KLEARDATA_` 变量独立。
 
 ## 继续具体任务
 
-提交前阅读 `asklear run --help` 与发现返回的输入 schema。
+提交前阅读已安装客户端的任务帮助与发现返回的输入 schema。
 REST 配方中的能力不自动等于 CLI Task 能力，使用发现实际返回的标识。
 恢复时保留原幂等键和任务引用；换键不能证明未知执行未发生。
 

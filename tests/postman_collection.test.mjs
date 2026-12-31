@@ -140,7 +140,7 @@ test('An unsupported runtime cannot obtain the private credential', () => {
   assert.equal(state.local.get('request_token'), '');
 });
 
-for (const id of ['', '../trap', 'job?token=secret', 'asklear-nsearch_synthetic/extra']) {
+for (const id of ['', '../trap', 'job?token=secret', 'display-nsearch_synthetic/extra']) {
   test('Saved-result GET rejects malformed identity: ' + id, () => {
     const state = invocation(3); state.ready(); state.env.set('result_id', id);
     assert.throws(() => state.execute(pre));
@@ -156,13 +156,28 @@ test('GET needs no paid approval and retains the exact original result identity'
   assert.equal(state.local.get('result_id'), 'nsearch_synthetic');
 });
 
+for (const requestId of ['nsearch_synthetic', 'display-nsearch_synthetic', 'synthetic-opaque-id']) {
+  test('Native result recovery is independent of display-label text: ' + requestId, () => {
+    const expected = requestId === 'display-nsearch_synthetic' ? 'nsearch_synthetic' : requestId;
+    const payload = { data: [], meta: { api_name: 'social.xhs.note.search.v2', credits_charged: 8, request_id: requestId } };
+    const paid = invocation(); paid.ready(); paid.execute(pre); paid.respond(200, payload);
+    assert.deepEqual(paid.failures, []);
+    assert.equal(paid.env.get('result_id'), expected);
+    const saved = invocation(3); saved.ready(); saved.env.set('result_id', expected);
+    saved.execute(pre); saved.respond(200, payload);
+    assert.deepEqual(saved.failures, []);
+    assert.equal(saved.env.get('result_id'), expected);
+    assert.equal(saved.next, null);
+  });
+}
+
 for (const [recipe, , , , index] of specs) {
   test('Confirmed envelope saves original ID and accepts an explicit empty business page: ' + recipe, async () => {
     const state = invocation(index); state.ready(); state.execute(pre);
     const fixture = JSON.parse(await readFile(new URL(`../examples/${recipe}/response.example.json`, import.meta.url)));
     fixture.data = []; state.respond(200, fixture);
     assert.deepEqual(state.failures, []);
-    assert.equal(state.env.get('result_id'), fixture.meta.request_id.replace(/^asklear-/, ''));
+    assert.equal(state.env.get('result_id'), fixture.meta.request_id);
     assert.equal(state.env.get('confirm_paid_request'), 'false');
   });
 }
@@ -170,7 +185,7 @@ for (const [recipe, , , , index] of specs) {
 for (const mutation of ['api', 'charge', 'boolean-charge', 'missing-data', 'identity', 'invalid-json']) {
   test('Unverified response does not save a misleading result identity: ' + mutation, () => {
     const state = invocation(); state.ready(); state.execute(pre);
-    const payload = { data: [], meta: { api_name: 'social.xhs.note.search.v2', credits_charged: 8, request_id: 'asklear-nsearch_synthetic' } };
+    const payload = { data: [], meta: { api_name: 'social.xhs.note.search.v2', credits_charged: 8, request_id: 'nsearch_synthetic' } };
     if (mutation === 'api') payload.meta.api_name = 'another.api';
     if (mutation === 'charge') payload.meta.credits_charged = 9;
     if (mutation === 'boolean-charge') payload.meta.credits_charged = true;
@@ -196,14 +211,14 @@ test('Pending and terminal failures preserve the original job without automatic 
 
 test('Saved result must match the requested identity', () => {
   const state = invocation(3); state.ready(); state.execute(pre);
-  state.respond(200, { data: [], meta: { api_name: 'social.xhs.note.comments', credits_charged: 8, request_id: 'asklear-another-job' } });
+  state.respond(200, { data: [], meta: { api_name: 'social.xhs.note.comments', credits_charged: 8, request_id: 'synthetic-another-job' } });
   assert.equal(state.failures.length, 1);
   assert.equal(state.env.get('result_id'), 'nsearch_synthetic');
 });
 
 test('Import defaults contain no credentials and scripts make no extra calls', () => {
   assert.equal(collection.item.length, 10);
-  assert.equal(collection.info.version, '1.1.0');
+  assert.equal(collection.info.version, '1.1.1');
   assert.equal(collection.protocolProfileBehavior.followRedirects, false);
   assert.equal(collection.auth.bearer[0].value, '{{request_token}}');
   assert.equal(template.values.find(x => x.key === 'api_key').type, 'secret');
@@ -245,7 +260,7 @@ for (const [recipe, , , , index] of specs) {
       assert.equal(state.env.get('result_id'), '');
     }
     const saved = invocation(3); saved.ready();
-    saved.env.set('result_id', fixture.meta.request_id.replace(/^asklear-/, ''));
+    saved.env.set('result_id', fixture.meta.request_id);
     saved.execute(pre); saved.respond(200, fixture);
     assert.deepEqual(saved.failures, []);
     assert.equal(saved.next, null);

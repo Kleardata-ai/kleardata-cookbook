@@ -52,12 +52,12 @@ pages can be charged. A successful envelope does not verify every business field
 On 202, retain the original `job_id`, `status_url` and waiting instructions. Read
 the original result; do not start detail, buy another search, or silently switch
 versions. Result reads use `GET /v1/native/results/{query_id}` for these operations.
-For a successful display ID with the literal `asklear-` prefix, remove exactly
-that prefix before building the result URL; pending job_id is already the raw ID.
+Use the original `job_id`. In a successful `meta.request_id`, keep the complete
+native ID starting at `nsearch_` and omit any preceding display label. Preserve
+the full response unchanged.
 
 ```sh
-RESULT_ID='<original business request ID>'
-RESULT_ID="${RESULT_ID#asklear-}"
+RESULT_ID='<original raw nsearch_ job ID>'
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 curl --silent --show-error --fail-with-body --max-time 30 \
   "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \

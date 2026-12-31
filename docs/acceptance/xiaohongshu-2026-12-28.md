@@ -35,10 +35,10 @@ price promise for another account or date. Existing quotes and current prices go
 ## Recovery correction / 恢复读取修正
 
 The result-read route remains `/v1/native/results/{query_id}` for all three operations.
-Successful `meta.request_id` currently has the presentation form `asklear-<query_id>`;
-remove exactly that literal prefix when building the URL. A pending `job_id` already
-contains the raw business ID. Keeping the original response ID intact in saved JSON
-and CSV preserves traceability.
+Successful `meta.request_id` includes a display label before the native `nsearch_`
+ID; omit the label and retain the complete native ID when building the URL.
+A pending `job_id` already contains the raw business ID. Keeping the original
+response ID intact in saved JSON and CSV preserves traceability.
 
 A GET using the prefixed display ID returned 404. A GET using the corresponding raw
 ID returned 200 with identical data and metadata. This distinction is reflected in

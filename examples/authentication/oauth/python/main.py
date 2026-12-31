@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import secrets
 import sys
 import tempfile
@@ -50,6 +51,22 @@ def request(
     )
     response.raise_for_status()
     return response.json()
+
+
+def authorization_scope() -> str:
+    """Read the service's single published scope without guessing permissions."""
+    metadata = request("/.well-known/oauth-authorization-server")
+    scopes = metadata.get("scopes_supported") if isinstance(metadata, dict) else None
+    if (
+        not isinstance(scopes, list)
+        or len(scopes) != 1
+        or not isinstance(scopes[0], str)
+        or not re.fullmatch(r"[\x21\x23-\x5b\x5d-\x7e]+", scopes[0])
+    ):
+        raise ValueError(
+            "Review the service's published OAuth scopes before authorizing"
+        )
+    return scopes[0]
 
 
 def save_token(client_id: str, data: Mapping[str, Any]) -> dict[str, Any]:
@@ -114,6 +131,7 @@ def callback_result(path: str, state: str) -> dict[str, str | bool] | None:
 
 def login() -> dict[str, Any]:
     """Register a public PKCE client and complete one browser authorization."""
+    scope = authorization_scope()
     state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(64)
     challenge = (
         base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
@@ -154,7 +172,7 @@ def login() -> dict[str, Any]:
                 "grant_types": ["authorization_code", "refresh_token"],
                 "response_types": ["code"],
                 "token_endpoint_auth_method": "none",
-                "scope": "use_asklear",
+                "scope": scope,
             },
         )["client_id"]
         url = (
@@ -165,7 +183,7 @@ def login() -> dict[str, Any]:
                     "response_type": "code",
                     "client_id": client_id,
                     "redirect_uri": redirect_uri,
-                    "scope": "use_asklear",
+                    "scope": scope,
                     "resource": BASE + "/mcp",
                     "state": state,
                     "code_challenge": challenge,

@@ -62,20 +62,18 @@ The scripts check transport metadata, not the completeness of all business data.
 
 For HTTP 202, keep the original `job_id` and `status_url`. Follow the returned waiting
 instructions; do not submit the next workflow step while the result is unresolved.
-Saved reads use `GET /v1/native/results/{query_id}`. Use the original `job_id` or
-successful `meta.request_id`. Success IDs currently use `asklear-<query_id>`;
-remove exactly that display prefix before building the result URL. Pending `job_id`
-values are already raw IDs. Encode the resulting ID with one runtime:
+Saved reads use `GET /v1/native/results/{query_id}`. Use the original `job_id`.
+In a successful `meta.request_id`, keep the complete native ID starting at
+`nsearch_` and omit any preceding display label. Preserve the full response
+unchanged. Encode the raw ID with one runtime:
 
 ```sh
-RESULT_ID='<original business request ID>'
-RESULT_ID="${RESULT_ID#asklear-}"
+RESULT_ID='<original raw nsearch_ job ID>'
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 ```
 
 ```sh
-RESULT_ID='<original business request ID>'
-RESULT_ID="${RESULT_ID#asklear-}"
+RESULT_ID='<original raw nsearch_ job ID>'
 RESULT_PATH="$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$RESULT_ID")"
 ```
 

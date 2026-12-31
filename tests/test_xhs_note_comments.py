@@ -88,7 +88,7 @@ def test_pending_rejection_and_redirect_are_not_success_or_retried(
     invocation, transport, capsys, status, expected
 ):
     replies, requests = transport
-    payload = {"error": {"code": "synthetic-error"}, "job_id": "asklear-synthetic"}
+    payload = {"error": {"code": "synthetic-error"}, "job_id": "synthetic-job"}
     replies.append(
         httpx.Response(
             status,

@@ -14,6 +14,49 @@ from examples.authentication.oauth.python import main as oauth
 
 
 @pytest.mark.parametrize(
+    "metadata",
+    [
+        {"scopes_supported": ["account:read"]},
+        None,
+        [],
+        {},
+        {"scopes_supported": "account:read"},
+        {"scopes_supported": []},
+        {"scopes_supported": ["read", "write"]},
+        {"scopes_supported": [None]},
+        {"scopes_supported": [""]},
+        {"scopes_supported": ["read write"]},
+        {"scopes_supported": ["read\n"]},
+        {"scopes_supported": ['read"']},
+        {"scopes_supported": ["read\\"]},
+    ],
+)
+def test_scope_discovery_uses_only_one_published_permission(monkeypatch, metadata):
+    calls = []
+
+    def request(method, url, **kwargs):
+        calls.append((method, url))
+        assert kwargs["follow_redirects"] is False
+        assert "Authorization" not in kwargs["headers"]
+        return httpx.Response(
+            200, request=httpx.Request(method, url), content=json.dumps(metadata)
+        )
+
+    monkeypatch.setattr(oauth.httpx, "request", request)
+    if metadata == {"scopes_supported": ["account:read"]}:
+        assert oauth.authorization_scope() == "account:read"
+    else:
+        with pytest.raises(ValueError):
+            oauth.authorization_scope()
+    assert calls == [
+        (
+            "GET",
+            credentials.PRODUCTION_ORIGIN + "/.well-known/oauth-authorization-server",
+        )
+    ]
+
+
+@pytest.mark.parametrize(
     "path,expected",
     [
         ("/callback?state=s&code=c", {"code": "c", "error": False}),

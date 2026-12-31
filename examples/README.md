@@ -54,15 +54,15 @@ or charge happened. Follow the returned error code, hint, next action and waitin
 evidence. A terminal failure replays its original outcome; a new key is not an
 automatic retry permission.
 
-These recipes read saved results with `GET /v1/native/results/{query_id}`. When a
-successful display ID has the literal `asklear-` prefix, remove that one prefix;
-pending job_id already contains the raw ID. A saved read does not purchase data
-again. The following example writes to an ignored local result file; choose a
+These recipes read saved results with `GET /v1/native/results/{query_id}`. Use the
+original `job_id`. In a successful `meta.request_id`, a display label may precede
+the native `nsearch_` ID: keep the complete ID starting at `nsearch_` and omit only
+that label. Preserve the full response unchanged. A saved read does not purchase
+data again. The following example writes to an ignored local result file; choose a
 new output name before replacing useful data.
 
 ```sh
-RESULT_ID='<original business request ID>'
-RESULT_ID="${RESULT_ID#asklear-}"
+RESULT_ID='<original raw nsearch_ job ID>'
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 curl --silent --show-error --fail-with-body --max-time 30 \
   "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \
