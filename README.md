@@ -79,6 +79,13 @@ live API requests require credentials and a separately reviewed Credits budget.
 | Connect an AI assistant | [MCP quickstart](quickstarts/mcp.md) |
 | Use terminal commands | [CLI quickstart](quickstarts/cli.md) |
 
+![Postman public Collection viewed while signed out, showing all 10 requests across four platforms and a saved synthetic Xiaohongshu search response with no environment selected.](assets/screenshots/postman-starter.png)
+
+Explore the [Postman starter](postman/README.md) without writing code. This signed-out
+view shows the four-platform request list and a saved synthetic Example. The displayed
+status and Credits are sample values; no API request was sent for this screenshot.
+[View full-size](assets/screenshots/postman-starter.png).
+
 ## Choose authentication
 
 | Method | Use it for | Credential setup |
