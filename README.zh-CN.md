@@ -1,11 +1,34 @@
-# KlearData Cookbook
+<p align="center">
+  <a href="https://kleardata.ai/"><img src="assets/kleardata-icon.svg" alt="KlearData" width="72" height="72"></a>
+</p>
 
-<p align="center"><img src="assets/kleardata-icon.svg" alt="KlearData" width="64" height="64"></p>
+<h1 align="center">KlearData Cookbook</h1>
 
-[English](README.md) · [接口文档](https://docs.kleardata.ai/) · [控制台](https://dashboard.kleardata.ai/)
+<p align="center"><strong>面向应用和 AI Agent 的平台数据。</strong></p>
 
-用 KlearData 完成具体数据任务的可运行配方。从一次有明确预算的调用开始，
-保存完整结果，再继续处理或分析。
+<p align="center">
+  <a href="https://github.com/Kleardata-ai/kleardata-cookbook/actions/workflows/ci.yml"><img src="https://github.com/Kleardata-ai/kleardata-cookbook/actions/workflows/ci.yml/badge.svg?branch=main" alt="Cookbook CI"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12 or newer"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js 22 or newer"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16212A" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="https://kleardata.ai/zh">官网</a> ·
+  <a href="https://docs.kleardata.ai/zh/api">API 文档</a> ·
+  <a href="https://docs.kleardata.ai/zh/agent">Agent 指南</a> ·
+  <a href="https://dashboard.kleardata.ai/">控制台</a> ·
+  <a href="postman/README.zh-CN.md">Postman</a>
+</p>
+
+[KlearData](https://kleardata.ai/zh) 为应用、Agent 与研究团队提供可查询、可验证的平台数据。
+可以通过 API 接入应用、报表与自动化工作流，通过 MCP 连接自己的 Agent，或在终端使用 CLI。
+
+本 Cookbook 将这些接入方式整理为预算有界、可以运行的示例。目前配方覆盖
+**小红书、抖音、快手和视频号**，提供 Python、Node.js 与 cURL 用法，以及
+API Key / OAuth 鉴权、Postman 请求、CSV 导出与分析材料准备。
+产品更广泛的电商、社媒及公开网页覆盖见[官网数据目录](https://kleardata.ai/data)。
 
 ## 5 分钟试跑，无需 API Key
 
@@ -24,6 +47,16 @@ printf '%s\n' "$DEMO_DIR/results"
 打印的目录中有 videos.csv（**4 行快照、3 个独立作品**）和 analysis-input.json。
 选中详情是同一作品的另一份快照。每次试跑使用新的临时目录，详见
 [无 Key 快速开始](quickstarts/offline.zh-CN.md)的环境准备、预期覆盖和后续步骤。
+
+## 先选一个场景
+
+| 我想完成什么 | 推荐配方 | 得到什么 |
+| --- | --- | --- |
+| 准备短视频内容研究 | [抖音关键词→作品→详情](examples/douyin/keyword_to_video/README.zh-CN.md) | 作品快照 CSV 与可引用的分析材料 |
+| 从评论中整理消费者需求 | [已保存评论→洞察](examples/xiaohongshu/comments_to_insights/README.zh-CN.md) | 覆盖范围说明与中英文分析提示词 |
+| 不写代码浏览四平台请求 | [Postman 入门包](postman/README.zh-CN.md) | 10 个请求、合成 Examples 与空白环境 |
+
+各配方均标明验收范围。离线演示使用合成数据；真实 API 调用需要凭证，并单独核对 Credits 预算。
 
 ## 第一次使用
 
@@ -97,6 +130,22 @@ Node.js；Java 按明确需求增加。cURL 保留在配方说明中。
 [常见问题与恢复索引](docs/troubleshooting.zh-CN.md)。仍有问题时，按
 [反馈模板创建 Issue](https://github.com/Kleardata-ai/kleardata-cookbook/issues/new?template=cookbook_issue.md)，
 提供版本、最小复现与脱敏错误。
+
+## 官方资源与支持
+
+| 资源 | 适合查询什么 |
+| --- | --- |
+| [数据目录](https://kleardata.ai/data) | 数据源覆盖、数据对象与当前边界 |
+| [API 产品](https://kleardata.ai/products/api) · [API 开发文档](https://docs.kleardata.ai/zh/api) | 应用、报表与自动化工作流接入 |
+| [MCP / CLI 产品](https://kleardata.ai/products/mcp-cli) · [Agent 指南](https://docs.kleardata.ai/zh/agent) | Agent 配置、授权与工具使用 |
+| [研究案例](https://kleardata.ai/research) · [使用教程](https://kleardata.ai/blog) | 已发布研究、证据与数据分析方法 |
+| [价格](https://kleardata.ai/pricing) · [控制台](https://dashboard.kleardata.ai/) | 当前方案、访问权限与账户设置 |
+| [Discord 社区](https://discord.gg/Dh9dtecpYE) · [support@kleardata.ai](mailto:support@kleardata.ai) | 产品问题与账户支持 |
+
+希望先了解数据如何支持研究，可以阅读官网的
+[新品机会研究案例](https://kleardata.ai/research/market-research-new-product-development)。
+产品介绍与资源链接依据[官网](https://kleardata.ai/zh)和[文档索引](https://docs.kleardata.ai/llms.txt)，
+核对日期为 **2026-12-31**；当前覆盖、价格与接入条件由官方页面持续维护。
 
 ## 开发与贡献
 
