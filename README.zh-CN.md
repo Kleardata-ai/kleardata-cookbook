@@ -30,11 +30,11 @@
 API Key / OAuth 鉴权、Postman 请求、CSV 导出与分析材料准备。
 产品更广泛的电商、社媒及公开网页覆盖见[官网数据目录](https://kleardata.ai/data)。
 
-![抖音离线示例输出预览（合成数据）：3 个独立作品、4 行搜索及详情快照，展示 videos.csv、Python 运行摘要与 analysis-input.json 节选。](assets/screenshots/douyin-offline-demo.png)
+![抖音离线示例输出预览（合成数据）：3 个独立作品、4 行搜索及详情快照，展示 videos.csv、Python 运行摘要与 analysis-input.json 节选。](assets/screenshots/douyin-offline-demo.zh-CN.png)
 
 使用合成文件实际运行[离线示例](quickstarts/offline.zh-CN.md)后的输出预览：
 **3 个独立作品、4 行快照**，生成 CSV 与分析材料；未调用 API，不消耗 Credits。
-运行下方命令即可复现文件。[查看原图](assets/screenshots/douyin-offline-demo.png)。
+运行下方命令即可复现文件。[查看原图](assets/screenshots/douyin-offline-demo.zh-CN.png)。
 
 ## 5 分钟试跑，无需 API Key
 
