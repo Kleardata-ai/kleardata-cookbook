@@ -2,6 +2,14 @@
 
 [中文](README.zh-CN.md) · [Cookbook](../README.md) · [API Key and OAuth](../quickstarts/oauth.md)
 
+Latest: [2026-12-31 API Key desktop search/detail acceptance](../docs/acceptance/postman-2026-12-31.md).
+
+Browse the [public workspace](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook),
+[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-bc2c2631-7021-423f-8cc5-1edc0aa051c8),
+and [blank environment](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-4efc3f76-cce7-4edb-988a-c6de2b364301)
+without signing in. Review the synthetic Examples first; keep live credentials
+and responses in your own private workspace.
+
 Import the [Collection v2.1 file](kleardata.postman_collection.json) and
 [blank environment template](kleardata.postman_environment.example.json) into a
 current Postman client supporting `pm.execution.skipRequest`. This starter uses
@@ -105,10 +113,10 @@ inputs and keys, so a used environment can still contain private material. Never
 commit or publish an environment populated during use; start from the blank
 tracked template when distributing the package.
 
-GitHub's `postman/` directory is the maintained source. A public Postman workspace
-can publish these files after import verification and credential review; avoid
-independently editing another copy. Public-workspace publication is not part of
-this commit.
+GitHub's `postman/` directory is the maintained source. The public workspace
+distributes the Collection and blank environment imported from these files.
+Update this source first, then refresh and verify the public copy; avoid
+independently maintaining two versions.
 
 `npm test` validates defaults, recipe consistency, original-key replay, pending
 and failure handling, credential/origin guards, and no extra scripted calls
@@ -117,7 +125,9 @@ schema/SDK and Postman Runtime with synthetic transport responses and external
 network disabled. See the [acceptance record](../docs/acceptance/postman-2026-12-30.md).
 The initial checks used synthetic HTTP. The same record now also documents a
 local Postman desktop comments-v1 call, original-key replay and saved-result GET
-in KlearData production. Search/detail GUI execution, a newly issued API Key,
-browser UI use and public-workspace publication remain untested.
+in KlearData production. The [API Key follow-up](../docs/acceptance/postman-2026-12-31.md)
+records desktop search/detail, their original-key replays, and signed-out browser
+readback of the public workspace, four requests and blank environment. Sending
+requests from the web app and completing OAuth inside Postman remain untested.
 
 [Search reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [Detail reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [Comments reference](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [Troubleshooting](../docs/troubleshooting.md)

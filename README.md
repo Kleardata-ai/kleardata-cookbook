@@ -32,7 +32,7 @@ for setup, expected coverage and the next step.
 | I want to… | Start with |
 | --- | --- |
 | Call KlearData from a program | [REST quickstart](quickstarts/rest.md) |
-| Import requests into Postman | [Postman starter](postman/README.md) |
+| Import requests into Postman | [Public workspace](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook) · [setup guide](postman/README.md) |
 | Connect an AI assistant | [MCP quickstart](quickstarts/mcp.md) |
 | Use terminal commands | [CLI quickstart](quickstarts/cli.md) |
 
