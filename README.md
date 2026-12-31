@@ -32,6 +32,13 @@ Python, Node.js and cURL, plus API Key / OAuth setup, Postman requests, CSV expo
 and analysis preparation. Explore the [official data catalog](https://kleardata.ai/data)
 for the product’s wider commerce, social and open-web coverage.
 
+![Douyin offline example output with synthetic data: 3 unique videos, 4 search/detail snapshot rows in videos.csv, the Python run summary, and an analysis-input.json excerpt.](assets/screenshots/douyin-offline-demo.png)
+
+Output preview from an actual [offline demo](quickstarts/offline.md) run using
+synthetic fixtures: **3 unique videos, 4 snapshot rows**, CSV and analysis input.
+No API call or Credits spent. The command below reproduces the files.
+[View full-size](assets/screenshots/douyin-offline-demo.png).
+
 ## Try it in 5 minutes — no API key
 
 Download the whole repository and run from its root with **Python 3.12+** in a
