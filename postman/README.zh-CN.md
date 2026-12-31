@@ -2,6 +2,13 @@
 
 [English](README.md) · [Cookbook](../README.zh-CN.md) · [API Key 与 OAuth](../quickstarts/oauth.zh-CN.md)
 
+最新：[2026-12-31 API Key 桌面搜索与详情验收](../docs/acceptance/postman-2026-12-31.md)。
+
+无需登录即可浏览[公共工作区](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook)、
+[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-bc2c2631-7021-423f-8cc5-1edc0aa051c8)
+和[空白环境](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-4efc3f76-cce7-4edb-988a-c6de2b364301)。
+可以先查看合成 Examples；真实凭证与响应保留在自己的私密工作区。
+
 将 [Collection v2.1 文件](kleardata.postman_collection.json) 和
 [空白环境模板](kleardata.postman_environment.example.json)导入支持 pm.execution.skipRequest
 的当前 Postman 客户端。入门包使用 API Key，仅连接 **KlearData 生产** https://api.kleardata.ai，
@@ -79,13 +86,15 @@ API Key 只在校验通过后放入请求局部鉴权变量，不写入脚本或
 绑定包含原查询/笔记输入及键，所以使用后的环境文件也可能包含私密材料。不要提交或公开使用后的导出环境，
 分发时始终从仓库中的空白模板开始。
 
-GitHub 的 postman/ 是维护源。导入验证并核对凭证后可从这些文件发布到 Postman 公共工作区，
-避免两边独立修改。本次提交没有发布公共工作区。
+GitHub 的 postman/ 是维护源，公共工作区分发从这些文件导入的 Collection 与空白环境。
+先修改仓库源文件，再更新并核验公开副本，避免两边独立维护不同版本。
 
 npm test 离线检查默认值、配方契约、原键重放、202/失败语义、鉴权/域名保护及无额外脚本调用。
 本地验收还使用官方 Schema、Collection SDK 和 Postman Runtime，模拟响应并禁止外部网络。
 详见[验收记录](../docs/acceptance/postman-2026-12-30.md)：初始检查使用模拟 HTTP，
 随后本机 Postman 桌面已在 KlearData 生产完成评论 v1、原键回放及原结果 GET 实测。
-搜索/详情 GUI、新建 API Key、网页界面及公共工作区发布仍未验收。
+[API Key 后续回执](../docs/acceptance/postman-2026-12-31.md)记录了桌面搜索/详情、各自原键重放，
+以及未登录浏览器对公共工作区、四个请求和空白环境的回读。网页端发送请求及在 Postman 内
+完成 OAuth 授权流程仍未验收。
 
 [搜索说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2) · [详情说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2) · [评论说明](https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments) · [常见问题](../docs/troubleshooting.zh-CN.md)

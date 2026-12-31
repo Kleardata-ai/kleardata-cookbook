@@ -30,7 +30,7 @@ printf '%s\n' "$DEMO_DIR/results"
 | 我想做什么 | 从这里开始 |
 | --- | --- |
 | 在程序中调用 API | [REST 快速开始](quickstarts/rest.zh-CN.md) |
-| 导入请求并在 Postman 调试 | [Postman 入门包](postman/README.zh-CN.md) |
+| 导入请求并在 Postman 调试 | [公共工作区](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook) · [配置指南](postman/README.zh-CN.md) |
 | 连接 AI 助手 | [MCP 快速开始](quickstarts/mcp.zh-CN.md) |
 | 在终端运行命令 | [CLI 快速开始](quickstarts/cli.zh-CN.md) |
 
