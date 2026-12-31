@@ -47,13 +47,13 @@ REQUEST_KEY="$(node --input-type=module -e 'import { randomUUID } from "node:cry
 超时不证明未执行或未扣费，按返回 code、hint、next_action 和等待证据处理。
 终态失败会重放原结果，不能因为换了键就自动重试。
 
-这些示例通过 GET /v1/native/results/{query_id} 读取保存结果。
-成功展示 ID 含 kleardata- 字面前缀时只去掉这一层，pending job_id 已为原 ID。
+这些示例通过 GET /v1/native/results/{query_id} 读取保存结果，使用原 `job_id`。
+成功响应的 `meta.request_id` 可能在原生 `nsearch_` ID 前附加展示标签：
+保留从 `nsearch_` 开始的完整 ID，只省略其前面的标签；保存的完整响应保持原样。
 保存结果读取不重复采购。下例写入被 Git 忽略的文件；已有有用内容时先更换输出名。
 
 ```sh
-RESULT_ID='<原业务请求标识>'
-RESULT_ID="${RESULT_ID#kleardata-}"
+RESULT_ID='<原始 nsearch_ 任务 ID>'
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 curl --silent --show-error --fail-with-body --max-time 30 \
   "$KLEARDATA_BASE_URL/v1/native/results/$RESULT_PATH" \

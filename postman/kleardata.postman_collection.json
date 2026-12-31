@@ -3,8 +3,8 @@
     "_postman_id": "db5229b2-7485-49c9-bf69-9e4e5dbfc45a",
     "name": "KlearData — Social media starter",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Package 1.1.0. KlearData production only: Xiaohongshu, Douyin, Kuaishou and WeChat Channels search/detail, Xiaohongshu top-level comments and original-result GET. API Key credentials stay private. Paid requests require one-shot confirm_paid_request=true and stop the runner after one item. No automatic retry, pagination, chaining or OAuth refresh. Set the client timeout to 130000 ms and keep redirects disabled. Use a current Postman client supporting pm.execution.skipRequest.\n\n视频号仅支持指定账号内搜索；此入门包的详情请求使用数字字符串 object_id，不能用搜索 doc_id 替代。所有 Examples 均为合成数据。配置及同步步骤：https://github.com/Kleardata-ai/kleardata-cookbook/tree/main/postman 。",
-    "version": "1.1.0"
+    "description": "Package 1.1.1. KlearData production only: Xiaohongshu, Douyin, Kuaishou and WeChat Channels search/detail, Xiaohongshu top-level comments and original-result GET. API Key credentials stay private. Paid requests require one-shot confirm_paid_request=true and stop the runner after one item. No automatic retry, pagination, chaining or OAuth refresh. Set the client timeout to 130000 ms and keep redirects disabled. Use a current Postman client supporting pm.execution.skipRequest.\n\n视频号仅支持指定账号内搜索；此入门包的详情请求使用数字字符串 object_id，不能用搜索 doc_id 替代。所有 Examples 均为合成数据。配置及同步步骤：https://github.com/Kleardata-ai/kleardata-cookbook/tree/main/postman 。",
+    "version": "1.1.1"
   },
   "auth": {
     "type": "bearer",
@@ -141,7 +141,7 @@
           "    return;",
           "  }",
           "  const meta = payload?.meta;",
-          "  const id = typeof meta?.request_id === 'string' ? meta.request_id.replace(/^kleardata-/, '') : '';",
+          "  const id = typeof meta?.request_id === 'string' ? meta.request_id.replace(/^[A-Za-z0-9]+-(nsearch_[A-Za-z0-9_-]+)$/, '$1') : '';",
           "  const valid = payload && typeof payload === 'object' && !Array.isArray(payload) && !payload.error",
           "    && Object.hasOwn(payload, 'data') && meta && typeof meta === 'object' && !Array.isArray(meta)",
           "    && validId(id) && Number.isSafeInteger(meta.credits_charged) && meta.credits_charged >= 0",
@@ -257,7 +257,7 @@
             }
           ],
           "cookie": [],
-          "body": "{\n  \"data\": {\n    \"data\": {\n      \"items\": [\n        {\n          \"model_type\": \"note\",\n          \"note\": {\n            \"id\": \"synthetic-note-1\",\n            \"title\": \"合成笔记标题\",\n            \"desc\": \"合成笔记摘要\",\n            \"user\": {\n              \"nickname\": \"合成作者\",\n              \"userid\": \"synthetic-author-1\"\n            }\n          }\n        }\n      ]\n    },\n    \"meta\": {}\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.search.v2\",\n    \"request_id\": \"kleardata-nsearch_synthetic_search\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+          "body": "{\n  \"data\": {\n    \"data\": {\n      \"items\": [\n        {\n          \"model_type\": \"note\",\n          \"note\": {\n            \"id\": \"synthetic-note-1\",\n            \"title\": \"合成笔记标题\",\n            \"desc\": \"合成笔记摘要\",\n            \"user\": {\n              \"nickname\": \"合成作者\",\n              \"userid\": \"synthetic-author-1\"\n            }\n          }\n        }\n      ]\n    },\n    \"meta\": {}\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.search.v2\",\n    \"request_id\": \"nsearch_synthetic_search\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
         }
       ]
     },
@@ -358,7 +358,7 @@
             }
           ],
           "cookie": [],
-          "body": "{\n  \"data\": {\n    \"data\": [\n      {\n        \"note_list\": [\n          {\n            \"id\": \"synthetic-note-1\",\n            \"title\": \"合成笔记标题\",\n            \"desc\": \"合成笔记正文\",\n            \"user\": {\n              \"nickname\": \"合成作者\",\n              \"userid\": \"synthetic-author-1\"\n            }\n          }\n        ]\n      }\n    ],\n    \"meta\": {}\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.detail.v2\",\n    \"request_id\": \"kleardata-nsearch_synthetic_detail\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+          "body": "{\n  \"data\": {\n    \"data\": [\n      {\n        \"note_list\": [\n          {\n            \"id\": \"synthetic-note-1\",\n            \"title\": \"合成笔记标题\",\n            \"desc\": \"合成笔记正文\",\n            \"user\": {\n              \"nickname\": \"合成作者\",\n              \"userid\": \"synthetic-author-1\"\n            }\n          }\n        ]\n      }\n    ],\n    \"meta\": {}\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.detail.v2\",\n    \"request_id\": \"nsearch_synthetic_detail\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
         }
       ]
     },
@@ -459,7 +459,7 @@
             }
           ],
           "cookie": [],
-          "body": "{\n  \"data\": {\n    \"data\": {\n      \"comments\": [\n        {\n          \"id\": \"synthetic-comment-1\",\n          \"note_id\": \"synthetic-note-1\",\n          \"content\": \"这是一条合成评论，用于说明返回结构。\",\n          \"like_count\": 2,\n          \"sub_comment_count\": 1,\n          \"time\": 1700000001,\n          \"user\": {\n            \"nickname\": \"合成作者\",\n            \"userid\": \"synthetic-author-1\"\n          }\n        }\n      ],\n      \"has_more\": false\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.comments\",\n    \"request_id\": \"kleardata-nsearch_synthetic_comments\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+          "body": "{\n  \"data\": {\n    \"data\": {\n      \"comments\": [\n        {\n          \"id\": \"synthetic-comment-1\",\n          \"note_id\": \"synthetic-note-1\",\n          \"content\": \"这是一条合成评论，用于说明返回结构。\",\n          \"like_count\": 2,\n          \"sub_comment_count\": 1,\n          \"time\": 1700000001,\n          \"user\": {\n            \"nickname\": \"合成作者\",\n            \"userid\": \"synthetic-author-1\"\n          }\n        }\n      ],\n      \"has_more\": false\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.comments\",\n    \"request_id\": \"nsearch_synthetic_comments\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
         }
       ]
     },
@@ -485,7 +485,7 @@
             "{{result_id}}"
           ]
         },
-        "description": "Read only the original saved result. No new purchase. Set result_id to the raw job ID; remove one literal kleardata- display prefix. 202 means pending: respect poll_after_seconds.\n仅读取原任务，不采购新页面；202 时遵守等待指引。"
+        "description": "Read only the original saved result. No new purchase. Set result_id to the raw job ID; retain the complete native nsearch_ ID and omit any preceding display label. 202 means pending: respect poll_after_seconds.\n仅读取原任务，不采购新页面；202 时遵守等待指引。"
       },
       "response": []
     },

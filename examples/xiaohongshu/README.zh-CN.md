@@ -56,19 +56,17 @@ REQUEST_KEY="$(node --input-type=module -e 'import { randomUUID } from "node:cry
 ## 等待与保存结果读取
 
 HTTP 202 时保留原 `job_id`、`status_url` 并遵守等待指引；结果未确认时停止流程，不进入下一步。
-保存结果通过 `GET /v1/native/results/{query_id}` 读取，使用原 `job_id` 或成功响应的
-`meta.request_id`。成功 ID 当前格式为 `kleardata-<query_id>`，构造读取 URL 前只移除这一层展示前缀；
-等待响应的 `job_id` 已是原始 ID。然后用一种运行时对其编码：
+保存结果通过 `GET /v1/native/results/{query_id}` 读取，使用原 `job_id`。
+成功响应的 `meta.request_id` 若带展示标签，保留从 `nsearch_` 开始的完整原生 ID，
+只省略前面的标签；保存的完整响应保持原样。然后用一种运行时对原始 ID 编码：
 
 ```sh
-RESULT_ID='<原业务请求标识>'
-RESULT_ID="${RESULT_ID#kleardata-}"
+RESULT_ID='<原始 nsearch_ 任务 ID>'
 RESULT_PATH="$(python3 -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$RESULT_ID")"
 ```
 
 ```sh
-RESULT_ID='<原业务请求标识>'
-RESULT_ID="${RESULT_ID#kleardata-}"
+RESULT_ID='<原始 nsearch_ 任务 ID>'
 RESULT_PATH="$(node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$RESULT_ID")"
 ```
 
