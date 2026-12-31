@@ -79,7 +79,8 @@ node examples/authentication/oauth/nodejs/main.mjs
 端点来自[正式 OAuth 指南](https://docs.kleardata.ai/oauth)与
 [公开元数据](https://api.kleardata.ai/.well-known/oauth-authorization-server)：
 `/register`、`/authorize`、`/token`，公开客户端的鉴权方式是 `none`，无 client secret。
-`scope=use_kleardata` 是服务公布的协议标识，须原样保留；REST 也使用
+示例在首次授权时读取 `scopes_supported`，原样使用服务公布的唯一权限值；
+缺失、格式无效或存在多个权限值时停止，由调用方核对权限，不自行猜测。REST 也使用
 `resource=https://api.kleardata.ai/mcp`，不要改成业务接口路径。
 
 `invalid_grant` 需要重新授权；`invalid_client` / `invalid_request` 先检查注册、回调、PKCE、resource 和表单编码。

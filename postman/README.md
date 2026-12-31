@@ -2,10 +2,13 @@
 
 [中文](README.zh-CN.md) · [Cookbook](../README.md) · [API Key and OAuth](../quickstarts/oauth.md)
 
-Package **1.1.0**: four-platform starter. [Acceptance and publication status](../docs/acceptance/postman-social-2026-12-31.md).
+Package **1.1.1**: four-platform starter with label-independent native result recovery.
+The public Collection has been replaced from the repository JSON; use the updated link below.
+The blank environment remains at 1.1.0 because its configuration is unchanged.
+[Acceptance and publication status](../docs/acceptance/postman-social-2026-12-31.md).
 
 Browse the [public workspace](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook),
-[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-61645ff6-e2d1-4e61-851a-0dcc1dd99a04),
+[Collection](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook/collection/1965505-24e45114-aa6a-4dd3-82f9-032a432682d9),
 and [blank environment](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-5d231d5c-936a-4cbb-a7e6-eea2f24801ae)
 without signing in. Review the synthetic Examples first; keep live credentials
 and responses in your own private workspace.
@@ -108,8 +111,9 @@ original job ID. Select **Read original result** and click Send; it requires an
 API Key and result ID, but no paid confirmation. It does not poll automatically.
 
 When entering an ID manually, use the original job ID. For a successful display
-ID beginning with the literal `kleardata-` prefix, remove that prefix once. The
-client builds the fixed KlearData result URL rather than following an arbitrary
+ID, keep the complete native ID starting at `nsearch_` and omit any preceding
+display label. The client recognizes this native-ID format without depending on
+the label's text. It builds the fixed KlearData result URL rather than following an arbitrary
 returned URL. A saved GET must match that requested identity to pass its test.
 
 - **200**: tests verify the operation, original identity, data envelope and charged

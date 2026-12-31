@@ -3,10 +3,28 @@ import { mkdtemp, readFile, writeFile, stat, readdir, rm } from 'node:fs/promise
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { callbackResult, saveToken, refresh } from '../examples/authentication/oauth/nodejs/main.mjs';
+import { authorizationScope, callbackResult, saveToken, refresh } from '../examples/authentication/oauth/nodejs/main.mjs';
 import { readOAuthRecord, run } from '../examples/_shared/node_request.mjs';
 
 const response = { token_type: 'Bearer', access_token: 'synthetic-access', refresh_token: 'synthetic-refresh', expires_in: 3600 };
+for (const metadata of [
+  { scopes_supported: ['account:read'] }, null, [], {}, { scopes_supported: 'account:read' },
+  { scopes_supported: [] }, { scopes_supported: ['read', 'write'] }, { scopes_supported: [null] },
+  ...['', 'read write', 'read\n', 'read"', 'read\\'].map(scope => ({ scopes_supported: [scope] })),
+]) test('scope discovery accepts only one published permission: ' + JSON.stringify(metadata), async t => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push(url);
+    assert.equal(options.method, 'GET');
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.headers.Authorization, undefined);
+    return new Response(JSON.stringify(metadata));
+  });
+  if (metadata?.scopes_supported?.[0] === 'account:read') assert.equal(await authorizationScope(), 'account:read');
+  else await assert.rejects(authorizationScope());
+  assert.deepEqual(calls, ['https://api.kleardata.ai/.well-known/oauth-authorization-server']);
+});
+
 async function setup(t) {
   const dir = await mkdtemp(join(tmpdir(), 'kleardata-auth-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));

@@ -3,7 +3,7 @@
 [简体中文](cli.zh-CN.md) · [Cookbook](../README.md)
 
 Use the terminal client when you want discovery and task management without
-configuring MCP. The command name remains `kleardata` for KlearData.
+configuring MCP.
 
 ## Install the service's published client
 
@@ -14,26 +14,21 @@ not pin a second client release or recommend an unverified namesake PyPI package
 
 ## Check the connection
 
-After installation, these commands select **KlearData production** and use the
-native hidden API-key prompt:
+Use the executable name and configuration documented for the installed release;
+this repository does not ship or rename that client.
 
-```sh
-export KLEARDATA_BASE_URL='https://api.kleardata.ai'
-kleardata --version
-kleardata --help
-kleardata login --auth api-key --base-url "$KLEARDATA_BASE_URL"
-kleardata auth status --json
-kleardata discover --json
-```
+1. Check the installed version and built-in help.
+2. Select **KlearData production**, `https://api.kleardata.ai`, and sign in with
+   the client's hidden API-key prompt or its documented OAuth flow.
+3. Check authentication status and discover the current account's capabilities
+   before submitting a business task.
 
-Enter your own KlearData API key in the hidden prompt. `auth status` checks the
-connection; `discover` lists capabilities for the current account. Neither example
-submits a billable data task. Use the guide's native OAuth path when preferred;
-explicitly injected `KLEARDATA_API_KEY` takes precedence over saved login state.
+Keep credentials in the client's private storage. Its configuration is separate
+from the `KLEARDATA_` variables used by this repository's REST recipes.
 
 ## Continue with a task
 
-Inspect `kleardata run --help` and the discovered input schema before submitting.
+Inspect the installed client's task help and discovered input schema before submitting.
 A cookbook REST operation is not automatically a CLI Task operation: use the
 identifier actually returned by discovery. Retain the original key and task
 reference during recovery; a new key does not make an uncertain execution safe.

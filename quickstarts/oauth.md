@@ -64,7 +64,7 @@ Node.js:
 node examples/authentication/oauth/nodejs/main.mjs
 ```
 
-First run registers a public client and prints a KlearData authorization URL;
+First run reads the published OAuth scope, registers a public client and prints a KlearData authorization URL;
 Python also attempts to open your default browser. A random loopback port waits
 for the callback, verifies state, a single code and PKCE S256, then exchanges the
 code. The callback waits 180 seconds; HTTP requests time out after 15 seconds.
@@ -94,8 +94,10 @@ resolve an unknown task outcome.
 The [official OAuth guide](https://docs.kleardata.ai/oauth) and
 [public metadata](https://api.kleardata.ai/.well-known/oauth-authorization-server)
 publish `/register`, `/authorize` and `/token`, with public-client authentication
-`none` and no client secret. Preserve the published `scope=use_kleardata` protocol
-identifier. REST tokens also use `resource=https://api.kleardata.ai/mcp`, not a
+`none` and no client secret. The examples read `scopes_supported` at authorization
+time and use the single published scope unchanged. Missing, malformed or multiple
+scopes stop authorization for review rather than guessing permissions.
+REST tokens also use `resource=https://api.kleardata.ai/mcp`, not a
 business endpoint path.
 
 `invalid_grant` requires reauthorization. For `invalid_client` or `invalid_request`,

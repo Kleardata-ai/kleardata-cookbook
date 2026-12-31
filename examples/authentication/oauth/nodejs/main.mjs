@@ -23,6 +23,14 @@ export async function request(path, { data, token, form = false } = {}) {
   if (!response.ok) throw new HttpError(response.status);
   return response.json();
 }
+export async function authorizationScope() {
+  const scopes = (await request('/.well-known/oauth-authorization-server'))?.scopes_supported;
+  if (!Array.isArray(scopes) || scopes.length !== 1 || typeof scopes[0] !== 'string'
+      || !/^[\x21\x23-\x5b\x5d-\x7e]+$/.test(scopes[0]) || /[\r\n]/.test(scopes[0])) {
+    throw new Error("Review the service's published OAuth scopes before authorizing");
+  }
+  return scopes[0];
+}
 export async function saveToken(clientId, data, path = TOKEN_FILE) {
   if (!data || typeof data.token_type !== "string" || data.token_type.toLowerCase() !== "bearer"
       || ![data.access_token, data.refresh_token].every((value) => typeof value === "string" && value.length > 0 && !/[^\x21-\x7e]/.test(value))
@@ -54,6 +62,7 @@ export function callbackResult(path, state) {
 }
 
 async function login(path = TOKEN_FILE) {
+  const scope = await authorizationScope();
   const state = randomBytes(32).toString("base64url");
   const verifier = randomBytes(64).toString("base64url");
   const challenge = createHash("sha256").update(verifier).digest("base64url");
@@ -75,11 +84,11 @@ async function login(path = TOKEN_FILE) {
     clientId = (await request("/register", { data: {
       client_name: "KlearData Node.js example", redirect_uris: [redirectUri],
       grant_types: ["authorization_code", "refresh_token"], response_types: ["code"],
-      token_endpoint_auth_method: "none", scope: "use_kleardata",
+      token_endpoint_auth_method: "none", scope,
     } })).client_id;
     const url = BASE + "/authorize?" + new URLSearchParams({
       response_type: "code", client_id: clientId, redirect_uri: redirectUri,
-      scope: "use_kleardata", resource: BASE + "/mcp", state,
+      scope, resource: BASE + "/mcp", state,
       code_challenge: challenge, code_challenge_method: "S256",
     });
     console.log("Open this URL in your browser:\n" + url);

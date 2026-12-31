@@ -2,10 +2,13 @@
 
 [English](README.md) · [Cookbook](../README.zh-CN.md) · [API Key 与 OAuth](../quickstarts/oauth.zh-CN.md)
 
-版本 **1.1.0**：四平台入门包。[验收及发布状态](../docs/acceptance/postman-social-2026-12-31.md)。
+版本 **1.1.1**：四平台入门包，原生结果恢复不再依赖展示标签文字。
+公共 Collection 已从仓库 JSON 替换，请使用下方更新后的链接；
+空白环境配置未变，仍为 1.1.0。
+[验收及发布状态](../docs/acceptance/postman-social-2026-12-31.md)。
 
 无需登录即可浏览[公共工作区](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook)、
-[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/1965505-61645ff6-e2d1-4e61-851a-0dcc1dd99a04)
+[Collection](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook/collection/1965505-24e45114-aa6a-4dd3-82f9-032a432682d9)
 和[空白环境](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-5d231d5c-936a-4cbb-a7e6-eea2f24801ae)。
 可以先查看合成 Examples；真实凭证与响应保留在自己的私密工作区。
 
@@ -85,7 +88,8 @@ ID 保持字符串。Collection 不自动选作品、串行采购、循环或分
 确认成功的 200 或处理中 202 会在取得有效原身份时记录原始 result_id，部分失败响应也提供原 job_id。
 选择 **Read original result** 后点击 Send，需要 API Key 与结果 ID，无需付费确认，不自动轮询。
 
-手填时使用原 job_id。成功展示 ID 带字面 kleardata- 前缀时只去掉这一层。
+手填时使用原 job_id。成功展示 ID 保留从 nsearch_ 开始的完整原生 ID，只省略前面的展示标签。
+客户端按原生 ID 格式识别，不依赖标签文字。
 客户端固定构造 KlearData 结果 URL，不跟随任意返回地址；GET 的结果身份须与请求 ID 一致才通过测试。
 
 - **200**：校验能力、原身份、data 封装和扣费；付费响应还必须在请求上限内。继续保存完整 JSON，
