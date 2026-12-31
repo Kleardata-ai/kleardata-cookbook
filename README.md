@@ -1,11 +1,36 @@
-# KlearData Cookbook
+<p align="center">
+  <a href="https://kleardata.ai/"><img src="assets/kleardata-icon.svg" alt="KlearData" width="72" height="72"></a>
+</p>
 
-<p align="center"><img src="assets/kleardata-icon.svg" alt="KlearData" width="64" height="64"></p>
+<h1 align="center">KlearData Cookbook</h1>
 
-[简体中文](README.zh-CN.md) · [API documentation](https://docs.kleardata.ai/) · [Dashboard](https://dashboard.kleardata.ai/)
+<p align="center"><strong>Platform data for applications and AI agents.</strong></p>
 
-Runnable recipes for getting and using data with KlearData. Choose a task, run a
-bounded example, and keep the complete result for the next step.
+<p align="center">
+  <a href="https://github.com/Kleardata-ai/kleardata-cookbook/actions/workflows/ci.yml"><img src="https://github.com/Kleardata-ai/kleardata-cookbook/actions/workflows/ci.yml/badge.svg?branch=main" alt="Cookbook CI"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12 or newer"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js 22 or newer"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16212A" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="https://kleardata.ai/">Website</a> ·
+  <a href="https://docs.kleardata.ai/api">API docs</a> ·
+  <a href="https://docs.kleardata.ai/agent">Agent guide</a> ·
+  <a href="https://dashboard.kleardata.ai/">Dashboard</a> ·
+  <a href="postman/README.md">Postman</a>
+</p>
+
+[KlearData](https://kleardata.ai/) provides queryable, verifiable platform data
+for applications, agents and research teams. Use the API in an application or
+workflow, connect your own agent through MCP, or work from the terminal with CLI.
+
+This Cookbook turns those entrypoints into bounded, runnable examples. Current
+recipes cover **Xiaohongshu / Rednote, Douyin, Kuaishou and WeChat Channels** with
+Python, Node.js and cURL, plus API Key / OAuth setup, Postman requests, CSV exports
+and analysis preparation. Explore the [official data catalog](https://kleardata.ai/data)
+for the product’s wider commerce, social and open-web coverage.
 
 ## Try it in 5 minutes — no API key
 
@@ -26,6 +51,17 @@ The printed directory contains `videos.csv` (**4 snapshot rows, 3 unique videos*
 and `analysis-input.json`. The selected detail is a second snapshot of one video.
 Each run chooses a new temporary directory. See the [offline quickstart](quickstarts/offline.md)
 for setup, expected coverage and the next step.
+
+## Choose a workflow
+
+| Your goal | Start with | What you get |
+| --- | --- | --- |
+| Prepare short-video content research | [Douyin keyword → videos → detail](examples/douyin/keyword_to_video/) | Snapshot CSV and cited analysis input |
+| Understand customer needs from comments | [Saved comments → insights](examples/xiaohongshu/comments_to_insights/) | Coverage notes and English/Chinese analysis prompts |
+| Explore four platforms without writing code | [Postman starter](postman/README.md) | 10 requests, synthetic Examples and a blank environment |
+
+Each workflow links its verification scope. The offline demos use synthetic data;
+live API requests require credentials and a separately reviewed Credits budget.
 
 ## Start here
 
@@ -106,6 +142,23 @@ Start with the [common problems and recovery index](docs/troubleshooting.md) for
 local setup, authentication, Credits, pending tasks, timeouts and rate limits.
 If the problem remains, [open an issue with the template](https://github.com/Kleardata-ai/kleardata-cookbook/issues/new?template=cookbook_issue.md)
 and include versions, a minimal reproduction and sanitized errors.
+
+## Official resources and support
+
+| Resource | Use it for |
+| --- | --- |
+| [Data catalog](https://kleardata.ai/data) | Source coverage, data objects and current limits |
+| [API product](https://kleardata.ai/products/api) · [API documentation](https://docs.kleardata.ai/api) | Applications, reports and automated workflows |
+| [MCP / CLI product](https://kleardata.ai/products/mcp-cli) · [Agent guide](https://docs.kleardata.ai/agent) | Agent setup, authorization and tool use |
+| [Research](https://kleardata.ai/research) · [Guides and tutorials](https://kleardata.ai/blog) | Published studies, evidence and data methods |
+| [Pricing](https://kleardata.ai/pricing) · [Dashboard](https://dashboard.kleardata.ai/) | Current plans, access and account setup |
+| [Discord](https://discord.gg/Dh9dtecpYE) · [support@kleardata.ai](mailto:support@kleardata.ai) | Product questions and account support |
+
+For an example of the research approach, see the official
+[new-product opportunity study](https://kleardata.ai/research/market-research-new-product-development).
+Product descriptions and resource links were checked against the official
+[website](https://kleardata.ai/) and [documentation index](https://docs.kleardata.ai/llms.txt)
+on **2026-12-31**. Current coverage, prices and access requirements remain in those sources.
 
 ## Development and contributions
 
