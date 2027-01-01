@@ -36,7 +36,8 @@ for the product’s wider commerce, social and open-web coverage.
 
 Output preview from an actual [offline demo](quickstarts/offline.md) run using
 synthetic fixtures: **3 unique videos, 4 snapshot rows**, CSV and analysis input.
-No API call or Credits spent. The command below reproduces the files.
+No API call or Credits spent. The command below reproduces the English files.
+Synthetic content is localized for each README; live API responses retain their original language.
 [View full-size](assets/screenshots/douyin-offline-demo.png).
 
 ## Try it in 5 minutes — no API key
@@ -48,9 +49,9 @@ library: no account, dependencies, API calls or Credits are needed.
 ```sh
 DEMO_DIR="$(mktemp -d)"
 python3 -m examples.douyin.keyword_to_video.python.main \
-  --search examples/douyin/keyword_to_video/search.example.json \
-  --detail examples/douyin/keyword_to_video/detail.example.json \
-  --keyword '扫地机器人' --output "$DEMO_DIR/results"
+  --search examples/douyin/keyword_to_video/search.example.en.json \
+  --detail examples/douyin/keyword_to_video/detail.example.en.json \
+  --keyword 'robot vacuum' --output "$DEMO_DIR/results"
 printf '%s\n' "$DEMO_DIR/results"
 ```
 

@@ -2,14 +2,17 @@
 
 [中文](README.zh-CN.md) · [Cookbook](../README.md) · [API Key and OAuth](../quickstarts/oauth.md)
 
-Package **1.1.1**: four-platform starter with label-independent native result recovery.
-The public Collection has been replaced from the repository JSON; use the updated link below.
+Package **1.2.0**: four-platform starter with English and Chinese synthetic Examples.
+Each of the nine paid requests has two saved Examples; choose English or 中文.
+These localized examples do not translate live API responses.
+The bilingual Collection is published as a separate copy; earlier links remain available.
 The blank environment remains at 1.1.0 because its configuration is unchanged.
 [Acceptance and publication status](../docs/acceptance/postman-social-2026-12-31.md).
 [1.1.1 publication check](../docs/acceptance/postman-maintenance-2026-12-31.md).
+[Bilingual Examples verification](../docs/acceptance/bilingual-examples-2027-01-01.md).
 
 Browse the [public workspace](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook),
-[Collection](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook/collection/1965505-24e45114-aa6a-4dd3-82f9-032a432682d9),
+[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/6valuf4/kleardata-social-media-starter-english-chinese),
 and [blank environment](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-5d231d5c-936a-4cbb-a7e6-eea2f24801ae)
 without signing in. Review the synthetic Examples first; keep live credentials
 and responses in your own private workspace.
@@ -143,7 +146,7 @@ sends each page explicitly and stops on unconfirmed results.
    updating this guide and the workspace README; retain the older entry for
    existing links and identify the current package clearly.
 4. Fork the public Collection into a private workspace, import the blank environment,
-   and check 10 requests, 9 synthetic Examples, 20 empty credential/state slots,
+   and check 10 requests, 18 synthetic Examples, 20 empty credential/state slots,
    the production origin and confirm_paid_request=false. Importing/forking needs
    no KlearData request; do not enable a paid send for this check.
 5. Reopen the public links while signed out. Record observed results and remaining

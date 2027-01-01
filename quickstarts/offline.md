@@ -3,7 +3,9 @@
 [中文](offline.zh-CN.md) · [Cookbook](../README.md) · [Troubleshooting](../docs/troubleshooting.md)
 
 Prepare a video CSV and citable analysis material from the committed synthetic
-fixtures. You need Python 3.12+ and a macOS/Linux shell. The demo itself uses only
+English fixtures. The Chinese guide uses the original Chinese synthetic fixtures;
+only demo text differs. Live API content is never translated by these scripts.
+You need Python 3.12+ and a macOS/Linux shell. The demo itself uses only
 the standard library; no account, API Key, OAuth login, pip install or uv sync is
 required.
 
@@ -26,9 +28,9 @@ reports a version below 3.12 or is missing, install a supported Python first.
 ```sh
 DEMO_DIR="$(mktemp -d)"
 python3 -m examples.douyin.keyword_to_video.python.main \
-  --search examples/douyin/keyword_to_video/search.example.json \
-  --detail examples/douyin/keyword_to_video/detail.example.json \
-  --keyword '扫地机器人' --output "$DEMO_DIR/results"
+  --search examples/douyin/keyword_to_video/search.example.en.json \
+  --detail examples/douyin/keyword_to_video/detail.example.en.json \
+  --keyword 'robot vacuum' --output "$DEMO_DIR/results"
 printf '%s\n' "$DEMO_DIR/results"
 ```
 

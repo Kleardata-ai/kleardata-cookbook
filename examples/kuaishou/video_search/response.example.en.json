@@ -1,0 +1,26 @@
+{
+  "data": {
+    "code": 200,
+    "data": {
+      "mixFeeds": [
+        {
+          "feed": {
+            "photo_id": 9000001,
+            "caption": "Synthetic Kuaishou video",
+            "like_count": 2
+          }
+        }
+      ],
+      "pcursor": ""
+    }
+  },
+  "meta": {
+    "api_name": "social.kuaishou.video.search",
+    "request_id": "synthetic-kuaishou_search-request",
+    "credits_charged": 17,
+    "latency_ms": 12,
+    "data_projection_version": "business-data-v1",
+    "data_recovery_status": "retained_receipt",
+    "next_input": null
+  }
+}

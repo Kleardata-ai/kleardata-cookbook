@@ -2,14 +2,16 @@
 
 [English](README.md) · [Cookbook](../README.zh-CN.md) · [API Key 与 OAuth](../quickstarts/oauth.zh-CN.md)
 
-版本 **1.1.1**：四平台入门包，原生结果恢复不再依赖展示标签文字。
-公共 Collection 已从仓库 JSON 替换，请使用下方更新后的链接；
+版本 **1.2.0**：四平台入门包，九个付费请求分别提供英文与中文合成 Examples。
+每个请求可选择 English 或中文示例；真实 API 返回不做翻译。
+双语 Collection 作为独立副本发布，旧链接保留；
 空白环境配置未变，仍为 1.1.0。
 [验收及发布状态](../docs/acceptance/postman-social-2026-12-31.md)。
 [1.1.1 发布核验](../docs/acceptance/postman-maintenance-2026-12-31.md)。
+[双语示例验收](../docs/acceptance/bilingual-examples-2027-01-01.md)。
 
 无需登录即可浏览[公共工作区](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook)、
-[Collection](https://www.postman.com/tqt-123-s-team/workspace/kleardata-api-cookbook/collection/1965505-24e45114-aa6a-4dd3-82f9-032a432682d9)
+[Collection](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/collection/6valuf4/kleardata-social-media-starter-english-chinese)
 和[空白环境](https://www.postman.com/tqt-123-s-team/kleardata-api-cookbook/environment/1965505-5d231d5c-936a-4cbb-a7e6-eea2f24801ae)。
 可以先查看合成 Examples；真实凭证与响应保留在自己的私密工作区。
 
@@ -110,7 +112,7 @@ ID 保持字符串。Collection 不自动选作品、串行采购、循环或分
 2. 通过 Cookbook CI，检查凭证、键、绑定及真实响应；环境始终分发新的空白模板。
 3. 保持公共工作区 URL 稳定，用仓库文件更新 Collection 与环境。如果 Postman 导入为新资源，
    先核验新链接，再更新指南及工作区 README；保留旧入口兼容已有链接，明确标出当前版本。
-4. 将公共 Collection Fork 到私密工作区，导入空白环境，检查 10 个请求、9 个合成 Examples、
+4. 将公共 Collection Fork 到私密工作区，导入空白环境，检查 10 个请求、18 个合成 Examples、
    20 个空白凭证/状态槽、生产域名及 confirm_paid_request=false。导入和 Fork 无需调用
    KlearData API，验收时不启用付费发送。
 5. 未登录重新打开公开链接，将观察结果、剩余范围和来源版本/提交记录到带日期的验收回执。

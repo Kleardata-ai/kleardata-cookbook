@@ -15,9 +15,9 @@ Run from the repository root, with a new output directory:
 ```sh
 WORKFLOW=examples/douyin/keyword_to_video
 uv run --frozen python -m examples.douyin.keyword_to_video.python.main \
-  --search "$WORKFLOW/search.example.json" \
-  --detail "$WORKFLOW/detail.example.json" \
-  --keyword '扫地机器人' --output "$WORKFLOW/output-synthetic"
+  --search "$WORKFLOW/search.example.en.json" \
+  --detail "$WORKFLOW/detail.example.en.json" \
+  --keyword 'robot vacuum' --output "$WORKFLOW/output-synthetic"
 ```
 
 The synthetic search contains four records: three unique videos and one related
@@ -57,7 +57,7 @@ Inspect the saved search with the same parser used by the exporter:
 ```sh
 SEARCH_RESULT=examples/douyin/video_search/page1.json
 DETAIL_RESULT=examples/douyin/video_detail/page1.json
-KEYWORD='扫地机器人'
+KEYWORD='robot vacuum'
 python3 - "$SEARCH_RESULT" "$KEYWORD" <<'PY'
 import json
 import sys

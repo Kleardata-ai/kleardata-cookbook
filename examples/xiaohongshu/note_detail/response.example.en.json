@@ -1,0 +1,29 @@
+{
+  "data": {
+    "data": [
+      {
+        "note_list": [
+          {
+            "id": "synthetic-note-1",
+            "title": "Synthetic note title",
+            "desc": "Synthetic note body",
+            "user": {
+              "nickname": "Synthetic author",
+              "userid": "synthetic-author-1"
+            }
+          }
+        ]
+      }
+    ],
+    "meta": {}
+  },
+  "meta": {
+    "api_name": "social.xhs.note.detail.v2",
+    "request_id": "nsearch_synthetic_detail",
+    "credits_charged": 8,
+    "latency_ms": 12,
+    "next_input": null,
+    "data_projection_version": "business-data-v1",
+    "data_recovery_status": "retained_receipt"
+  }
+}

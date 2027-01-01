@@ -14,6 +14,31 @@ from examples.douyin.keyword_to_video.python import main as workflow
 ROOT = Path(__file__).resolve().parents[1] / "examples/douyin/keyword_to_video"
 
 
+@pytest.mark.parametrize(
+    "suffix,keyword,english",
+    [("", "扫地机器人", False), (".en", "robot vacuum", True)],
+)
+def test_localized_fixture_bundles_keep_the_same_coverage(
+    tmp_path, suffix, keyword, english
+):
+    evidence = workflow.prepare(
+        ROOT / f"search.example{suffix}.json",
+        ROOT / f"detail.example{suffix}.json",
+        keyword,
+        tmp_path / "results",
+    )
+    assert evidence["keyword"] == keyword
+    assert evidence["coverage"]["unique_videos"] == 3
+    assert evidence["coverage"]["snapshot_rows"] == 4
+    assert evidence["coverage"]["selected_details"] == 1
+    assert evidence["search_videos"][2]["description"] is None
+    assert evidence["search_videos"][1]["play_count"] == 0
+    if english:
+        assert not re.search(
+            r"[\u3400-\u9fff]", json.dumps(evidence, ensure_ascii=False)
+        )
+
+
 def result(operation, data):
     return {
         "data": {"data": data, "params": {"keyword": "扫地机器人"}},
@@ -292,8 +317,9 @@ def test_output_write_failure_cleans_only_the_new_bundle(inputs, monkeypatch):
 
 @pytest.mark.parametrize("language", ["", ".zh-CN"])
 def test_report_quotes_reference_the_correct_snapshot(language):
-    search = json.loads((ROOT / "search.example.json").read_text())
-    detail = json.loads((ROOT / "detail.example.json").read_text())
+    suffix = ".en" if not language else ""
+    search = json.loads((ROOT / f"search.example{suffix}.json").read_text())
+    detail = json.loads((ROOT / f"detail.example{suffix}.json").read_text())
     source = {
         f"search-{row['aweme_info']['aweme_id']}": row["aweme_info"]["desc"]
         for row in search["data"]["data"]["data"]

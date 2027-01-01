@@ -1,0 +1,24 @@
+{
+  "data": {
+    "code": 200,
+    "data": {
+      "photos": [
+        {
+          "photo_id": 9000001,
+          "originalPhotoId": "3xsynthetic",
+          "caption": "Synthetic Kuaishou video detail",
+          "like_count": 2,
+          "comment_count": 1
+        }
+      ]
+    }
+  },
+  "meta": {
+    "api_name": "social.kuaishou.video.detail.v2",
+    "request_id": "synthetic-kuaishou_detail-request",
+    "credits_charged": 3,
+    "latency_ms": 12,
+    "data_projection_version": "business-data-v1",
+    "data_recovery_status": "retained_receipt"
+  }
+}

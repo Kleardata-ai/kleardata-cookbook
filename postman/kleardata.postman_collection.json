@@ -1,10 +1,10 @@
 {
   "info": {
     "_postman_id": "db5229b2-7485-49c9-bf69-9e4e5dbfc45a",
-    "name": "KlearData — Social media starter",
+    "name": "KlearData - Social media starter (English + Chinese)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Package 1.1.1. KlearData production only: Xiaohongshu, Douyin, Kuaishou and WeChat Channels search/detail, Xiaohongshu top-level comments and original-result GET. API Key credentials stay private. Paid requests require one-shot confirm_paid_request=true and stop the runner after one item. No automatic retry, pagination, chaining or OAuth refresh. Set the client timeout to 130000 ms and keep redirects disabled. Use a current Postman client supporting pm.execution.skipRequest.\n\n视频号仅支持指定账号内搜索；此入门包的详情请求使用数字字符串 object_id，不能用搜索 doc_id 替代。所有 Examples 均为合成数据。配置及同步步骤：https://github.com/Kleardata-ai/kleardata-cookbook/tree/main/postman 。",
-    "version": "1.1.1"
+    "description": "Package 1.2.0. Each paid request has English and Chinese synthetic Examples. KlearData production only: Xiaohongshu, Douyin, Kuaishou and WeChat Channels search/detail, Xiaohongshu top-level comments and original-result GET. API Key credentials stay private. Paid requests require one-shot confirm_paid_request=true and stop the runner after one item. No automatic retry, pagination, chaining or OAuth refresh. Set the client timeout to 130000 ms and keep redirects disabled. Use a current Postman client supporting pm.execution.skipRequest.\n\n视频号仅支持指定账号内搜索；此入门包的详情请求使用数字字符串 object_id，不能用搜索 doc_id 替代。所有 Examples 均为合成数据。配置及同步步骤：https://github.com/Kleardata-ai/kleardata-cookbook/tree/main/postman 。",
+    "version": "1.2.0"
   },
   "auth": {
     "type": "bearer",
@@ -205,7 +205,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v2/native/social/xhs/notes/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v2",
+                "native",
+                "social",
+                "xhs",
+                "notes",
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"query\": \"REPLACE_WITH_YOUR_QUERY\",\n    \"page\": 1\n  },\n  \"max_credits\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.xhs.note.search.v2. Replace literal JSON placeholders. Review the cap and enable one paid request. Same input/key replays the original task.\n\n正式说明 / Reference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.search.v2"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"data\": {\n      \"items\": [\n        {\n          \"model_type\": \"note\",\n          \"note\": {\n            \"id\": \"synthetic-note-1\",\n            \"title\": \"Synthetic note title\",\n            \"desc\": \"Synthetic note summary\",\n            \"user\": {\n              \"nickname\": \"Synthetic author\",\n              \"userid\": \"synthetic-author-1\"\n            }\n          }\n        }\n      ]\n    },\n    \"meta\": {}\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.search.v2\",\n    \"request_id\": \"nsearch_synthetic_search\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [
@@ -306,7 +361,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v2/native/social/xhs/notes/detail",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v2",
+                "native",
+                "social",
+                "xhs",
+                "notes",
+                "detail"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"note_id\": \"REPLACE_WITH_YOUR_NOTE_ID\"\n  },\n  \"max_credits\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.xhs.note.detail.v2. Replace literal JSON placeholders. Review the cap and enable one paid request. Same input/key replays the original task.\n\n正式说明 / Reference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.detail.v2"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"data\": [\n      {\n        \"note_list\": [\n          {\n            \"id\": \"synthetic-note-1\",\n            \"title\": \"Synthetic note title\",\n            \"desc\": \"Synthetic note body\",\n            \"user\": {\n              \"nickname\": \"Synthetic author\",\n              \"userid\": \"synthetic-author-1\"\n            }\n          }\n        ]\n      }\n    ],\n    \"meta\": {}\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.detail.v2\",\n    \"request_id\": \"nsearch_synthetic_detail\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [
@@ -407,7 +517,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/native/social/xhs/notes/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "native",
+                "social",
+                "xhs",
+                "notes",
+                "comments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"note_id\": \"REPLACE_WITH_YOUR_NOTE_ID\"\n  },\n  \"max_credits\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.xhs.note.comments. Replace literal JSON placeholders. Review the cap and enable one paid request. Same input/key replays the original task.\n\n正式说明 / Reference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.xhs.note.comments"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"data\": {\n      \"comments\": [\n        {\n          \"id\": \"synthetic-comment-1\",\n          \"note_id\": \"synthetic-note-1\",\n          \"content\": \"This synthetic comment illustrates the response structure.\",\n          \"like_count\": 2,\n          \"sub_comment_count\": 1,\n          \"time\": 1700000001,\n          \"user\": {\n            \"nickname\": \"Synthetic author\",\n            \"userid\": \"synthetic-author-1\"\n          }\n        }\n      ],\n      \"has_more\": false\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.xhs.note.comments\",\n    \"request_id\": \"nsearch_synthetic_comments\",\n    \"credits_charged\": 8,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [
@@ -534,7 +699,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/native/social/douyin/videos/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "native",
+                "social",
+                "douyin",
+                "videos",
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"keyword\": \"REPLACE_WITH_YOUR_KEYWORD\",\n    \"content_type\": \"1\"\n  },\n  \"max_credits\": 17\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.douyin.video.search. Replace literal JSON placeholders and review this request cap. Preserve the original input/key for recovery.\n\nReference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.douyin.video.search"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"code\": 200,\n    \"data\": {\n      \"aweme_list\": [\n        {\n          \"aweme_id\": \"synthetic-video-1\",\n          \"desc\": \"<em>Robot vacuum</em>: synthetic video description\",\n          \"create_time\": 1700000000,\n          \"share_url\": \"https://example.invalid/video/synthetic-video-1?from=search&signature=synthetic%2Bvalue\",\n          \"statistics\": {\n            \"comment_count\": 2,\n            \"digg_count\": 3,\n            \"play_count\": 7,\n            \"share_count\": 1\n          }\n        }\n      ],\n      \"cursor\": 0,\n      \"has_more\": false\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.douyin.video.search\",\n    \"request_id\": \"synthetic-douyin-search-request\",\n    \"credits_charged\": 12,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [
@@ -635,7 +855,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/native/social/douyin/videos/detail",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "native",
+                "social",
+                "douyin",
+                "videos",
+                "detail"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"video_id\": \"REPLACE_WITH_YOUR_VIDEO_ID\"\n  },\n  \"max_credits\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.douyin.video.detail. Replace literal JSON placeholders and review this request cap. Preserve the original input/key for recovery.\n\nReference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.douyin.video.detail"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"code\": 200,\n    \"data\": {\n      \"aweme_detail\": {\n        \"aweme_id\": \"synthetic-video-1\",\n        \"desc\": \"Full synthetic video description.\",\n        \"create_time\": 1700000000,\n        \"share_url\": \"https://example.invalid/video/synthetic-video-1?from=search&signature=synthetic%2Bvalue\",\n        \"statistics\": {\n          \"comment_count\": 2,\n          \"digg_count\": 3,\n          \"play_count\": 7,\n          \"share_count\": 1\n        }\n      }\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.douyin.video.detail\",\n    \"request_id\": \"synthetic-douyin-detail-request\",\n    \"credits_charged\": 3,\n    \"latency_ms\": 12,\n    \"next_input\": null,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [
@@ -736,7 +1011,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/native/social/kuaishou/videos/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "native",
+                "social",
+                "kuaishou",
+                "videos",
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"keyword\": \"REPLACE_WITH_YOUR_KEYWORD\"\n  },\n  \"max_credits\": 24\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.kuaishou.video.search. Replace literal JSON placeholders and review this request cap. Preserve the original input/key for recovery.\n\nReference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.kuaishou.video.search"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"code\": 200,\n    \"data\": {\n      \"mixFeeds\": [\n        {\n          \"feed\": {\n            \"photo_id\": 9000001,\n            \"caption\": \"Synthetic Kuaishou video\",\n            \"like_count\": 2\n          }\n        }\n      ],\n      \"pcursor\": \"\"\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.kuaishou.video.search\",\n    \"request_id\": \"synthetic-kuaishou_search-request\",\n    \"credits_charged\": 17,\n    \"latency_ms\": 12,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\",\n    \"next_input\": null\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [
@@ -837,7 +1167,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v2/native/social/kuaishou/videos/detail",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v2",
+                "native",
+                "social",
+                "kuaishou",
+                "videos",
+                "detail"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"photo_id\": \"REPLACE_WITH_YOUR_PHOTO_ID\"\n  },\n  \"max_credits\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.kuaishou.video.detail.v2. Replace literal JSON placeholders and review this request cap. Preserve the original input/key for recovery.\n\nReference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.kuaishou.video.detail.v2"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"code\": 200,\n    \"data\": {\n      \"photos\": [\n        {\n          \"photo_id\": 9000001,\n          \"originalPhotoId\": \"3xsynthetic\",\n          \"caption\": \"Synthetic Kuaishou video detail\",\n          \"like_count\": 2,\n          \"comment_count\": 1\n        }\n      ]\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.kuaishou.video.detail.v2\",\n    \"request_id\": \"synthetic-kuaishou_detail-request\",\n    \"credits_charged\": 3,\n    \"latency_ms\": 12,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\"\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [
@@ -938,7 +1323,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/native/social/wechat-channels/videos/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "native",
+                "social",
+                "wechat-channels",
+                "videos",
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"username\": \"REPLACE_WITH_YOUR_FINDER_USERNAME\",\n    \"keyword\": \"REPLACE_WITH_YOUR_KEYWORD\",\n    \"raw\": false\n  },\n  \"max_credits\": 17\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.wechat_channels.video.search. Replace literal JSON placeholders and review this request cap. Preserve the original input/key for recovery.\n\nReference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.wechat_channels.video.search\nSearch only within the exact known v2_<hex>@finder username. A search doc_id is not a detail object_id."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"code\": 200,\n    \"data\": {\n      \"items\": [\n        {\n          \"doc_id\": \"synthetic-doc-1\",\n          \"title\": \"Synthetic WeChat Channels search result\"\n        }\n      ],\n      \"username\": \"v2_0123456789abcdef@finder\",\n      \"keyword\": \"synthetic topic\"\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.wechat_channels.video.search\",\n    \"request_id\": \"synthetic-channels_search-request\",\n    \"credits_charged\": 3,\n    \"latency_ms\": 12,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\",\n    \"next_input\": null\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [
@@ -1039,7 +1479,62 @@
       },
       "response": [
         {
-          "name": "Synthetic successful example — not live data",
+          "name": "Synthetic successful example — English, not live data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{request_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/native/social/wechat-channels/videos/detail",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "native",
+                "social",
+                "wechat-channels",
+                "videos",
+                "detail"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": {\n    \"object_id\": \"REPLACE_WITH_YOUR_OBJECT_ID\",\n    \"raw\": false\n  },\n  \"max_credits\": 17\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "social.wechat_channels.video.detail. Replace literal JSON placeholders and review this request cap. Preserve the original input/key for recovery.\n\nReference: https://docs.kleardata.ai/capabilities/native-http%3Asocial.wechat_channels.video.detail\nThis starter uses one numeric-string object_id (up to 32 digits), not a search doc_id. See the Python/Node.js recipe for export/share references."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"code\": 200,\n    \"data\": {\n      \"id\": \"9000000000000000001\",\n      \"title\": \"Synthetic WeChat Channels video\"\n    }\n  },\n  \"meta\": {\n    \"api_name\": \"social.wechat_channels.video.detail\",\n    \"request_id\": \"synthetic-channels_detail-request\",\n    \"credits_charged\": 3,\n    \"latency_ms\": 12,\n    \"data_projection_version\": \"business-data-v1\",\n    \"data_recovery_status\": \"retained_receipt\",\n    \"next_input\": null\n  }\n}"
+        },
+        {
+          "name": "Synthetic successful example — 中文合成数据，非实时返回",
           "originalRequest": {
             "method": "POST",
             "header": [

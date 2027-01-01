@@ -1,0 +1,24 @@
+{
+  "data": {
+    "code": 200,
+    "data": {
+      "items": [
+        {
+          "doc_id": "synthetic-doc-1",
+          "title": "Synthetic WeChat Channels search result"
+        }
+      ],
+      "username": "v2_0123456789abcdef@finder",
+      "keyword": "synthetic topic"
+    }
+  },
+  "meta": {
+    "api_name": "social.wechat_channels.video.search",
+    "request_id": "synthetic-channels_search-request",
+    "credits_charged": 3,
+    "latency_ms": 12,
+    "data_projection_version": "business-data-v1",
+    "data_recovery_status": "retained_receipt",
+    "next_input": null
+  }
+}

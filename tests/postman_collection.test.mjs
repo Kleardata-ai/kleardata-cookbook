@@ -19,6 +19,20 @@ const specs = [
   ["wechat_channels/video_detail","/v1/native/social/wechat-channels/videos/detail","channels_detail",["object_id"],9],
 ];
 
+function assertLocalizedResponse(english, chinese) {
+  if (Array.isArray(chinese)) {
+    assert.ok(Array.isArray(english));
+    assert.equal(english.length, chinese.length);
+    chinese.forEach((value, index) => assertLocalizedResponse(english[index], value));
+  } else if (chinese && typeof chinese === 'object') {
+    assert.deepEqual(Object.keys(english), Object.keys(chinese));
+    for (const key of Object.keys(chinese)) assertLocalizedResponse(english[key], chinese[key]);
+  } else if (typeof chinese === 'string' && /[\u3400-\u9fff]/u.test(chinese)) {
+    assert.equal(typeof english, 'string');
+    assert.ok(english.length > 0 && !/[\u3400-\u9fff]/u.test(english));
+  } else assert.deepEqual(english, chinese);
+}
+
 function invocation(index = 0, state) {
   const item = structuredClone(collection.item[index]);
   const env = state ?? new Map(template.values.map(x => [x.key, x.value]));
@@ -61,7 +75,17 @@ for (const [recipe, path, slot, fields, index] of specs) {
     assert.equal(item.request.method, 'POST');
     assert.equal(item.request.url.raw, '{{base_url}}' + path);
     assert.deepEqual(JSON.parse(item.request.body.raw), request);
-    assert.deepEqual(JSON.parse(item.response[0].body), response);
+    assert.equal(item.response.length, 2);
+    assert.deepEqual(JSON.parse(item.response[1].body), response);
+    const english = JSON.parse(await readFile(new URL(`../examples/${recipe}/response.example.en.json`, import.meta.url)));
+    assert.deepEqual(JSON.parse(item.response[0].body), english);
+    assert.ok(!/[\u3400-\u9fff]/u.test(item.response[0].body));
+    assert.match(item.response[0].name, /English, not live data/);
+    assert.match(item.response[1].name, /中文合成数据/);
+    assert.deepEqual(english.meta, response.meta);
+    assertLocalizedResponse(english, response);
+    const state = invocation(index); state.ready(); state.execute(pre); state.respond(200, english);
+    assert.deepEqual(state.failures, []);
     assert.equal(item.request.header.find(x => x.key === 'Idempotency-Key').value, '{{request_key}}');
   });
   test('One-shot approval, original identity and explicit new-page boundary: ' + recipe, () => {
@@ -218,7 +242,8 @@ test('Saved result must match the requested identity', () => {
 
 test('Import defaults contain no credentials and scripts make no extra calls', () => {
   assert.equal(collection.item.length, 10);
-  assert.equal(collection.info.version, '1.1.1');
+  assert.equal(collection.info.version, '1.2.0');
+  assert.equal(collection.item.reduce((count, item) => count + item.response.length, 0), 18);
   assert.equal(collection.protocolProfileBehavior.followRedirects, false);
   assert.equal(collection.auth.bearer[0].value, '{{request_token}}');
   assert.equal(template.values.find(x => x.key === 'api_key').type, 'secret');
