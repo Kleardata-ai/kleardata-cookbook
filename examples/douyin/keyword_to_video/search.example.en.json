@@ -1,0 +1,66 @@
+{
+  "data": {
+    "code": 200,
+    "params": {
+      "keyword": "robot vacuum"
+    },
+    "data": {
+      "aweme_list": null,
+      "data": [
+        {
+          "aweme_info": {
+            "aweme_id": "synthetic-video-1",
+            "desc": "How does a robot vacuum clean corners? A paper-scrap and table-leg navigation demo.",
+            "create_time": 1700000000,
+            "share_url": "https://example.invalid/video/synthetic-video-1",
+            "statistics": {
+              "digg_count": 12,
+              "comment_count": 3,
+              "share_count": 2,
+              "collect_count": 4
+            }
+          }
+        },
+        {
+          "type": 6,
+          "doc_type": 108,
+          "related_word_list": [
+            {
+              "word": "synthetic related search term"
+            }
+          ]
+        },
+        {
+          "aweme_info": {
+            "aweme_id": "synthetic-video-2",
+            "desc": "Cleaning up cat hair: how long does removing and washing the brush take?",
+            "create_time": 1700086400,
+            "share_url": "https://example.invalid/video/synthetic-video-2",
+            "statistics": {
+              "digg_count": 5,
+              "comment_count": 0,
+              "share_count": 1,
+              "play_count": 0
+            }
+          }
+        },
+        {
+          "aweme_info": {
+            "aweme_id": "synthetic-video-3",
+            "desc": null,
+            "create_time": null,
+            "share_url": "https://example.invalid/video/synthetic-video-3",
+            "statistics": null
+          }
+        }
+      ],
+      "has_more": false
+    }
+  },
+  "meta": {
+    "api_name": "social.douyin.video.search",
+    "request_id": "synthetic-workflow-search",
+    "credits_charged": 17,
+    "next_input": null
+  }
+}

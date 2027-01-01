@@ -1,0 +1,18 @@
+{
+  "data": {
+    "code": 200,
+    "data": {
+      "id": "9000000000000000001",
+      "title": "Synthetic WeChat Channels video"
+    }
+  },
+  "meta": {
+    "api_name": "social.wechat_channels.video.detail",
+    "request_id": "synthetic-channels_detail-request",
+    "credits_charged": 3,
+    "latency_ms": 12,
+    "data_projection_version": "business-data-v1",
+    "data_recovery_status": "retained_receipt",
+    "next_input": null
+  }
+}

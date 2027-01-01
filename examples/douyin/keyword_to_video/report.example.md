@@ -5,7 +5,7 @@ This is an authored reference report, not output from a verified AI-client sessi
 
 ## Scope and coverage
 
-Keyword: 扫地机器人. Scope: `one_search_page_up_to_one_detail`.
+Keyword: robot vacuum. Scope: `one_search_page_up_to_one_detail`.
 
 | Program-counted coverage | Count |
 | --- | --- |
@@ -23,7 +23,7 @@ its missing fields provide no evidence of an opinion, quality or performance.
 ## Observations linked to snapshots
 
 - The search description for `synthetic-video-1` mentions corners, paper scraps
-  and chair-leg navigation. This suggests a demonstration format, but it does
+  and table-leg navigation. This suggests a demonstration format, but it does
   not establish what the media shows or whether cleaning was effective.
   [^search-synthetic-video-1]
 - Its detail description explicitly limits the claim to one route and says that
@@ -43,7 +43,7 @@ Publication timestamps are not collection times or an observation period.
 
 ## Content topics to validate
 
-1. **How would a repeatable corner-and-chair-leg test be designed?** Specify the
+1. **How would a repeatable corner-and-table-leg test be designed?** Specify the
    same route, debris and repeat count before testing; do not promise a winner.
    Evidence: `synthetic-video-1`, search and detail.
 2. **How long does brush cleaning take in a pet-hair scenario?** Plan a timed
@@ -60,8 +60,8 @@ detail must not be counted as another independent video.
 Next, review a proposed test protocol with a subject-matter reviewer and run one
 separately approved controlled demonstration. That work has not happened.
 
-## Original-language descriptions
+## Synthetic descriptions from the English fixtures
 
-[^search-synthetic-video-1]: 扫地机器人墙角怎么清？纸屑与桌腿绕行演示。
-[^detail-synthetic-video-1]: 墙角纸屑与桌腿绕行演示；仅记录这一段路线，未测整屋清洁。
-[^search-synthetic-video-2]: 养猫家庭毛发清理记录：拆洗滚刷要多久？
+[^search-synthetic-video-1]: How does a robot vacuum clean corners? A paper-scrap and table-leg navigation demo.
+[^detail-synthetic-video-1]: Paper scraps in a corner and table-leg navigation; this route only, not a whole-home test.
+[^search-synthetic-video-2]: Cleaning up cat hair: how long does removing and washing the brush take?
