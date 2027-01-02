@@ -1,4 +1,4 @@
-# 从一页已保存评论生成有证据引用的洞察报告
+# 小红书评论导出 CSV 与证据分析
 
 [English](README.md) · [Cookbook](../../../README.zh-CN.md) · [获取并保存一页评论](../keyword_to_comments/README.zh-CN.md)
 
@@ -8,6 +8,24 @@
 **本地流程，提供合成参考报告。** 数据准备只需 Python 3.12+ 标准库。
 参考报告是编写的示范输出，不代表某个外部 AI 客户端或模型已经通过真实验收。
 详见[本地验收回执](../../../docs/acceptance/xiaohongshu-insights-2026-12-29.md)。
+
+![中文合成评论案例：13 行 CSV、12 个独立评论 ID、10 条非空正文，人工参考报告采用 9 条。](../../../assets/screenshots/xhs-comments-insights.zh-CN.png)
+
+图片来自实际生成的本地 CSV/JSON 与人工参考报告，不是线上 API 或 AI 客户端截图。
+英文版使用独立的英文合成输入、报告和结果图；真实评论保留原语言，需要翻译时另行标注。
+
+| 复现与对照 | 仓库中的中文文件 |
+| --- | --- |
+| 合成保存响应 | [response.example.json](response.example.json) |
+| 实际导出 CSV（13 行数据） | [comments.example.zh-CN.csv](comments.example.zh-CN.csv) |
+| 分析输入 JSON（12 个独立 ID） | [analysis.example.zh-CN.json](analysis.example.zh-CN.json) |
+| 分析提示词 | [prompt.zh-CN.md](prompt.zh-CN.md) |
+| 人工证据报告 | [report.example.zh-CN.md](report.example.zh-CN.md) |
+
+[双语验收回执](../../../docs/acceptance/xiaohongshu-comments-case-2027-01-02.md)记录文件逐字节复现结果。
+上述命令只准备证据，不自动分类、不调用 AI 模型。
+
+配套[官网教程](https://kleardata.ai/zh/blog/xiaohongshu-api-comments)解释字段、首评与回复边界及取数预算。
 
 ## 案例依据
 
@@ -26,11 +44,16 @@
 ```sh
 set -e
 RECIPE=examples/xiaohongshu/comments_to_insights
+DEMO_DIR="$(mktemp -d)"
 python3 -m examples.xiaohongshu.comments_to_csv.python.main \
-  --input "$RECIPE/response.example.json" --output "$RECIPE/comments-synthetic.csv"
+  --input "$RECIPE/response.example.json" --output "$DEMO_DIR/comments.csv"
 python3 -m examples.xiaohongshu.comments_to_insights.python.main \
-  --input "$RECIPE/comments-synthetic.csv" --output "$RECIPE/analysis-input.json"
+  --input "$DEMO_DIR/comments.csv" --output "$DEMO_DIR/analysis-input.json"
+printf '%s\n' "$DEMO_DIR"
 ```
+
+打印的路径是本次临时输出目录；其中 comments.csv、analysis-input.json 可与上表文件逐字节对照。
+系统清理临时存储前请另存需要保留的文件。
 
 [源文件](response.example.json)中的笔记、评论和数字均为合成内容。
 `analysis-input.json` 的预期口径：
@@ -45,8 +68,13 @@ python3 -m examples.xiaohongshu.comments_to_insights.python.main \
 
 相同正文但不同 ID 的评论分别保留；同 ID 正文冲突、身份缺失、混入其他笔记、
 CSV 行损坏或表头有歧义时，在创建输出前报错。仅有表头的 CSV 会明确生成零覆盖结果。
-两条命令都拒绝覆盖已有文件，重跑时请同时选择新的输出文件名。原 JSON/CSV 不变。
+两条命令都拒绝覆盖已有文件，每次试跑使用新的临时目录。原 JSON/CSV 不变。
 CSV 的表格安全前缀和引号会保留，声称与 API 原文逐字节一致前请核对原 JSON。
+
+两组口径分别对齐：13 行原记录 = 12 个独立 ID + 1 行重复；12 个独立 ID = 9 条实质评论
++ 1 条求链接 + 2 条缺正文。后者是人工分析取舍，不能对已去重输入再减一次重复量，
+也不能把评论数当成用户数。reply_count 只是返回的数量，不是已下载回复正文；
+本例只有一页首评，不追加回复或续页，字段映射见[CSV 导出说明](../comments_to_csv/README.zh-CN.md#字段)。
 
 ## 2. 使用分析提示词
 
@@ -67,7 +95,7 @@ CSV 的表格安全前缀和引号会保留，声称与 API 原文逐字节一�
 保存为 `report.md` 或 `report.zh-CN.md`，这两个文件名已被 Git 忽略；不要覆盖已有报告。
 示例采用
 9 条有实质内容的评论，单列保留 1 条求链接记录与 2 条缺正文记录，明确区分自述经历
-和 2 条购买前提问。9 条证据脚注与合成源文件的中文正文逐字一致。
+和 2 条购买前提问。9 条证据脚注与对应语言的合成输入逐字一致。
 主题解释可以不同，但不能伪造引语、ID、计数或购买验证。参考报告不是自动评分器。
 
 自己的报告至少要满足：
@@ -96,6 +124,7 @@ uv run --frozen python -m pytest -q tests/test_comments_to_insights.py
 
 ## 不登录也可执行的文本验收
 
+下方历史游客观察使用原始中文合成输入，不代表新增英文输入也通过同一客户端验收。
 客户端有游客文本入口时，可直接粘贴提示词和准备好的 JSON；文件上传与 MCP 连接另行验收。
 详见[游客客户端实测记录](../../../docs/acceptance/claude-chatgpt-2026-12-29.md)。
 

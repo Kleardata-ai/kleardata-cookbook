@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../README.md) · [Complete workflow](keyword_to_comments/)
 
+Want to try comments analysis without an account? Start with the
+[synthetic comments → CSV → insights case](comments_to_insights/). It uses only
+Python 3.12+ standard library, has matching English/Chinese outputs and makes no API calls.
+
 Run all examples from the **repository root** so Python can import the shared
 request boundary. Python 3.12+ uses httpx; Node.js 22+ uses native fetch. Clone or
 download the whole repository; an individual entrypoint depends on `examples/_shared/`.

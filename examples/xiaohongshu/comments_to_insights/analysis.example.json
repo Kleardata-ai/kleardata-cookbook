@@ -1,0 +1,61 @@
+{
+  "scope": "one_saved_comments_page",
+  "note_id": "synthetic-note-pillow",
+  "coverage": {
+    "rows_received": 13,
+    "unique_comments": 12,
+    "duplicate_rows": 1,
+    "with_text": 10,
+    "without_text": 2
+  },
+  "comments": [
+    {
+      "comment_id": "synthetic-c01",
+      "content": "On a two-hour high-speed train trip, the pillow squeezed my neck after ten minutes, so I loosened the buckle by one notch."
+    },
+    {
+      "comment_id": "synthetic-c02",
+      "content": "I slept against the window on my last flight. The back of the pillow was too thick and pushed my head forward."
+    },
+    {
+      "comment_id": "synthetic-c03",
+      "content": "I commute by metro. The pillow takes up too much room in my bag; I wish I could compress it for storage."
+    },
+    {
+      "comment_id": "synthetic-c04",
+      "content": "It supports my chin on high-speed trains, but feels hot after a while, even with the air conditioning on."
+    },
+    {
+      "comment_id": "synthetic-c05",
+      "content": "Does it get hot in summer? I have not bought it yet and want to know whether the cover is removable and washable."
+    },
+    {
+      "comment_id": "synthetic-c06",
+      "content": "I sweat on long-distance coaches. I have washed the removable cover twice and it has kept its shape."
+    },
+    {
+      "comment_id": "synthetic-c07",
+      "content": "My neck is small. Even the tightest setting is loose, and it slides to one side when the vehicle turns."
+    },
+    {
+      "comment_id": "synthetic-c08",
+      "content": "Is there a version that tightens enough for a small neck? I am about to order but worry it will not fit."
+    },
+    {
+      "comment_id": "synthetic-c09",
+      "content": "I use a folded jacket under my neck now. It packs easily, but does not offer enough support."
+    },
+    {
+      "comment_id": "synthetic-c10",
+      "content": "Please share the product link."
+    },
+    {
+      "comment_id": "synthetic-c11",
+      "content": ""
+    },
+    {
+      "comment_id": "synthetic-c12",
+      "content": ""
+    }
+  ]
+}

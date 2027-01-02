@@ -65,7 +65,7 @@ for setup, expected coverage and the next step.
 | Your goal | Start with | What you get |
 | --- | --- | --- |
 | Prepare short-video content research | [Douyin keyword → videos → detail](examples/douyin/keyword_to_video/) | Snapshot CSV and cited analysis input |
-| Understand customer needs from comments | [Saved comments → insights](examples/xiaohongshu/comments_to_insights/) | Coverage notes and English/Chinese analysis prompts |
+| Understand customer needs from comments | [Saved comments → insights](examples/xiaohongshu/comments_to_insights/) | Bilingual CSV/JSON, cited reports and result images |
 | Explore four platforms without writing code | [Postman starter](postman/README.md) | 10 requests, synthetic Examples and a blank environment |
 
 Each workflow links its verification scope. The offline demos use synthetic data;
@@ -109,7 +109,7 @@ reporting, refresh and revocation differences.
 | [Bounded pagination](examples/xiaohongshu/pagination/) | Explicit Python/Node.js page steps | [Comments page 3 verified](docs/acceptance/xiaohongshu-comments-page3-2026-12-29.md) |
 | [Export saved comments to CSV](examples/xiaohongshu/comments_to_csv/) | Python, no network | Offline tested |
 | [Keyword → one note → comments → CSV](examples/xiaohongshu/keyword_to_comments/) | Composes the recipes above | [Live verified: 15 CSV rows](docs/acceptance/xiaohongshu-2026-12-28.md) |
-| [Saved comments → user needs and content ideas](examples/xiaohongshu/comments_to_insights/) | Python preparation; English/Chinese AI prompts | [Locally verified; synthetic report](docs/acceptance/xiaohongshu-insights-2026-12-29.md) |
+| [Saved comments → user needs and content ideas](examples/xiaohongshu/comments_to_insights/) | Python preparation; English/Chinese AI prompts | [Locally verified; synthetic report](docs/acceptance/xiaohongshu-comments-case-2027-01-02.md) |
 | [Search Douyin videos (v1)](examples/douyin/video_search/) | Python, Node.js, cURL | [Live accepted 2026-12-30](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [Read a Douyin video (v1)](examples/douyin/video_detail/) | Python, Node.js, cURL | [Live accepted 2026-12-30](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [Douyin keyword → videos → detail → CSV → content topics](examples/douyin/keyword_to_video/) | Python/Node.js retrieval; Python preparation | [Accepted on saved production results](docs/acceptance/douyin-content-workflow-2026-12-30.md) |

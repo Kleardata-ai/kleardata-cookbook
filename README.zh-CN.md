@@ -59,7 +59,7 @@ printf '%s\n' "$DEMO_DIR/results"
 | 我想完成什么 | 推荐配方 | 得到什么 |
 | --- | --- | --- |
 | 准备短视频内容研究 | [抖音关键词→作品→详情](examples/douyin/keyword_to_video/README.zh-CN.md) | 作品快照 CSV 与可引用的分析材料 |
-| 从评论中整理消费者需求 | [已保存评论→洞察](examples/xiaohongshu/comments_to_insights/README.zh-CN.md) | 覆盖范围说明与中英文分析提示词 |
+| 从评论中整理消费者需求 | [已保存评论→洞察](examples/xiaohongshu/comments_to_insights/README.zh-CN.md) | 双语 CSV/JSON、证据报告和结果图 |
 | 不写代码浏览四平台请求 | [Postman 入门包](postman/README.zh-CN.md) | 10 个请求、合成 Examples 与空白环境 |
 
 各配方均标明验收范围。离线演示使用合成数据；真实 API 调用需要凭证，并单独核对 Credits 预算。
@@ -107,7 +107,7 @@ printf '%s\n' "$DEMO_DIR/results"
 | [指定视频号内搜索（v1）](examples/wechat_channels/video_search/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [读取视频号作品详情（v1）](examples/wechat_channels/video_detail/README.zh-CN.md) | Python、Node.js、cURL | [2026-12-30 真实验收通过](docs/acceptance/social-oauth-live-2026-12-30.md) |
 | [关键词→一篇笔记→评论→CSV](examples/xiaohongshu/keyword_to_comments/README.zh-CN.md) | 串联以上配方 | [真实流程通过，CSV 15 行](docs/acceptance/xiaohongshu-2026-12-28.md) |
-| [已保存评论→用户需求与内容选题](examples/xiaohongshu/comments_to_insights/README.zh-CN.md) | Python 准备；中英文 AI 提示词 | [本地验收通过，合成参考报告](docs/acceptance/xiaohongshu-insights-2026-12-29.md) |
+| [已保存评论→用户需求与内容选题](examples/xiaohongshu/comments_to_insights/README.zh-CN.md) | Python 准备；中英文 AI 提示词 | [本地验收通过，合成参考报告](docs/acceptance/xiaohongshu-comments-case-2027-01-02.md) |
 
 API 配方仍使用合成响应；[真实验收回执](docs/acceptance/xiaohongshu-2026-12-28.md)记录了指定版本的
 成功调用、同键重放、保存结果读取与真实 CSV 导出。另见[评论两页验收](docs/acceptance/xiaohongshu-comments-pagination-2026-12-29.md)

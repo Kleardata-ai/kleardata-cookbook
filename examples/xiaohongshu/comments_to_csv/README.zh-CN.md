@@ -12,9 +12,9 @@ python3 -m examples.xiaohongshu.comments_to_csv.python.main \
   --output examples/xiaohongshu/comments_to_csv/comments-synthetic.csv
 ```
 
-## Fields
+## 字段
 
-| CSV column | Saved JSON field |
+| CSV 列 | 保存 JSON 的字段 |
 | --- | --- |
 | request_id | meta.request_id |
 | note_id | comment.note_id |

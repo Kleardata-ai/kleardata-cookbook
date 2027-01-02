@@ -2,6 +2,9 @@
 
 [English](README.md) · [Cookbook](../../README.zh-CN.md) · [完整流程](keyword_to_comments/README.zh-CN.md)
 
+想先不登录试跑？从[合成评论→CSV→证据分析](comments_to_insights/README.zh-CN.md)开始。
+只需 Python 3.12+ 标准库，提供对应语言的输入、结果与截图，不调用 API。
+
 所有示例从**仓库根目录**运行，Python 才能导入共享调用代码。
 Python 3.12+ 使用 httpx；Node.js 22+ 使用原生 fetch。
 请克隆或下载整个仓库，单个入口脚本依赖 `examples/_shared/`。
