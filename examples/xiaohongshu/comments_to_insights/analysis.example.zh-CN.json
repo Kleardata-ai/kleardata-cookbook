@@ -1,0 +1,61 @@
+{
+  "scope": "one_saved_comments_page",
+  "note_id": "synthetic-note-pillow",
+  "coverage": {
+    "rows_received": 13,
+    "unique_comments": 12,
+    "duplicate_rows": 1,
+    "with_text": 10,
+    "without_text": 2
+  },
+  "comments": [
+    {
+      "comment_id": "synthetic-c01",
+      "content": "坐高铁两小时，戴了十分钟就卡脖子，后来把扣子松了一格。"
+    },
+    {
+      "comment_id": "synthetic-c02",
+      "content": "我上次坐飞机靠着窗睡，枕头后面太厚，把头往前顶。"
+    },
+    {
+      "comment_id": "synthetic-c03",
+      "content": "我坐地铁通勤，枕头塞进包里太占地方，希望能压缩收纳。"
+    },
+    {
+      "comment_id": "synthetic-c04",
+      "content": "我坐高铁时下巴能托住，但戴久了有点闷，开空调也热。"
+    },
+    {
+      "comment_id": "synthetic-c05",
+      "content": "夏天会不会闷？还没买，想先问问能不能拆洗。"
+    },
+    {
+      "comment_id": "synthetic-c06",
+      "content": "我坐长途大巴会出汗，枕套拆下来洗过两次没变形。"
+    },
+    {
+      "comment_id": "synthetic-c07",
+      "content": "我脖围小，最紧一档还是松，车一转弯就滑到一边。"
+    },
+    {
+      "comment_id": "synthetic-c08",
+      "content": "有没有小脖围也能调紧的版本？准备下单但怕不合适。"
+    },
+    {
+      "comment_id": "synthetic-c09",
+      "content": "我现在用折叠外套垫脖子，收纳方便，但支撑不太够。"
+    },
+    {
+      "comment_id": "synthetic-c10",
+      "content": "求链接。"
+    },
+    {
+      "comment_id": "synthetic-c11",
+      "content": ""
+    },
+    {
+      "comment_id": "synthetic-c12",
+      "content": ""
+    }
+  ]
+}

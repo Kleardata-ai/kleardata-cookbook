@@ -1,4 +1,4 @@
-# Turn one saved comments page into an evidence-linked insights report
+# Xiaohongshu comments to CSV and evidence-linked insights
 
 [简体中文](README.zh-CN.md) · [Cookbook](../../../README.md) · [Get and save one page](../keyword_to_comments/)
 
@@ -10,6 +10,28 @@ comment-ID citations, explicit coverage, and recommendations separated from evid
 and its standard library. The reference report is an authored example, not proof
 that an external AI client or model has passed acceptance.
 See the [local acceptance receipt](../../../docs/acceptance/xiaohongshu-insights-2026-12-29.md).
+
+![English synthetic comments example: 13 CSV rows, 12 unique comment IDs, 10 nonempty texts and 9 comments used in an authored report.](../../../assets/screenshots/xhs-comments-insights.png)
+
+The image summarizes actual local CSV/JSON outputs and an authored report. It is
+not a live API or AI-client screenshot. This English fixture is a localization of
+[the original Chinese synthetic fixture](response.example.json), not a translation
+of real comments. Use original-language evidence for real data and label translations.
+
+| Reproduce and compare | Committed English file |
+| --- | --- |
+| Synthetic saved response | [response.example.en.json](response.example.en.json) |
+| Exported CSV (13 data rows) | [comments.example.csv](comments.example.csv) |
+| Prepared JSON (12 unique IDs) | [analysis.example.json](analysis.example.json) |
+| Analysis prompt | [prompt.md](prompt.md) |
+| Authored cited report | [report.example.md](report.example.md) |
+
+The [bilingual acceptance receipt](../../../docs/acceptance/xiaohongshu-comments-case-2027-01-02.md)
+records exact output reproduction. The commands prepare evidence; they do not
+classify comments or invoke an AI model.
+
+Read the matching [website tutorial](https://kleardata.ai/blog/xiaohongshu-api-comments)
+for the field map, comment-versus-reply boundary and acquisition budget.
 
 ## Why this case
 
@@ -29,13 +51,19 @@ then keeps only note/comment identities and comment text for analysis:
 ```sh
 set -e
 RECIPE=examples/xiaohongshu/comments_to_insights
+DEMO_DIR="$(mktemp -d)"
 python3 -m examples.xiaohongshu.comments_to_csv.python.main \
-  --input "$RECIPE/response.example.json" --output "$RECIPE/comments-synthetic.csv"
+  --input "$RECIPE/response.example.en.json" --output "$DEMO_DIR/comments.csv"
 python3 -m examples.xiaohongshu.comments_to_insights.python.main \
-  --input "$RECIPE/comments-synthetic.csv" --output "$RECIPE/analysis-input.json"
+  --input "$DEMO_DIR/comments.csv" --output "$DEMO_DIR/analysis-input.json"
+printf '%s\n' "$DEMO_DIR"
 ```
 
-All notes, comments and counts in [the source fixture](response.example.json) are
+The printed path is the temporary output directory. Compare its comments.csv and
+analysis-input.json with the committed examples above; copy wanted files before
+your OS clears temporary storage. The source file is never changed.
+
+All notes, comments and counts in [the English source fixture](response.example.en.json) are
 synthetic. Expected coverage in `analysis-input.json`:
 
 | Field | Value | Meaning |
@@ -49,13 +77,21 @@ synthetic. Expected coverage in `analysis-input.json`:
 Identical text with different IDs stays separate. An ID with conflicting text,
 missing identities, mixed notes, malformed CSV or ambiguous columns is rejected
 before output is created. Header-only CSV yields explicit zero coverage. Neither
-command overwrites existing files; choose new output filenames when rerunning.
+command overwrites existing files; each run selects a fresh temporary directory.
 Original JSON/CSV files stay unchanged. CSV's spreadsheet-safe apostrophes and
 quoting are preserved; check the original JSON before claiming byte-exact API quotes.
 
+The two ledgers are separate: 13 source rows = 12 unique IDs + 1 duplicate;
+12 unique IDs = 9 substantive comments + 1 link request + 2 missing bodies.
+The latter is an authored analysis decision. Do not subtract the duplicate twice
+or count comments as distinct users. A reply_count is a reported count, not
+retrieved reply text; this saved top-level page contains no replies or extra pages.
+See the [export field mapping](../comments_to_csv/#fields).
+
 ## 2. Apply the analysis prompt
 
-Read [the English prompt](prompt.md) or [Chinese prompt](prompt.zh-CN.md), then give
+Use [the English prompt](prompt.md) with the English input, or follow the
+[Chinese recipe](README.zh-CN.md) for the Chinese input and prompt. Give
 it and the prepared JSON to your chosen AI assistant. The research question is:
 **What situations, unmet needs and content questions appear in this saved page's
 neck-pillow discussion?** For another topic, replace that question explicitly.
@@ -77,7 +113,7 @@ Save your own report locally as `report.md` or `report.zh-CN.md` in this recipe'
 directory; those filenames are ignored by Git. Preserve any existing report.
 They use 9 substantive comments, separately retain 1 link request and 2 missing-text
 records, and distinguish self-reported experiences from two pre-purchase questions.
-All 9 evidence footnotes match the source fixture's Chinese text exactly. Different
+All 9 evidence footnotes match the corresponding language's source text exactly. Different
 interpretations are possible; fabricated quotes, IDs, counts or purchase verification
 are not acceptable differences. The reports are references, not an automated scorer.
 
@@ -110,7 +146,9 @@ uv run --frozen python -m pytest -q tests/test_comments_to_insights.py
 
 ## Check a text-only AI client without signing in
 
-A supported guest text entrypoint can receive the prompt and prepared JSON as text;
+The dated guest observations below used the original Chinese synthetic source;
+they do not establish acceptance of this new English input. A supported guest
+text entrypoint can receive the prompt and prepared JSON as text;
 file upload and MCP connection are separate checks. See the dated
 [guest-client observations](../../../docs/acceptance/claude-chatgpt-2026-12-29.md).
 

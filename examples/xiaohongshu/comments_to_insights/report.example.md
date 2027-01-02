@@ -2,7 +2,8 @@
 
 **Synthetic worked example.** The comments, note and findings below are fictional.
 This is an authored reference report, not evidence of live collection or client
-acceptance. Original-language footnotes are retained for checking.
+acceptance. This English synthetic dataset localizes the Chinese example; its
+footnotes match response.example.en.json. These are not translations of live API results.
 
 ## Scope and coverage
 
@@ -81,12 +82,12 @@ this exercise does not collect another page or start monitoring.
 
 ## Original comments
 
-[^synthetic-c01]: 坐高铁两小时，戴了十分钟就卡脖子，后来把扣子松了一格。
-[^synthetic-c02]: 我上次坐飞机靠着窗睡，枕头后面太厚，把头往前顶。
-[^synthetic-c03]: 我坐地铁通勤，枕头塞进包里太占地方，希望能压缩收纳。
-[^synthetic-c04]: 我坐高铁时下巴能托住，但戴久了有点闷，开空调也热。
-[^synthetic-c05]: 夏天会不会闷？还没买，想先问问能不能拆洗。
-[^synthetic-c06]: 我坐长途大巴会出汗，枕套拆下来洗过两次没变形。
-[^synthetic-c07]: 我脖围小，最紧一档还是松，车一转弯就滑到一边。
-[^synthetic-c08]: 有没有小脖围也能调紧的版本？准备下单但怕不合适。
-[^synthetic-c09]: 我现在用折叠外套垫脖子，收纳方便，但支撑不太够。
+[^synthetic-c01]: On a two-hour high-speed train trip, the pillow squeezed my neck after ten minutes, so I loosened the buckle by one notch.
+[^synthetic-c02]: I slept against the window on my last flight. The back of the pillow was too thick and pushed my head forward.
+[^synthetic-c03]: I commute by metro. The pillow takes up too much room in my bag; I wish I could compress it for storage.
+[^synthetic-c04]: It supports my chin on high-speed trains, but feels hot after a while, even with the air conditioning on.
+[^synthetic-c05]: Does it get hot in summer? I have not bought it yet and want to know whether the cover is removable and washable.
+[^synthetic-c06]: I sweat on long-distance coaches. I have washed the removable cover twice and it has kept its shape.
+[^synthetic-c07]: My neck is small. Even the tightest setting is loose, and it slides to one side when the vehicle turns.
+[^synthetic-c08]: Is there a version that tightens enough for a small neck? I am about to order but worry it will not fit.
+[^synthetic-c09]: I use a folded jacket under my neck now. It packs easily, but does not offer enough support.

@@ -3,6 +3,7 @@
 import csv
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -132,9 +133,14 @@ def test_malformed_quoted_csv_reports_failure_without_output(
     assert "unfinished" not in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("language", ["", ".zh-CN"])
-def test_report_quotes_and_comment_references_match_synthetic_source(language):
-    page = json.loads((ROOT / "response.example.json").read_text())
+@pytest.mark.parametrize(
+    ("language", "source_name"),
+    [("", "response.example.en.json"), (".zh-CN", "response.example.json")],
+)
+def test_report_quotes_and_comment_references_match_synthetic_source(
+    language, source_name
+):
+    page = json.loads((ROOT / source_name).read_text())
     comments = {row["id"]: row["content"] for row in page["data"]["data"]["comments"]}
     report = (ROOT / f"report.example{language}.md").read_text()
     definitions = dict(
@@ -147,3 +153,46 @@ def test_report_quotes_and_comment_references_match_synthetic_source(language):
     assert all(
         quote == comments[comment_id] for comment_id, quote in definitions.items()
     )
+
+
+@pytest.mark.parametrize(
+    ("language", "source_name"),
+    [("", "response.example.en.json"), (".zh-CN", "response.example.json")],
+)
+def test_published_bilingual_outputs_are_exact_recipe_results(
+    tmp_path, language, source_name
+):
+    source = ROOT / source_name
+    original = source.read_bytes()
+    csv_output, analysis_output = tmp_path / "comments.csv", tmp_path / "analysis.json"
+    assert export_comments(source, csv_output) == 13
+    payload = prepare_comments(csv_output, analysis_output)
+    assert source.read_bytes() == original
+    assert (
+        csv_output.read_bytes()
+        == (ROOT / f"comments.example{language}.csv").read_bytes()
+    )
+    assert (
+        analysis_output.read_bytes()
+        == (ROOT / f"analysis.example{language}.json").read_bytes()
+    )
+    assert payload["coverage"] == {
+        "rows_received": 13,
+        "unique_comments": 12,
+        "duplicate_rows": 1,
+        "with_text": 10,
+        "without_text": 2,
+    }
+    with csv_output.open(encoding="utf-8-sig", newline="") as file:
+        rows = list(csv.DictReader(file))
+    assert len(rows) == 13
+    assert not any(row["author_name"] or row["author_id"] for row in rows)
+    assert {row["comment_id"] for row in rows} == {
+        row["comment_id"] for row in payload["comments"]
+    }
+    if not language:
+        assert not re.search(r"[\u4e00-\u9fff]", source.read_text())
+    image = ROOT.parents[2] / f"assets/screenshots/xhs-comments-insights{language}.png"
+    png = image.read_bytes()
+    assert png[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">II", png[16:24]) == (1280, 1100)
